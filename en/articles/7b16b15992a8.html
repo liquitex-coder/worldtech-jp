@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Evolutional Math: Cross-Validated Island-Model Genetic Programming for Interpretable Symbolic Regression on Small, Wide Datasets — NewsMatome (EN)</title>
-<meta name="description" content="Evolutional Math: Cross-Validated Island-Model Genetic Programming for Interpretable Symbolic Regression on Small, Wide Datasets — original-language edition. Japanese translation available.">
+<title>Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records — NewsMatome (EN)</title>
+<meta name="description" content="Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7b16b15992a8.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/7b16b15992a8.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7b16b15992a8.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/7b16b15992a8.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Evolutional Math: Cross-Validated Island-Model Genetic Programming for Interpretable Symbolic Regression on Small, Wide Datasets">
+<meta property="og:title" content="Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Evolutional Math: Cross-Validated Island-Model Genetic Programming for Interpretable Symbolic Regression on Small, Wide Datasets",
- "inLanguage":"en","datePublished":"2026-07-01T07:00:00+09:00","dateModified":"2026-07-01T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records",
+ "inLanguage":"en","datePublished":"2026-12-02T07:00:00+09:00","dateModified":"2026-12-02T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.28381","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/7b16b15992a8.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Evolutional Math: Cross-Validated Island-Model Genetic Programming for Interpretable Symbolic Regression on Small, Wide Datasets</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/07/01</span></div>
+    <h1>Evolutional Math: symbolic regression for exact closed forms, with graded verification and reproducible discovery records</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/02</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/7b16b15992a8.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.28381" rel="nofollow noopener">https://arxiv.org/abs/2606.28381</a></span></div>
-  <div class="article-body"><p>arXiv:2606.28381v1 Announce Type: cross 
-Abstract: Symbolic regression via genetic programming routinely fails on small, wide datasets - a regime common in clinical-trial monitoring, biostatistics, and engineering pilot studies - by converging on bloated, overfit expressions that exploit correlation rather than prediction. We present Evolutional Math, an open-source genetic programming system that combines four design choices to yield compact, interpretable formulas in this regime. First, fitness is measured by R-squared on held-out cross-validation folds rather than Pearson correlation on the training set, eliminating single-variable shortcuts that correlate but mis-scale. Second, a multi-island architecture runs independent populations seeded with distinct operator subsets (algebraic, logarithmic, trigonometric, and full) with ring-topology migration every M generations, preventing the search from collapsing into one region of formula space. Third, a structural deduplication scheme treats formulas differing only in constants as equivalent, so the elite archive contains structurally distinct candidates rather than near-duplicate variants. Fourth, top-k individuals undergo numerical constant refinement via scipy L-BFGS-B after each migration phase, decoupling structure search from parameter fitting. We evaluate the system on synthetic benchmarks of the form log(x_i) * x_j / (x_k * c), trigonometric mixtures, and an anonymized clinical site-monitoring dataset with 24 rows and approximately 290 candidate numeric features. The system consistently recovers compact ground-truth structures with R-squared at or above 0.99 within tens of thousands of unique formula evaluations. A reference implementation is released under a noncommercial source-available license.</p></div>
+  <div class="article-body"><p>arXiv:2606.28381v2 Announce Type: replace-cross 
+Abstract: Evolutional Math (EvoMath) is a symbolic-regression system for one narrow task: recovering exact closed forms of mathematical and physical quantities from numerical tables, and recording how each was checked. It combines island-model genetic programming with exact-identification seeds and deterministic searches that propose closed forms before evolution starts: least-squares over libraries of special-function features (link functions, Laurent polynomials, complete elliptic integrals, Gauss hypergeometric and Clausen functions), null-space fits of implicit polynomial laws, and integer-relation searches over families of constants. Results are graded by the strength of the evidence: numerical agreement on held-out points, symbolic identity after constant snapping, and derivations checked step by step. A validity audit tests parameter domains, branch cuts, singularities, limits, and dimensions, and a discovery protocol concludes with a sealed record of the starting point, data, search configuration, random seeds, candidates, verification scripts, and proof status. On 216 benchmark laws, with the same rows, budget (four threads, 300 s per law) and symbolic judge, EvoMath recovered 179 laws exactly (147 in a first run, before two rounds of changes prompted by its misses on these laws), against 125 for PySR, 60 for Operon and 27 for gplearn; it fitted 206 laws, PySR and Operon 194 and 193, and its median time was 8 s per law. Twenty-one constants given to 60 to 300 digits were all classified correctly: 18 identified and 3 controls refused. We also report the limits: the closed forms behind five companion papers were derived first and only re-found by EvoMath, mostly with derived quantities supplied as inputs or with seeds added after a miss. This version replaces the illustrative results of version 1 with measurements. The code is at https://gitlab.com/evomath-group/evomath.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

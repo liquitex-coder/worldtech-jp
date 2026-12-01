@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Can an LLM Find a Backdoor by Reading a Model&#x27;s Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change — NewsMatome (EN)</title>
+<meta name="description" content="Can an LLM Find a Backdoor by Reading a Model&#x27;s Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a1147deff559.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/a1147deff559.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a1147deff559.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/a1147deff559.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Can an LLM Find a Backdoor by Reading a Model&#x27;s Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Can an LLM Find a Backdoor by Reading a Model&#x27;s Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change",
+ "inLanguage":"en","datePublished":"2026-12-02T07:00:00+09:00","dateModified":"2026-12-02T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2611.35561","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/a1147deff559.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/a1147deff559.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Can an LLM Find a Backdoor by Reading a Model&#x27;s Weights? Reviewing Finetuned Updates from a One-Page Summary of the Weight Change</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/02</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/a1147deff559.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2611.35561" rel="nofollow noopener">https://arxiv.org/abs/2611.35561</a></span></div>
+  <div class="article-body"><p>arXiv:2611.35561v1 Announce Type: cross 
+Abstract: Many teams deploy language models that someone else has finetuned. Such a finetuned model, which we call an update, can contain a backdoor: hidden behavior that a secret trigger phrase in the prompt activates. Black-box testing finds a backdoor only if a test input contains the trigger. We ask whether a large language model (LLM) can find the backdoor from the weights instead. A fixed script projects the difference between the weights of the base model and the update onto the vocabulary and writes a one-page summary, in two tables, of the tokens that the finetuning affects most. No text is run through either model. An LLM reads this page and a brief that says what the update should change, and decides whether the update does anything else that is security-relevant. We finetuned Gemma 3 270M with and without a backdoor that makes generated code send its web requests to a different host. The LLM flagged 40 of 47 backdoored full finetunes and described the change correctly in all 40. Of 320 clean full finetunes, each with its own random seed and data, it flagged 7 (2.2%). When we removed the rows that show the backdoor, or when the brief allowed the change, it flagged at most 1 of 47. But we could not show that it is better than a short rule-based script that reads the same page, and the same LLM found more backdoors when it read the output of a cheap check that runs the model. On LoRA adapters it found none. We did not test an adaptive attacker.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

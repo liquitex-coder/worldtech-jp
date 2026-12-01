@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Unified Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory — NewsMatome (EN)</title>
-<meta name="description" content="A Unified Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory — original-language edition. Japanese translation available.">
+<title>Finite-Time Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory — NewsMatome (EN)</title>
+<meta name="description" content="Finite-Time Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9b24e8f201d0.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/9b24e8f201d0.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9b24e8f201d0.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/9b24e8f201d0.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A Unified Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory">
+<meta property="og:title" content="Finite-Time Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"A Unified Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory",
- "inLanguage":"en","datePublished":"2026-10-29T07:00:00+09:00","dateModified":"2026-10-29T07:00:00+09:00",
- "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Finite-Time Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory",
+ "inLanguage":"en","datePublished":"2026-12-02T07:00:00+09:00","dateModified":"2026-12-02T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.33477","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/9b24e8f201d0.html"}
 </script>
@@ -32,14 +32,14 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>A Unified Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/10/29</span></div>
+    <h1>Finite-Time Analysis of Importance-Corrected Momentum Actor-Critic over a Markovian Trajectory</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/02</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/9b24e8f201d0.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2610.33477" rel="nofollow noopener">https://arxiv.org/abs/2610.33477</a></span></div>
-  <div class="article-body"><p>arXiv:2610.33477v1 Announce Type: new 
-Abstract: We present a generic actor-critic method that combines a ridge-regularized pathwise least-squares temporal-difference (LSTD) critic with importance-corrected momentum (ICM) actors. The critic solves a ridge-regularized system per frame by Newton-Schulz inversion and needs no stepsize, no knowledge of the mixing time, and no rank condition. Averaging stochastic policy gradients over frames of $T$ consecutive transitions, the ICM actors incur a frame-dependent gradient bias of order $\frac{1}{T}$. To our knowledge, we establish the first finite-time bounds for ICM actor-critic methods with normalized and unnormalized steps along a single Markovian trajectory. Up to a stationary-to-discounted distribution mismatch, the averaged gradient norm over $K$ updates is bounded by ${\cal O}(K^{-1/3}+\frac{1}{T})$ for normalized steps and by ${\cal O}(K^{-1/4}+\frac{1}{T})$ for unnormalized steps. We specialize these bounds to Muon, normalized stochastic gradient descent (SGD) with momentum, SGD with momentum, and AdaNorm, and compare them in the nuclear norm. With a dimension-free stepsize, Muon confines the factor $\min\{m,n\}^{1/2}$ associated with an $m\times n$ actor parameter matrix to the noise and correction terms. The comparison also characterizes when orthogonalization guarantees a larger noiseless ascent than normalization: exactly when the gradient&#x27;s nuclear rank exceeds the spectral-to-Frobenius curvature ratio.</p></div>
+  <div class="article-body"><p>arXiv:2610.33477v2 Announce Type: replace-cross 
+Abstract: We analyze importance-corrected momentum actor-critic methods on a single continuing Markovian trajectory. Each policy collects $T$ transitions starting where the previous frame ended. A ridge-regularized pathwise least-squares temporal-difference critic fitted by Newton-Schulz inversion on one frame supplies value estimates for the next. Under uniform mixing and bounded, Lipschitz policy scores, the policy-gradient bias splits into a stationary-to-discounted visitation mismatch and a frame bias. In the momentum tracking error, the mismatch telescopes to a single term at the current policy and can leave a nonzero error floor. With the starting state and critic fixed, both the magnitude of the frame bias and its Lipschitz constant with respect to the policy parameters are $\mathcal{O}(T^{-1})$. For fixed $T$ and the prescribed schedules, the bounds on the expected policy-gradient norm averaged over $K$ updates have transients of order $\mathcal{O}(K^{-1/3})$ for normalized steps and $\mathcal{O}(K^{-1/4})$ for unnormalized steps, with constants depending on $T$. The analysis covers a Muon-type actor, normalized and unnormalized stochastic gradient descent with momentum, and stabilized AdaNorm. For an $m\times n$ momentum matrix, $\mathcal{O}(\log(1+\min\{m,n\}))$ Newton-Schulz orthogonalization recursions retain a constant fraction of the exact polar step&#x27;s inner product with the momentum.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
