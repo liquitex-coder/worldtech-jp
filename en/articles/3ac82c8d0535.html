@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval — NewsMatome (EN)</title>
+<meta name="description" content="ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/3ac82c8d0535.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/3ac82c8d0535.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/3ac82c8d0535.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/3ac82c8d0535.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.02602","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/3ac82c8d0535.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/3ac82c8d0535.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>ColPiPNN: Lifting Partition-Based Graph Construction for Scalable Multi-Vector Retrieval</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/04</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/3ac82c8d0535.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.02602" rel="nofollow noopener">https://arxiv.org/abs/2612.02602</a></span></div>
+  <div class="article-body"><p>arXiv:2612.02602v1 Announce Type: cross 
+Abstract: Multi-vector models such as ColBERT represent queries and documents as sets of token vectors, scored by Chamfer similarity, and achieve excellent retrieval accuracy. Multi-vector retrieval systems like PLAID and WARP rely on token-level inverted indexes (IVF). In single-vector search, by contrast, proximity graphs are the standard because they reach high recall while comparing far fewer candidates than IVF. This matters even more under Chamfer, which scores thousands of token pairs per comparison. However, Vamana-style graph building is very slow here because each insertion searches the partial graph using costly Chamfer scores. At query time, naive graph search remains slow under Chamfer even though it scores far fewer documents than IVF.
+  We present ColPiPNN, a native multi-vector graph index. To avoid document-level search at build, ColPiPNN extends PiPNN by partitioning token embeddings into overlapping leaves, aggregating (lifting) within-leaf matches into per-document shortlists, and pruning each with full-token Chamfer scores. At query time, it navigates on 1-bit codes of token-pooled documents with a coarse summary filter and reranks only the final candidates with high-precision Chamfer.
+  We evaluate ColPiPNN on 12 datasets against 8 baselines. To isolate our algorithmic gains, we re-engineered the baselines, speeding up builds by over 17$\times$ and queries by 13$\times$ on average. Against these strengthened baselines, ColPiPNN still builds 2.2$\times$ faster than the fastest competitor on average and achieves 4.5$\times$ higher query throughput at 90\% recall. On MSMARCOv2 (7.95B tokens), which no unmodified baseline can index within our memory or 12hr limit, ColPiPNN builds in 18.6 min on one machine and serves 7500 QPS at 90\% recall. ColPiPNN shows that native proximity graphs are a scalable foundation for billion-token multi-vector retrieval.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

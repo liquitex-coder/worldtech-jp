@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>LAEF: A Lead-Agnostic ECG Foundation Model Towards Point-of-Care Diagnostics — NewsMatome (EN)</title>
-<meta name="description" content="LAEF: A Lead-Agnostic ECG Foundation Model Towards Point-of-Care Diagnostics — original-language edition. Japanese translation available.">
+<title>An ECG foundation model for zero-shot transfer from hospital to point-of-care devices — NewsMatome (EN)</title>
+<meta name="description" content="An ECG foundation model for zero-shot transfer from hospital to point-of-care devices — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/21908839bfb6.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/21908839bfb6.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/21908839bfb6.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/21908839bfb6.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="LAEF: A Lead-Agnostic ECG Foundation Model Towards Point-of-Care Diagnostics">
+<meta property="og:title" content="An ECG foundation model for zero-shot transfer from hospital to point-of-care devices">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"LAEF: A Lead-Agnostic ECG Foundation Model Towards Point-of-Care Diagnostics",
- "inLanguage":"en","datePublished":"2026-08-06T07:00:00+09:00","dateModified":"2026-08-06T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"An ECG foundation model for zero-shot transfer from hospital to point-of-care devices",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.03690","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/21908839bfb6.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>LAEF: A Lead-Agnostic ECG Foundation Model Towards Point-of-Care Diagnostics</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/08/06</span></div>
+    <h1>An ECG foundation model for zero-shot transfer from hospital to point-of-care devices</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/04</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/21908839bfb6.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.03690" rel="nofollow noopener">https://arxiv.org/abs/2608.03690</a></span></div>
-  <div class="article-body"><p>arXiv:2608.03690v1 Announce Type: new 
-Abstract: Point-of-care cardiac devices such as smartwatches and handheld ECG recorders typically capture 1--2 leads, yet existing ECG foundation models are architecturally constrained to fixed 12-lead inputs, degrading or failing under these reduced configurations. We introduce LAEF (Lead-Agnostic ECG Foundation), a 7M-parameter ECG foundation model that can natively process any lead subset without zero-padding or architectural modification. LAEF represents ECGs as variable-size spatiotemporal graphs with physiologically motivated intra- and inter-lead connectivity, processed by a Graph Attention Network that scales naturally with active lead count.Pre-trained on 9.2M 12-lead ECGs via masked node modelling with stochastic lead sampling, LAEF learns representations robust to lead configuration. Across 18 downstream datasets, LAEF is on par with specialized 12-lead baselines over 12$\times$ larger at full lead availability. Under direct point-of-care-oriented diagnostics (1--2 leads), it outperforms all zero-padded alternatives on 17 out of 18 datasets with with a single randomly sampled lead and on 14 out of 18 with 2 leads, with an average AUROC gain of +3.2 points. Representation analysis links this advantage to architectural lead-agnosticism, and a lead-importance study across 164 cardiovascular conditions shows population-level performance is stable across single standard input leads while still recovering established clinically lead-condition associations.</p></div>
+  <div class="article-body"><p>arXiv:2608.03690v3 Announce Type: replace 
+Abstract: Electrocardiogram (ECG) recording is extending beyond hospitals to point-of-care devices that record one or two leads, where public labelled data is too scarce to build foundation models (FMs) as for 12-lead ECGs. Whether existing 12-lead FMs transfer reliably to point-of-care ECGs without retraining remains unclear. We show that seven published FMs reach a zero-shot AUROC of 41-81% on two real point-of-care datasets and, under simulated reduction to one or two leads, lose 12-35 AUROC points on average and gain 0.15-0.23 in mean absolute error across 29 benchmarks covering 1,673 clinical targets. We present RELAY, a 7-million-parameter FM that represents ECGs as graphs of segments from whichever leads are recorded, without filling missing ones or knowing their identities. Pretrained on 9.2 million 12-lead ECGs, RELAY is competitive with 12 leads, ranks first on both point-of-care datasets and on 26 and 22 of 29 benchmarks with one and two leads sampled randomly, and keeps the most informative operating point when 12-lead thresholds are applied to device recordings. Matched ablations show that omitting absent leads, rather than filling them, reduces what RELAY loses in transfer. ECG FMs should therefore be judged across all acquisition settings, not on 12-lead benchmarks alone.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

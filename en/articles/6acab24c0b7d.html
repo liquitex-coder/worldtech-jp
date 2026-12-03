@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions — NewsMatome (EN)</title>
-<meta name="description" content="What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions — original-language edition. Japanese translation available.">
+<title>Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID — NewsMatome (EN)</title>
+<meta name="description" content="Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6acab24c0b7d.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/6acab24c0b7d.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6acab24c0b7d.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/6acab24c0b7d.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions">
+<meta property="og:title" content="Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions",
- "inLanguage":"en","datePublished":"2026-08-12T07:00:00+09:00","dateModified":"2026-08-12T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.08944","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/6acab24c0b7d.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>What Would Fix This RAG Failure? Auditing Counterfactual Response with Paired Evidence Interventions</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/08/12</span></div>
+    <h1>Forensic Paired Auditing of Multi-Hop Retrieval with Pair-ID</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/04</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/6acab24c0b7d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.08944" rel="nofollow noopener">https://arxiv.org/abs/2608.08944</a></span></div>
-  <div class="article-body"><p>arXiv:2608.08944v1 Announce Type: cross 
-Abstract: A failed retrieval-augmented generation (RAG) answer can be consistent with several unseen responses to evidence repair. We introduce Pair-ID, an offline audit that holds one query, retrieval state, and reader constant, then crosses two operations, adding missing support and deleting verified nonsupport, to measure a same-failure counterfactual response vector. A complete funnel over 19,981 benchmark queries identifies 11,105 eligible Qwen failures, from which a prospectively fixed SHA-256 ordering selects 1,200 before generating any sampled response. Among 1,190 regenerated-valid failures, support addition repairs 197/600 JOINT cases (0.328, 95% CI [0.292, 0.367]), and deletion repairs 162/1,190 cases (0.136, 95% CI [0.117, 0.155]); length- and position-matched shams retain semantic contrasts of 0.223 and 0.101. The original view carries partial predictive signal for individual response cells (macro AUROC 0.678; Brier 0.152 versus 0.160 for a marginal baseline), but exact-vector accuracy, 0.637, does not exceed the 0.646 majority-vector baseline, and vector macro-F1 is 0.170. Across four readers, both marginal sensitivities recur, while pooled exact-vector agreement is 0.675-0.765 and JOINT-only agreement falls to 0.538-0.691. These results show that evidence sensitivity occurs at meaningful rates in the hash-selected eligible-failure sample, is only partially predictable from the observed failure, and is conditional on the reader. The evidence supports a frame-scoped offline response audit, not an information-theoretic impossibility result, reader-independent taxonomy, or runtime repair policy.</p></div>
+  <div class="article-body"><p>arXiv:2608.08944v2 Announce Type: replace-cross 
+Abstract: A multi-hop retrieval system can acquire a correct answer and still return an incorrect one. We introduce Pair-ID, a paired audit that tracks how evidence edits, retrieval actions, and answer return contribute to the final score. We cross support addition with passage removal, then test retrieval feedback on a separate sample by restoring the original context and fixing five candidate actions. On 1,024 held-out HotpotQA and 2WikiMultiHopQA questions, temporary deletion and intact-context diagnosis yielded different actions in 45.4% of question-seed pairs. With direct return, their exact-match difference was +0.33 percentage points (95% interval -0.55 to +1.21). The targeted selector with a verifier trailed fixed challenge search by 8.72 points and used 0.261 more allocated GPU seconds per question. In a post-hoc ablation on the same selected actions, the verifier lowered exact match by 8.11 points. With direct return on both paths, the targeted selector was 0.62 points below fixed search.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
