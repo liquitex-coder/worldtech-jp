@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Cloud-ScPO: Hidden-State Geometry for Semi-Supervised Preference Optimization in LLM Reasoning — NewsMatome (EN)</title>
-<meta name="description" content="Cloud-ScPO: Hidden-State Geometry for Semi-Supervised Preference Optimization in LLM Reasoning — original-language edition. Japanese translation available.">
+<title>CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning — NewsMatome (EN)</title>
+<meta name="description" content="CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/61e75559020b.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/61e75559020b.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/61e75559020b.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/61e75559020b.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Cloud-ScPO: Hidden-State Geometry for Semi-Supervised Preference Optimization in LLM Reasoning">
+<meta property="og:title" content="CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Cloud-ScPO: Hidden-State Geometry for Semi-Supervised Preference Optimization in LLM Reasoning",
- "inLanguage":"en","datePublished":"2026-08-18T07:00:00+09:00","dateModified":"2026-08-18T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.01014","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/61e75559020b.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Cloud-ScPO: Hidden-State Geometry for Semi-Supervised Preference Optimization in LLM Reasoning</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/18</span></div>
+    <h1>CSPO: Hidden-State Cloud Geometry for Semi-Supervised Preference Optimization in LLM Reasoning</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/04</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/61e75559020b.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.01014" rel="nofollow noopener">https://arxiv.org/abs/2608.01014</a></span></div>
-  <div class="article-body"><p>arXiv:2608.01014v2 Announce Type: replace-cross 
-Abstract: Preference optimization improves mathematical reasoning in large language models (LLMs), but reliable chosen-rejected pairs usually require verified answers, human annotations, or external reward models. We investigate whether preference supervision can instead be derived from the model&#x27;s internal representation geometry in a semi-supervised setting. Our analysis shows that reasoning trajectories generated across different mathematical problems form structured global point clouds in which correct and incorrect trajectories exhibit different geometric organization. Based on this observation, we propose Cloud-ScPO, a topology-guided preference-mining framework that uses a small labeled set to construct multiple correct and incorrect reference Clouds. Each trajectory is represented by a mean-pooled hidden state and scored against connectivity-induced components using a component-level soft $k$-nearest-neighbor measure averaged across reference banks. We combine this cross-problem Cloud signal with prompt-level self-consistency: self-consistency determines the answer-level preference direction, while Cloud scoring selects concrete trajectories and filters pairs by their score margin. Experiments on GSM8K and MATH-Numeric across four model settings show that Cloud-ScPO consistently improves over ScPO, with gains of up to 4.49% on GSM8K and 4.19% on MATH-Numeric. Pair-level analyses further show that Cloud-ScPO maintains comparable correctness reliability while more effectively separating informative chosen trajectories from incomplete, repetitive, or otherwise low-quality rejected responses.</p></div>
+  <div class="article-body"><p>arXiv:2608.01014v3 Announce Type: replace-cross 
+Abstract: Preference optimization improves mathematical reasoning in large language models (LLMs), yet building reliable preference pairs typically requires costly external supervision. We investigate whether preference supervision can instead be derived from a model&#x27;s internal representation geometry in a semi-supervised setting. Across distinct math problems, reasoning trajectories form global point clouds in which correct solutions cluster more densely and merge into connected components at smaller distance scales than incorrect ones. Leveraging this structure, we propose Cloud-guided Semi-supervised Preference Optimization (CSPO). From a small labeled set, CSPO embeds verified correct and incorrect rollouts by the normalized mean of their final-layer response-token hidden states and samples multiple pairs of correct and incorrect reference clouds. To mine preference pairs on a much larger unlabeled set, CSPO samples multiple rollouts per unlabeled problem and scores each one against these labeled reference clouds, contrasting its soft k-nearest-neighbor proximity to early connected components in the correct versus incorrect clouds. For each unlabeled problem, majority voting over sampled answers selects the preferred and rejected answers, while the cloud score chooses the highest-scoring majority trajectory and lowest-scoring minority trajectory and retains only pairs with the largest score gap. Across four model settings on GSM8K and MATH-Numeric, CSPO outperforms strong semi-supervised baselines by up to 4.49 and 4.19 percentage points, respectively, using far fewer pairs than an external reward model. Pair-level diagnostics confirm that CSPO preserves correctness reliability while more cleanly separating well-formed chosen trajectories from incomplete, repetitive, or corrupted rejections.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

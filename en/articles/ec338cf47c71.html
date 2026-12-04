@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence — NewsMatome (EN)</title>
-<meta name="description" content="CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence — original-language edition. Japanese translation available.">
+<title>CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence — NewsMatome (EN)</title>
+<meta name="description" content="CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ec338cf47c71.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/ec338cf47c71.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ec338cf47c71.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/ec338cf47c71.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence">
+<meta property="og:title" content="CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence",
- "inLanguage":"en","datePublished":"2026-08-21T07:00:00+09:00","dateModified":"2026-08-21T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.18613","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/ec338cf47c71.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>CTIFoundry: An Agent-Native Corpus Scaffold for Cyber Threat Intelligence</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/21</span></div>
+    <h1>CortexCTI: From Knowledge Repositories to Agent-Native Knowledge Infrastructure for Cyber Threat Intelligence</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/04</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/ec338cf47c71.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.18613" rel="nofollow noopener">https://arxiv.org/abs/2608.18613</a></span></div>
-  <div class="article-body"><p>arXiv:2608.18613v1 Announce Type: new 
-Abstract: Cyber threat intelligence (CTI) is increasingly consumed not by human analysts but by LLM agents that compose multi-step investigations at query time. The harness side of this shift has matured rapidly (planning loops, tool protocols, context management), but the corpus side has not: threat reports and vulnerability databases are still packaged for retrieval-augmented generation, as opaque chunks behind an embedding index. We argue that this substrate, not model capability, is the bottleneck on agentic CTI investigation, and present CTIFoundry, an agent-native corpus scaffold. At build time, CTIFoundry materializes the latent structure of a CTI corpus: a deterministic ontology graph over four authoritative knowledge bases (CVE, CWE, CAPEC, ATT&amp;CK) whose official cross-references become typed, traversable edges; a span-grounded report layer whose canonical, alias-resolved cross-vendor entities index provenance-carrying chunks; and hybrid dense+lexical retrieval surfaces. At query time this structure is exposed through seven typed tools and three procedural skills mounted on a stock open-source agent harness. On the public CTIConnect benchmark, swapping only the action surface lifts the identically-harnessed agent by +0.19 to +0.28 overall F1 across a four-model, two-provider panel: a small model on CTIFoundry surpasses a flagship on the flat substrate, and the gain is not bought with search effort, since on both Claude models the scaffolded agent is more accurate at roughly half the tool calls. An ablation attributes it: typed structure carries the larger share, procedural skills convert structure into discipline, and the two compose super-additively, because skills bind only to structure that exists.</p></div>
+  <div class="article-body"><p>arXiv:2608.18613v3 Announce Type: replace 
+Abstract: Cyber threat intelligence (CTI) serves as important knowledge repositories in support of threat investigations, while existing research focuses on constructing repositories and representing threat knowledge, leaving dynamic, interactive queries to downstream applications such as diverse LLM-based agents. Since agents increasingly adopted in threat investigations span heterogeneous CTI sources and adapts evidence-specific operations, we argue that CTI research should move beyond static knowledge construction toward a paradigm unifying data structures and operations. Accordingly, we propose CortexCTI, an agent-native CTI infrastructure integrating heterogeneous CTI sources within a shared knowledge base and provides a unified operational interface for agents. To achieve unified representation, CortexCTI constructs deterministic security entity concepts and entity relations as the foundational CTI storage, while complementing these ontological threat records by linking entity evidence across diverse CTI reports to support heterogeneous data storage. Building on this foundation, CortexCTI provides a hybrid query interface that combines CTI ontology traversal with semantic similarity retrieval. We package CortexCTI as modular infrastructure for agents, with extensible typed tools for CTI operations, and task-specific analytical skills. Our nine-task CTI evaluation shows that gpt-5.4 and claude-haiku-4-5 agents using CortexCTI improve F1 by 22.3 and 26.0 points, respectively. Furthermore, both Claude models make approximately half as many tool calls with CortexCTI as with their respective baselines, while 1168 end-to-end investigations using gpt-5.4 average only 2.6 US cents each. Taken together, these results demonstrate that building agent-native knowledge infrastructure from CTI repositories enables more accurate and efficient investigations.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

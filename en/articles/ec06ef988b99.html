@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"CacheRouter: A Dual-Path Tool Routing Architecture with Cache-Preserving Main-Model Isolation for Long-Tail Tool Discovery",
- "inLanguage":"en","datePublished":"2026-08-26T07:00:00+09:00","dateModified":"2026-08-26T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-04T07:00:00+09:00","dateModified":"2026-12-04T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.22708","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/ec06ef988b99.html"}
@@ -35,11 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>CacheRouter: A Dual-Path Tool Routing Architecture with Cache-Preserving Main-Model Isolation for Long-Tail Tool Discovery</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/26</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/04</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/ec06ef988b99.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.22708" rel="nofollow noopener">https://arxiv.org/abs/2608.22708</a></span></div>
-  <div class="article-body"><p>arXiv:2608.22708v1 Announce Type: new 
-Abstract: Tool use in LLM systems faces a structural trade-off. Progressive disclosure keeps the prompt small by showing only the tools relevant to the current task, while prompt caching rewards a request prefix that stays fixed across calls; every change to the visible tool list invalidates the cached prefix. This paper treats the trade-off as a problem of request architecture and proposes a dual-path routing design that assigns tool selection and tool delivery to separate channels. The main model always sees a small, fixed set of core tools, so the head of its request is unchanged across calls; all other tools are reached through an independent routing channel, in which a router sub-model searches the full tool list, selects one tool, executes it, and returns the result. Tool registration is automated from source code and supports runtime updates, so the tool set can grow without modifying the main model&#x27;s request prefix. The design generalizes progressive disclosure: capabilities are disclosed through the routing channel, and the main model&#x27;s prefix stays stable. A prototype implementation was exercised on 55 functional queries and a 30-turn dialogue; token-level cache hit rates reached 90.99% and 95.2%, cutting input cost to about 12.0% and 8.0% of a no-cache baseline under DeepSeek&#x27;s pricing, where cache-hit input tokens cost roughly 1/30 of cache-miss tokens.</p></div>
+  <div class="article-body"><p>arXiv:2608.22708v2 Announce Type: replace 
+Abstract: Progressive tool disclosure reduces prompt length, but inserting retrieved tool definitions into the main model&#x27;s request can disrupt prefix caching and offset the token savings. We propose CacheRouter, a dual-path architecture that keeps a fixed core tool interface in the main model and delegates long-tail tool retrieval and execution to a separate routing model. Automatic registration and runtime registry updates allow the tool repository to evolve without adding definitions to the main-model interface. In a 30-question comparison, CacheRouter completed all tasks and used approximately half the input tokens of full disclosure while maintaining a comparable token-level cache hit rate, and across the 40 queries of Experiments 1--7 it reached a 90.99\% hit rate. Relative to append-only progressive disclosure, its hit rate increased from 90.86\% to 96.40\%, and its input charge decreased by 43.3\% at a cache-hit to cache-miss input-price ratio of 1:50. In these runs, the fixed-core path matched full disclosures hit rate at about half the input volume, while the router preserved access to four long-tail tasks.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
