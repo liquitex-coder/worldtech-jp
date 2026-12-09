@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Beyond Importance Sampling: Rejection Policy Optimization — NewsMatome (EN)</title>
+<meta name="description" content="Beyond Importance Sampling: Rejection Policy Optimization — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/833af7d17de8.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/833af7d17de8.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/833af7d17de8.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/833af7d17de8.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Beyond Importance Sampling: Rejection Policy Optimization">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Beyond Importance Sampling: Rejection Policy Optimization",
+ "inLanguage":"en","datePublished":"2026-12-09T07:00:00+09:00","dateModified":"2026-12-09T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2604.14895","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/833af7d17de8.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/833af7d17de8.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Beyond Importance Sampling: Rejection Policy Optimization</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/09</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/833af7d17de8.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2604.14895" rel="nofollow noopener">https://arxiv.org/abs/2604.14895</a></span></div>
+  <div class="article-body"><p>arXiv:2604.14895v2 Announce Type: replace 
+Abstract: Policy optimizers that reuse each batch of rollouts for several epochs weight every sample by the importance ratio $r_\theta=\pi_\theta/\pi_\text{old}$ or by a clipped version of it. We study an alternative, \textbf{Rejection Policy Optimization (RPO)}, whose surrogate replaces $r_\theta$ with a bounded, differentiable \emph{acceptance gate} $g(r_\theta)\in[0,1]$. The operative quantity is not the gate itself but the effective gradient weight $w(r)=r\,g&#x27;(r)$ that it induces: for the sigmoid gate used throughout, $g\to1$ while $w\to0$ as $r\to\infty$, so the gradient contribution of extreme-ratio samples is smoothly suppressed. At the level of the surrogate, we show that the RPO gradient deviates from the importance-weighted surrogate gradient by an amount that stays finite under heavy-tailed ratios, that its single-sample gradient estimator has a bounded second moment whenever $w$ is bounded, and that a max-state KL trust region yields an approximate policy-improvement bound that also covers the sigmoid gate. In practice RPO is combined with an adaptive KL penalty. On four MuJoCo tasks (3 seeds, $10^6$ steps) RPO matches or exceeds PPO in mean return, but a matched control shows that the adaptive KL penalty accounts for most of the stabilisation: on HalfCheetah, PPO with the same penalty reaches $3228\pm89$ versus $3392\pm516$ for RPO, a difference that our runs do not resolve. In online preference fine-tuning of \texttt{Qwen2.5-1.5B-Instruct}, a dual-ratio variant attains reward comparable to GRPO ($0.243\pm0.056$ vs.\ $0.236\pm0.023$, 3 seeds) at a lower reference divergence over iterations 300--400; over the final 100 iterations its reward is lower and more variable across seeds.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

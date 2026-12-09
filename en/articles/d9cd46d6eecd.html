@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation — NewsMatome (EN)</title>
-<meta name="description" content="When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation — original-language edition. Japanese translation available.">
+<title>When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets — NewsMatome (EN)</title>
+<meta name="description" content="When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d9cd46d6eecd.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/d9cd46d6eecd.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d9cd46d6eecd.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/d9cd46d6eecd.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation">
+<meta property="og:title" content="When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation",
- "inLanguage":"en","datePublished":"2026-09-11T07:00:00+09:00","dateModified":"2026-09-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets",
+ "inLanguage":"en","datePublished":"2026-12-09T07:00:00+09:00","dateModified":"2026-12-09T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.29054","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/d9cd46d6eecd.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>When Can Conformal Risk Control Certify LLM Outputs? Bounds, Impossibility, and Adaptation for Structured Generation</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/09/11</span></div>
+    <h1>When Can Risk Control Certify LLM Outputs? Feasibility under Abstention Budgets</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/09</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/d9cd46d6eecd.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.29054" rel="nofollow noopener">https://arxiv.org/abs/2606.29054</a></span></div>
-  <div class="article-body"><p>arXiv:2606.29054v2 Announce Type: replace 
-Abstract: Large language models (LLMs) deployed for structured generation (NER, JSON extraction, QA, and classification) lack formal reliability guarantees, and standard heuristic abstention policies violate user-specified risk targets on 7.5--12.5% of settings, with no per-deployment guarantee. We characterize when conformal risk control (CRC) can certify structured LLM outputs and when it provably cannot. First, we prove a sharpened, attained feasibility frontier: when base risk \mu exceeds target \alpha, any distribution-free method must abstain on at least (\mu-\alpha)/(M-\alpha) of inputs, yielding a closed-form feasibility test that decides whether CRC can work before running it. Second, we establish a proven certification phase diagram across Hoeffding, empirical Bernstein, and a betting-based e-CRC bound, verified over 716 configurations (six open-weight models 3B--72B, eight datasets, six scores): at strict targets (\alpha &lt;= 0.20) the certified sets are nested (51/72/80 certified; Hoeffding-to-Bernstein the largest upgrade, +41%; e-CRC best under calibration scarcity), while at relaxed targets the Hoeffding-Bernstein ordering reverses at a closed-form frontier. Third, we show a negative shift result with a constructive counterpart: under cross-dataset shift the target is violated on 14 of 16 transfers by static CRC and every tested adaptive-conformal-inference (ACI) step size, yet a full-feedback anytime-valid monitor certifies 0 of 16 while remaining non-vacuous. Relaxing the target to \alpha = 0.40 unlocks practical certification (28% NER, 13% QA, 19% CLS). The framework gives a three-step deployment recipe: check feasibility, select the bound and score, then re-check under shift.</p></div>
+  <div class="article-body"><p>arXiv:2606.29054v3 Announce Type: replace 
+Abstract: Selective prediction lets a language model withhold outputs so that those it emits meet a risk target $\alpha$, while the withheld share stays within a budget $\beta$. Let $\mu$ be the base risk, the mean loss when every input is answered, and $M$ a bound on the loss. Every selector that meets $\alpha$ withholds at least $(\mu-\alpha)/(M-\alpha)$ of inputs, so none meets both requirements when $\mu&gt;\alpha+\beta(M-\alpha)$, whatever its confidence score. An audit of this boundary needs losses on a labelled sample and no score. It returns one of three verdicts: answering every input meets $\alpha$; no selector meets both requirements; or unresolved: the audit cannot decide, and calibrating a score is the next step. Given an i.i.d. labelled sample from one model on one dataset, the verdicts at all $(\alpha,\beta)$ are correct simultaneously with probability at least a chosen level, 0.80 here. We characterize when this lower bound on abstention is attained, decompose the least abstention of a valid score threshold above it, and give a distribution-aware audit. In a case study of 44 problems (six open-weight models on eight datasets for named-entity recognition, question answering, multiple-choice classification and synthetic JSON extraction; a problem is a model with its prompt, parser and loss on one dataset), the audit at $(\alpha,\beta)=(0.10,0.20)$ settles 35: for 31 no selector meets both, and for 4, all synthetic JSON, answering every input meets $\alpha$. Six of the other nine have agreement scores, and a joint certificate of risk and abstention certifies none of them at this pair. We recommend auditing base risk against $\alpha+\beta(M-\alpha)$ before building or tuning a score: above this boundary no score can help.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
