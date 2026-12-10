@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Uncertainty-Aware Reward Discounting for Mitigating Reward Hacking — NewsMatome (EN)</title>
-<meta name="description" content="Uncertainty-Aware Reward Discounting for Mitigating Reward Hacking — original-language edition. Japanese translation available.">
+<title>When Does Annotator Disagreement Protect Against Reward Misspecification? Objective-Level versus Decision-Time Uncertainty Discounting — NewsMatome (EN)</title>
+<meta name="description" content="When Does Annotator Disagreement Protect Against Reward Misspecification? Objective-Level versus Decision-Time Uncertainty Discounting — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b8a22b611d6e.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/b8a22b611d6e.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b8a22b611d6e.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/b8a22b611d6e.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Uncertainty-Aware Reward Discounting for Mitigating Reward Hacking">
+<meta property="og:title" content="When Does Annotator Disagreement Protect Against Reward Misspecification? Objective-Level versus Decision-Time Uncertainty Discounting">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Uncertainty-Aware Reward Discounting for Mitigating Reward Hacking",
- "inLanguage":"en","datePublished":"2026-06-30T07:00:00+09:00","dateModified":"2026-06-30T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"When Does Annotator Disagreement Protect Against Reward Misspecification? Objective-Level versus Decision-Time Uncertainty Discounting",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2604.26360","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/b8a22b611d6e.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Uncertainty-Aware Reward Discounting for Mitigating Reward Hacking</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/06/30</span></div>
+    <h1>When Does Annotator Disagreement Protect Against Reward Misspecification? Objective-Level versus Decision-Time Uncertainty Discounting</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/b8a22b611d6e.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2604.26360" rel="nofollow noopener">https://arxiv.org/abs/2604.26360</a></span></div>
-  <div class="article-body"><p>arXiv:2604.26360v2 Announce Type: replace 
-Abstract: Reinforcement learning from human feedback (RLHF) systems face a compounding alignment challenge: not only are learned reward models uncertain about unseen state-action pairs, but the human preference annotations they are trained on are themselves inconsistent, context-dependent, and noisy. Existing approaches address these uncertainty sources in isolation - epistemic uncertainty is used to guide exploration, while preference uncertainty is absorbed during reward model training but discarded during policy optimization. We introduce Uncertainty-Aware Reward Discounting (UARD), a principled framework that jointly models epistemic uncertainty in value estimation via ensemble disagreement and aleatoric uncertainty in human preference annotations via annotator variability, combining these signals through a confidence-adjusted Reliability Filter that adaptively modulates reward weighting during policy optimization. We prove that this dynamic discounting preserves the contraction property of the Bellman operator, guaranteeing convergence to a unique fixed point, and provide an information-theoretic justification grounded in the Information Bottleneck principle. Empirically, UARD reduces reward hacking incidents by up to 93.6% across discrete decision-making and continuous control benchmarks (MuJoCo) compared to nine baselines including DQN, Ensemble-DQN, CQL, CPO, TRPO, SAC, EDAC, SUNRISE, and PPO, while maintaining competitive task performance on well-specified rewards. Under annotation noise ranging from 10% to 30% Gaussian perturbation, UARD retains near-zero safety violations compared to baselines&#x27; near-linear degradation. These results demonstrate that treating uncertainty as an active component of the optimization objective - rather than a passive diagnostic signal - provides a principled pathway toward more reliable and aligned RL systems.</p></div>
+  <div class="article-body"><p>arXiv:2604.26360v3 Announce Type: replace 
+Abstract: Reward models are trained on proxy signals that a policy can exploit, and a penalty driven by annotator disagreement is a natural remedy. We separate three reasons such a penalty can help: where it enters the learner, whether it carries information about the proxy/true gap, and whether it merely makes steps costly (time pressure). In gridworlds with a repeatable proxy-reward trap, applying the signal at decision time never reaches the goal (0/20 seeds), while discounting the reward inside the Bellman backup does (20/20 on 6x6). Four model-uncertainty-only baselines reach at most 0.10 goal rate, against 0.95-1.00 for reward-level disagreement discounts (pre-registered). We prove that a fixed-weight discount keeps the $\gamma$-contraction while the argument fails for value-dependent weights; that in continuing tasks disagreement must be informative about the proxy/true gap; that in episodic tasks even a constant penalty can protect through time pressure, with an exact threshold matching value iteration; and that the sign-safe form loses protection at very large penalties. Protection rises with the informativeness $\rho$ of the disagreement in tabular and frozen-language-model tasks (sign-safe, 6x6: goal rate 1.00, 1.00, 0.60, 0.00 at $\rho = 1, 0.5, 0.25, 0$). Neither the reciprocal nor the subtractive form dominates: each has a task-dependent working window. A neural replication shows the same ordering, but a constant penalty at a matched level also reaches the goal there, as time pressure predicts, so we do not claim informativeness in that setting. On real annotators (MultiPref, and a frozen language-model judge), disagreement marks unreliable labels (proxy-expert agreement 88% versus 75% on MultiPref), yet weighting a reward model by it gives no detectable gain at our statistical power. We report these nulls, and every control that missed its prediction, alongside the positive results.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading — NewsMatome (EN)</title>
+<meta name="description" content="Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c4dd9d02fbc7.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c4dd9d02fbc7.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c4dd9d02fbc7.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c4dd9d02fbc7.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.14885","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c4dd9d02fbc7.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/c4dd9d02fbc7.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Ferry: Coordinated Expert Movement in Lossless Batched MoE Offloading</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c4dd9d02fbc7.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.14885" rel="nofollow noopener">https://arxiv.org/abs/2612.14885</a></span></div>
+  <div class="article-body"><p>arXiv:2612.14885v1 Announce Type: cross 
+Abstract: Batching amortizes weight transfers when offloading dense LLMs, yet it can backfire for mixture-of-experts (MoE) models. Because requests in a batch can activate different experts, a larger batch may require more experts than the GPU cache can hold and more PCIe transfers than computation can hide. Addressing these bottlenecks in isolation falls short: better caching leaves fewer reliable prefetch candidates, while shorter transfers allow more prefetches to fit within the compute-transfer overlap window. We present Ferry, a lossless MoE offloading system that coordinates expert movement to minimize exposed transfer time. Built on an expert activation predictor and a shared GPU frame pool, Ferry integrates three components: (1) a lookahead cache that combines decayed access history with next-step forecasts to retain experts with high near-term demand; (2) a window-aware prefetcher that measures the overlap window online and adjusts prefetch depth to maximize expected latency savings; and (3) an expert transport pipeline that overlaps transfers of losslessly compressed weights with GPU decompression. Across Switch-large-128, Qwen3-30B-A3B, and Mixtral-8x7B on RTX 4090D and A40 at batch sizes 1-32, Ferry achieves 1.18-2.95x the decode throughput of the fastest baseline among vLLM, llama.cpp, DeepSpeed, MoE-Infinity, and Diff-MoE, and reduces time to first token by 34.0% on average relative to the lowest-latency baseline.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

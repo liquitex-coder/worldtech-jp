@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs — NewsMatome (EN)</title>
+<meta name="description" content="Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/62bf2af236eb.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/62bf2af236eb.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/62bf2af236eb.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/62bf2af236eb.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2611.30027","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/62bf2af236eb.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/62bf2af236eb.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Faster than FP8 Without FP4 Hardware: 4-bit KV-Cache Decoding on Hopper GPUs</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/62bf2af236eb.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2611.30027" rel="nofollow noopener">https://arxiv.org/abs/2611.30027</a></span></div>
+  <div class="article-body"><p>arXiv:2611.30027v3 Announce Type: replace 
+Abstract: Hopper GPUs (H100, H200, H20) are widely deployed for LLM inference but have no FP4 hardware, and on them the 4-bit KV caches that vLLM ships decode more slowly than FP8. We show that this is a property of current kernels, not of the formats. At full memory bandwidth an H200 can issue only about 7 thread instructions per byte, and NVBit counts show that vLLM&#x27;s 4-bit kernels execute 2--6$\times$ that. Before the runs, this budget predicted that FlashInfer&#x27;s NVFP4 kernel would keep its H200 time on an H100 (same issue rate, 30\% less bandwidth) while FP8 slows down; both held. A kernel that cuts the instruction count to about the budget and overlaps loading with decoding is 1.10--1.48$\times$ faster than the fastest FP8 kernels we found (TensorRT-LLM&#x27;s XQA and FlashAttention-4&#x27;s native FP8) at 11 shapes with the best split count per shape (1.00--1.47$\times$ with the fixed split rule of our vLLM plugin). Because every E2M1 value is exactly an E4M3 value, K and V can also run on FP8 tensor cores; regrouping NVFP4&#x27;s non-power-of-two block scale to one scale per 32-dimension step raises the margin to 1.22--1.76$\times$. In vLLM on Llama-3.1-8B, decode steps are 1.12--1.64$\times$ faster than FlashInfer FP8 at batch 8 and above and the cache holds 1.63$\times$ the tokens; on Qwen3-32B one H200 sustains at least 1.20$\times$ FP8&#x27;s request rate in a test fixed in advance. Accuracy losses against BF16 KV above about 3.5 points are excluded on five models. The speed gains are for decode-dominated serving. At 120K tokens our 4-bit cache loses 15 points against BF16 KV, about as much as vLLM&#x27;s default FP8 path.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

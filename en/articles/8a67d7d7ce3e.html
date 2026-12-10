@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation — NewsMatome (EN)</title>
+<meta name="description" content="Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8a67d7d7ce3e.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/8a67d7d7ce3e.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8a67d7d7ce3e.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/8a67d7d7ce3e.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.15161","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/8a67d7d7ce3e.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/8a67d7d7ce3e.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Expert Tiering on Unified Memory: Running a 188 GB Mixture-of-Experts Model on a 128 GB GPU Workstation</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/8a67d7d7ce3e.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.15161" rel="nofollow noopener">https://arxiv.org/abs/2612.15161</a></span></div>
+  <div class="article-body"><p>arXiv:2612.15161v1 Announce Type: cross 
+Abstract: The 188 GB 8-bit version of the Qwen3.8-Flash-Next mixture-of-experts model exceeds the 128 GB of unified memory on a DGX Spark. Each token uses only a fraction of the experts, but fetching them from SSD can leave the GPU idle. The CPU and GPU share DRAM bandwidth, and a second copy of an expert displaces another. We implemented a single-copy expert tier in the Strata engine. During decoding, each cached expert occupies one location in DRAM, and the GPU computes every routed expert. While the GPU computes a layer&#x27;s resident experts, unbuffered reads bring the missing ones directly from the SSD into registered host slots that the GPU can read in place. Next-layer routing prediction starts reads one layer early. With 60% of the experts resident and multi-token prediction (MTP) drafts enabled, our tier decoded at 30.0 tokens/s and used 82 GiB (17.6 tokens/s without drafts). The fastest exact Strata 0.2.6 configuration we measured at comparable memory use, with unbuffered reads forced on, reached 11.6 tokens/s with MTP and 10.2 without, and used 86 GiB; llama.cpp computing every expert on the CPU reached 8.8 tokens/s with its own MTP drafts and 5.2 without. Across six prompts run twice, all six tier configurations produced the same output strings as the 45%-resident run with drafts disabled. We also remove a limit in Strata&#x27;s verification window that sent a share of MTP&#x27;s missed experts to the CPU, characterize the GB10&#x27;s memory paths, and measure the routing locality that bounds expert caches.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

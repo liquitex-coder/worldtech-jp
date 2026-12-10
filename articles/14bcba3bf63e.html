@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do) — NewsMatome</title>
-<meta name="description" content="Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)（EN→JA 翻訳・出典付き）">
+<title>When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery — NewsMatome</title>
+<meta name="description" content="When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/14bcba3bf63e.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/14bcba3bf63e.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/14bcba3bf63e.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)">
-<meta property="og:description" content="Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery">
+<meta property="og:description" content="When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)",
- "inLanguage":"ja","datePublished":"2026-06-17T07:00:00+09:00","dateModified":"2026-06-17T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery",
+ "inLanguage":"ja","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2605.09169","url":"https://liquitex-coder.github.io/worldtech-jp/articles/14bcba3bf63e.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)</h1>
+      <h1>When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/06/17 07:00</span><span>· 更新 2026/06/17</span>
+        <span>公開 2026/12/10 07:00</span><span>· 更新 2026/12/10</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2605.09169" rel="nofollow noopener">Prediction Bottlenecks Don&#x27;t Discover Causal Structure (But Here&#x27;s What They Actually Do)</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2605.09169" rel="nofollow noopener">When Predictive Weights Look Causal: An Audit Protocol for Interpretability-Based Discovery</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2605.09169v2 Announce Type: replace 
-Abstract: A Mamba state-space model trained only for next-step prediction appears to recover Granger-causal structure through a simple readout $S = |W_{out} W_{in}|$, with early experiments suggesting the phenomenon generalized across architectures and benefited from interventional data at $p &lt; 10^{-5}$. We package the protocol used to test that claim -- standardized synthetic generators (VAR/Lorenz/CauseMe-style), three intervention semantics ($do(X=c)$, soft-noise, random-forcing), edge-provenance cards on three real datasets, and size-matched control arms -- as a reusable falsification benchmark, and walk the claim through it in five stages. The method-level claim does not survive: (i) a plain linear bottleneck does as well or better; (ii) tuned Lasso beats the bottleneck on synthetic CauseMe-style benchmarks, and on Lorenz-96 (the only real benchmark with unambiguous ground truth) classical PCMCI and Granger lead a tight cluster in which the bottleneck trails; (iii) the headline intervention advantage is roughly 60% a sample-size confound, and the residual disappears under standard $do(X=c)$ interventions, surviving only under a non-standard random-forcing scheme; (iv) even that residual reproduces, with a larger effect, in classical bivariate Granger -- the effect is method-agnostic. What survives is a narrow characterization result; the benchmark is the lasting artifact, and each stage above is one of its control arms.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2605.09169v2 Announce Type: replace 
-Abstract: A Mamba state-space model trained only for next-step prediction appears to recover Granger-causal structure through a simple readout $S = |W_{out} W_{in}|$, with early experiments suggesting the phenomenon generalized across architectures and benefited from interventional data at $p &lt; 10^{-5}$. We package the protocol used to test that claim -- standardized synthetic generators (VAR/Lorenz/CauseMe-style), three intervention semantics ($do(X=c)$, soft-noise, random-forcing), edge-provenance cards on three real datasets, and size-matched control arms -- as a reusable falsification benchmark, and walk the claim through it in five stages. The method-level claim does not survive: (i) a plain linear bottleneck does as well or better; (ii) tuned Lasso beats the bottleneck on synthetic CauseMe-style benchmarks, and on Lorenz-96 (the only real benchmark with unambiguous ground truth) classical PCMCI and Granger lead a tight cluster in which the bottleneck trails; (iii) the headline intervention advantage is roughly 60% a sample-size confound, and the residual disappears under standard $do(X=c)$ interventions, surviving only under a non-standard random-forcing scheme; (iv) even that residual reproduces, with a larger effect, in classical bivariate Granger -- the effect is method-agnostic. What survives is a narrow characterization result; the benchmark is the lasting artifact, and each stage above is one of its control arms.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2605.09169v3 Announce Type: replace 
+Abstract: Readable model weights are tempting evidence about the mechanisms that generated scientific data. We audit one such candidate: the endpoint-product score of a next-step time-series predictor. A sequence of initially plausible architecture, benchmark, intervention, and nonlinearity stories does not survive controls for direction conventions, lag horizons, label provenance, data budgets, intervention targets, and classical baselines. Correcting a source/target transpose and matching lag horizons changes Lorenz-96 PCMCI AUROC from 0.986 in our earlier preprint to 0.839. On target-aware, size-matched random forcing, all four tested methods improve, so the effect is not bottleneck-specific. In a fixed nonlinearity confirmation, the only gate-passing bottleneck advantage is identical at every nonlinearity strength, vanishes when the sample size doubles, and arises because the prediction-tuned Lasso comparator returns all-zero cross-variable scores. We demonstrate a reproducible falsification protocol on one endpoint-product score family, with reporting and responsible-use boundaries; transfer to other interpretability signals remains untested. This negative study illustrates how a readable predictive representation can remain useful for hypothesis generation without constituting causal knowledge.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2605.09169v3 Announce Type: replace 
+Abstract: Readable model weights are tempting evidence about the mechanisms that generated scientific data. We audit one such candidate: the endpoint-product score of a next-step time-series predictor. A sequence of initially plausible architecture, benchmark, intervention, and nonlinearity stories does not survive controls for direction conventions, lag horizons, label provenance, data budgets, intervention targets, and classical baselines. Correcting a source/target transpose and matching lag horizons changes Lorenz-96 PCMCI AUROC from 0.986 in our earlier preprint to 0.839. On target-aware, size-matched random forcing, all four tested methods improve, so the effect is not bottleneck-specific. In a fixed nonlinearity confirmation, the only gate-passing bottleneck advantage is identical at every nonlinearity strength, vanishes when the sample size doubles, and arises because the prediction-tuned Lasso comparator returns all-zero cross-variable scores. We demonstrate a reproducible falsification protocol on one endpoint-product score family, with reporting and responsible-use boundaries; transfer to other interpretability signals remains untested. This negative study illustrates how a readable predictive representation can remain useful for hypothesis generation without constituting causal knowledge.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2605.09169v2 Announce Type: replace 
-Abstract: A Mamba state-space model trained only for next-step prediction appears to recover Granger-causal structure through a simple readout $S = |W_{out} W_{in}|$, with early experiments suggesting the phenomenon generalized across architectures and benefited from interventional data at $p &lt; 10^{-5}$. We package the protocol used to test that claim -- standardized synthetic generators (VAR/Lorenz/CauseMe-style), three intervention semantics ($do(X=c)$, soft-noise, random-forcing), edge-provenance cards on three real datasets, and size-matched control arms -- as a reusable falsification benchmark, and walk the claim through it in five stages. The method-level claim does not survive: (i) a plain linear bottleneck does as well or better; (ii) tuned Lasso beats the bottleneck on synthetic CauseMe-style benchmarks, and on Lorenz-96 (the only real benchmark with unambiguous ground truth) classical PCMCI and Granger lead a tight cluster in which the bottleneck trails; (iii) the headline intervention advantage is roughly 60% a sample-size confound, and the residual disappears under standard $do(X=c)$ interventions, surviving only under a non-standard random-forcing scheme; (iv) even that residual reproduces, with a larger effect, in classical bivariate Granger -- the effect is method-agnostic. What survives is a narrow characterization result; the benchmark is the lasting artifact, and each stage above is one of its control arms.</p><a href="https://arxiv.org/abs/2605.09169" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2605.09169v3 Announce Type: replace 
+Abstract: Readable model weights are tempting evidence about the mechanisms that generated scientific data. We audit one such candidate: the endpoint-product score of a next-step time-series predictor. A sequence of initially plausible architecture, benchmark, intervention, and nonlinearity stories does not survive controls for direction conventions, lag horizons, label provenance, data budgets, intervention targets, and classical baselines. Correcting a source/target transpose and matching lag horizons changes Lorenz-96 PCMCI AUROC from 0.986 in our earlier preprint to 0.839. On target-aware, size-matched random forcing, all four tested methods improve, so the effect is not bottleneck-specific. In a fixed nonlinearity confirmation, the only gate-passing bottleneck advantage is identical at every nonlinearity strength, vanishes when the sample size doubles, and arises because the prediction-tuned Lasso comparator returns all-zero cross-variable scores. We demonstrate a reproducible falsification protocol on one endpoint-product score family, with reporting and responsible-use boundaries; transfer to other interpretability signals remains untested. This negative study illustrates how a readable predictive representation can remain useful for hypothesis generation without constituting causal knowledge.</p><a href="https://arxiv.org/abs/2605.09169" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2605.09169" rel="nofollow noopener">https://arxiv.org/abs/2605.09169</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="382fddd10128.html"><div class="sim">関連</div><div class="info"><b>A Definition of Good Explanations and the Challenges Explaining LLM Outputs</b><div class="m">AI</div></div></a><a class="r" href="5313cfc573a5.html"><div class="sim">関連</div><div class="info"><b>Dr-DCI: Scaling Direct Corpus Interaction via Dynamic Workspace Expansion</b><div class="m">AI</div></div></a><a class="r" href="abd21f614eae.html"><div class="sim">関連</div><div class="info"><b>Relational Structural Causal Models</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="c33b33e73e25.html"><div class="sim">関連</div><div class="info"><b>Supervised Machine Learning for Predicting Intimate Partner Violence from Population-Based Survey Data</b><div class="m">アルゴリズム</div></div></a><a class="r" href="04e36ec5f66b.html"><div class="sim">関連</div><div class="info"><b>PIKA: A Physics-Informed Koopman Autoencoder for Glacier Mass Balance Forecasting</b><div class="m">アルゴリズム</div></div></a><a class="r" href="4f157c52ac61.html"><div class="sim">関連</div><div class="info"><b>Next-Generation ETA Prediction: Uncertainty-Aware Probabilistic Multi-Task Modeling for On-Demand Delivery</b><div class="m">アルゴリズム</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

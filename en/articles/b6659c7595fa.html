@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers — NewsMatome (EN)</title>
+<meta name="description" content="The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b6659c7595fa.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/b6659c7595fa.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b6659c7595fa.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/b6659c7595fa.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.14046","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/b6659c7595fa.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/b6659c7595fa.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>The Factorization Was the Circuit: Chinese Remainder Theorem in Transformers</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/b6659c7595fa.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.14046" rel="nofollow noopener">https://arxiv.org/abs/2612.14046</a></span></div>
+  <div class="article-body"><p>arXiv:2612.14046v1 Announce Type: new 
+Abstract: Emergent algorithms can arise in neural networks trained on simple tasks. Twenty-five small transformers (1-layer, no LayerNorm) trained to solve $a^{b} \bmod p$ over a range of primes $p$ exhibit perfect generalization after grokking. We reverse engineer the emergent mechanism and find that the model first rewrites the answer as $g^{\gamma}$, and $\gamma = \log_{g}(a) \cdot b \bmod q$, where $q = p-1$ and $g$ is a primitive root of $p$. It then splits that product using the Chinese Remainder Theorem (CRT): computing $\gamma \bmod m_i$ on independent streams, where $m_i$ are the prime-power factors of $q$; then recombining the residues in the unembedding. Similar to prior work, we learn that the model uses a set of &quot;key&quot; frequencies, which index the irreducible representations. Unlike prior work, this set is completely deterministic, as it is the union of disjoint bands of the Fourier spectrum at the multiples of $q/m_i$. We call these bands the CRT bands. Through causal tests, we show that each band controls its own corresponding stream independently. Inside the MLP, neurons are also grouped by these streams, and within each prime stream they form tori whose two circles carry the operands&#x27; residues. Rotating one operand&#x27;s circle moves the answer as the CRT predicts. Furthermore, for prime-power streams $m_i = \ell^{e}$ (e.g., $\mathbb{Z}/16\mathbb{Z}$), the irreducible representations of these groups are filtered by order, dual to the quotient tower: $\mathbb{Z}/\ell^{e}\mathbb{Z} \twoheadrightarrow \cdots \twoheadrightarrow \mathbb{Z}/\ell\mathbb{Z}$. With the a priori knowledge of these irreducible representations and their frequencies, we are able to show the streams&#x27; independence causally, as well as isolate and observe the mechanism&#x27;s circuitry formation over training.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

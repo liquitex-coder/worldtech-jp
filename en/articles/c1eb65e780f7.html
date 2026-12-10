@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TreeSweeper: Expected Permutation Feature Importance for Decision Tree Ensembles — NewsMatome (EN)</title>
+<meta name="description" content="TreeSweeper: Expected Permutation Feature Importance for Decision Tree Ensembles — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c1eb65e780f7.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c1eb65e780f7.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c1eb65e780f7.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c1eb65e780f7.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TreeSweeper: Expected Permutation Feature Importance for Decision Tree Ensembles">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"TreeSweeper: Expected Permutation Feature Importance for Decision Tree Ensembles",
+ "inLanguage":"en","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.14985","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c1eb65e780f7.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/c1eb65e780f7.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>TreeSweeper: Expected Permutation Feature Importance for Decision Tree Ensembles</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/10</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c1eb65e780f7.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.14985" rel="nofollow noopener">https://arxiv.org/abs/2612.14985</a></span></div>
+  <div class="article-body"><p>arXiv:2612.14985v1 Announce Type: new 
+Abstract: Permutation feature importance (PFI) is a widely used explainability method for decision tree ensembles. It estimates feature importance by measuring the decrease in predictive performance after randomly permuting a feature. As the process involves random permutations, practitioners often repeat the computation several times and average the results. Ideally, one would instead compute the Expected Permutation Feature Importance (EPFI), the average over all possible permutations. Our TreeSweeper algorithm does exactly that efficiently for decision tree ensembles.
+  TreeSweeper performs a left-to-right sweep over the model: starting with every split on feature $f$ going left and gradually switching them to the right. This sweep computes all possible predictions obtained by changing the value of $f$. For evaluation metrics like accuracy, MSE, and $R^2$, and an ensemble with $T$ trees, $K$ nodes per tree, and depth $D$, TreeSweeper computes the EPFI for $n$ rows in $O(nTKD)$ time.
+  On large datasets, TreeSweeper is more than six orders of magnitude faster than the naive exact approach. More importantly, our exact approach often outperforms the widely used approximation computed by scikit-learn. For example, on the YearMSD dataset ($n=300{,}000$, $F=90$), TreeSweeper computes exact EPFI in 45 seconds, whereas scikit-learn requires 7 minutes to estimate it using its default five repetitions. We further apply the same computational ideas to partial dependence plots for decision tree classifiers, achieving speedups of up to two orders of magnitude over scikit-learn.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

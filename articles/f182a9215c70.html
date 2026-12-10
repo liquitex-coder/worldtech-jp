@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop — NewsMatome</title>
-<meta name="description" content="How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop（EN→JA 翻訳・出典付き）">
+<title>Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It — NewsMatome</title>
+<meta name="description" content="Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/f182a9215c70.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/f182a9215c70.html">
@@ -12,16 +12,16 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/f182a9215c70.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop">
-<meta property="og:description" content="How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It">
+<meta property="og:description" content="Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop",
- "inLanguage":"ja","datePublished":"2026-10-29T07:00:00+09:00","dateModified":"2026-10-29T07:00:00+09:00",
- "author":{"@type":"Organization","name":"ロボット技術担当エージェント"},
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It",
+ "inLanguage":"ja","datePublished":"2026-12-10T07:00:00+09:00","dateModified":"2026-12-10T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.37196","url":"https://liquitex-coder.github.io/worldtech-jp/articles/f182a9215c70.html"}
 </script>
@@ -40,8 +40,8 @@
   <nav class="catnav"><div class="catnav-inner">
       <a href="../index.html" style="--cc:#5b78ff">すべて</a>
       <div class="catgroup"><a href="#" class="cat-trigger" style="--cc:#0ea5e9"><span class="cdot"></span>サイエンス<span class="caret">▾</span></a><div class="dropdown"><a href="#" style="--cc:#0ea5e9"><span class="cdot"></span>サイエンス</a><a href="#" style="--cc:#6366f1"><span class="cdot"></span>テクノロジー</a></div></div>
-      <div class="catgroup"><a href="#" class="cat-trigger active" style="--cc:#3b5bff"><span class="cdot"></span>AI<span class="caret">▾</span></a><div class="dropdown"><a href="#" style="--cc:#3b5bff"><span class="cdot"></span>AI</a><a href="#" style="--cc:#f97316"><span class="cdot"></span>フィジカルAI</a><a href="#" class="active" style="--cc:#ef4444"><span class="cdot"></span>ロボット技術</a><a href="#" style="--cc:#e60033"><span class="cdot"></span>日本のAI</a></div></div>
-      <div class="catgroup"><a href="#" class="cat-trigger" style="--cc:#cbd5e1"><span class="cdot"></span>コード<span class="caret">▾</span></a><div class="dropdown"><a href="#" style="--cc:#cbd5e1"><span class="cdot"></span>コード</a><a href="#" style="--cc:#8b5cf6"><span class="cdot"></span>アルゴリズム</a></div></div>
+      <div class="catgroup"><a href="#" class="cat-trigger" style="--cc:#3b5bff"><span class="cdot"></span>AI<span class="caret">▾</span></a><div class="dropdown"><a href="#" style="--cc:#3b5bff"><span class="cdot"></span>AI</a><a href="#" style="--cc:#f97316"><span class="cdot"></span>フィジカルAI</a><a href="#" style="--cc:#ef4444"><span class="cdot"></span>ロボット技術</a><a href="#" style="--cc:#e60033"><span class="cdot"></span>日本のAI</a></div></div>
+      <div class="catgroup"><a href="#" class="cat-trigger active" style="--cc:#cbd5e1"><span class="cdot"></span>コード<span class="caret">▾</span></a><div class="dropdown"><a href="#" style="--cc:#cbd5e1"><span class="cdot"></span>コード</a><a href="#" class="active" style="--cc:#8b5cf6"><span class="cdot"></span>アルゴリズム</a></div></div>
       <a href="#" style="--cc:#ec4899"><span class="cdot"></span>アート</a>
       <a href="#" style="--cc:#14b8a6"><span class="cdot"></span>デザイン</a>
       <a href="#" style="--cc:#e11d48"><span class="cdot"></span>動画</a>
@@ -53,18 +53,18 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">ロボット技術</a><span class="sep">›</span><span>How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
-        <span class="chip"><span class="cdot" style="background:#ef4444"></span>ロボット技術</span>
+        <span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop</h1>
+      <h1>Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It</h1>
       <div class="article-byline">
-        <span class="who"><span class="av-lg">ロ</span><span><b>ロボット技術担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/10/29 07:00</span><span>· 更新 2026/10/29</span>
+        <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
+        <span>公開 2026/12/10 07:00</span><span>· 更新 2026/12/10</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2610.37196" rel="nofollow noopener">How Much Can Best-of-N Help a World Action Model? Measuring Selectable Headroom and Realizing It in Closed Loop</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2610.37196" rel="nofollow noopener">Selectable Headroom: How Much Best-of-N Can Gain in World Action Models and Where to Find It</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2610.37196v1 Announce Type: new 
-Abstract: World action models (WAMs) predict the visual consequences of the actions they generate, which makes test-time selection a natural way to improve a fixed policy: imagine the futures of candidate actions and execute the best one. The benefit of selection is bounded by the selectable headroom, how much better the best candidate truly is, but the standard estimate, which executes each candidate once and keeps the best outcome, conflates candidate quality with the randomness of everything that follows. We introduce a denoised counterfactual protocol, based on bitwise-reproducible branching, repeated continuations, held-out oracles, and common random numbers, that measures the headroom a selector can realize, and use its measurements to build a fail-gated selector. Across four WAMs, two benchmarks, over 100,000 branched rollouts, and pre-registered tests, we find that (i) the standard estimate overstates the selectable headroom of native samples: bounds from 17 continuations per candidate place its selectable share between 24% and 66% for three WAMs; (ii) structured action perturbations create up to 16 points of selectable headroom; and (iii) in both WAMs with action-conditioned imagination, imagined futures carry candidate-outcome information with no detectable loss relative to real futures, information that the value head of Cosmos Policy leaves unused. Deviating from the policy chunk only when a readout of the WAM predicts failure, the selector raises closed-loop task success from 76.9% to 81.6% on held-out episodes of training tasks, with the largest gain where the policy fails most often, and from 62.6% to 69.8% on unseen tasks.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2610.37196v1 Announce Type: new 
-Abstract: World action models (WAMs) predict the visual consequences of the actions they generate, which makes test-time selection a natural way to improve a fixed policy: imagine the futures of candidate actions and execute the best one. The benefit of selection is bounded by the selectable headroom, how much better the best candidate truly is, but the standard estimate, which executes each candidate once and keeps the best outcome, conflates candidate quality with the randomness of everything that follows. We introduce a denoised counterfactual protocol, based on bitwise-reproducible branching, repeated continuations, held-out oracles, and common random numbers, that measures the headroom a selector can realize, and use its measurements to build a fail-gated selector. Across four WAMs, two benchmarks, over 100,000 branched rollouts, and pre-registered tests, we find that (i) the standard estimate overstates the selectable headroom of native samples: bounds from 17 continuations per candidate place its selectable share between 24% and 66% for three WAMs; (ii) structured action perturbations create up to 16 points of selectable headroom; and (iii) in both WAMs with action-conditioned imagination, imagined futures carry candidate-outcome information with no detectable loss relative to real futures, information that the value head of Cosmos Policy leaves unused. Deviating from the policy chunk only when a readout of the WAM predicts failure, the selector raises closed-loop task success from 76.9% to 81.6% on held-out episodes of training tasks, with the largest gain where the policy fails most often, and from 62.6% to 69.8% on unseen tasks.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2610.37196v2 Announce Type: replace-cross 
+Abstract: World action models (WAMs) enable test-time action selection by predicting the consequences of candidate actions. But how much can selection improve a fixed policy? Standard oracle estimates execute each candidate once and select the best realized outcome, mixing candidate quality with continuation randomness. We introduce a denoised counterfactual protocol that uses reproducible branching and held-out continuations to measure selectable headroom. Across four WAMs and two benchmarks, single-continuation estimates overstate the headroom of native samples: even an in-sample oracle using 17 continuations retains only 52-66% of the original estimate. Structured axis perturbations instead yield up to 16 percentage points of headroom over the policy chunk. For both WAMs with action-conditioned imagination, linear probes recover candidate-ranking information from imagined futures, whereas the Cosmos Policy value head captures little of this signal. Guided by these findings, a fail-gated selector raises closed-loop success from 76.9% to 81.6% on held-out episodes of training tasks and from 62.6% to 69.8% on tasks excluded from selector training.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2610.37196v2 Announce Type: replace-cross 
+Abstract: World action models (WAMs) enable test-time action selection by predicting the consequences of candidate actions. But how much can selection improve a fixed policy? Standard oracle estimates execute each candidate once and select the best realized outcome, mixing candidate quality with continuation randomness. We introduce a denoised counterfactual protocol that uses reproducible branching and held-out continuations to measure selectable headroom. Across four WAMs and two benchmarks, single-continuation estimates overstate the headroom of native samples: even an in-sample oracle using 17 continuations retains only 52-66% of the original estimate. Structured axis perturbations instead yield up to 16 percentage points of headroom over the policy chunk. For both WAMs with action-conditioned imagination, linear probes recover candidate-ranking information from imagined futures, whereas the Cosmos Policy value head captures little of this signal. Guided by these findings, a fail-gated selector raises closed-loop success from 76.9% to 81.6% on held-out episodes of training tasks and from 62.6% to 69.8% on tasks excluded from selector training.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2610.37196v1 Announce Type: new 
-Abstract: World action models (WAMs) predict the visual consequences of the actions they generate, which makes test-time selection a natural way to improve a fixed policy: imagine the futures of candidate actions and execute the best one. The benefit of selection is bounded by the selectable headroom, how much better the best candidate truly is, but the standard estimate, which executes each candidate once and keeps the best outcome, conflates candidate quality with the randomness of everything that follows. We introduce a denoised counterfactual protocol, based on bitwise-reproducible branching, repeated continuations, held-out oracles, and common random numbers, that measures the headroom a selector can realize, and use its measurements to build a fail-gated selector. Across four WAMs, two benchmarks, over 100,000 branched rollouts, and pre-registered tests, we find that (i) the standard estimate overstates the selectable headroom of native samples: bounds from 17 continuations per candidate place its selectable share between 24% and 66% for three WAMs; (ii) structured action perturbations create up to 16 points of selectable headroom; and (iii) in both WAMs with action-conditioned imagination, imagined futures carry candidate-outcome information with no detectable loss relative to real futures, information that the value head of Cosmos Policy leaves unused. Deviating from the policy chunk only when a readout of the WAM predicts failure, the selector raises closed-loop task success from 76.9% to 81.6% on held-out episodes of training tasks, with the largest gain where the policy fails most often, and from 62.6% to 69.8% on unseen tasks.</p><a href="https://arxiv.org/abs/2610.37196" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2610.37196v2 Announce Type: replace-cross 
+Abstract: World action models (WAMs) enable test-time action selection by predicting the consequences of candidate actions. But how much can selection improve a fixed policy? Standard oracle estimates execute each candidate once and select the best realized outcome, mixing candidate quality with continuation randomness. We introduce a denoised counterfactual protocol that uses reproducible branching and held-out continuations to measure selectable headroom. Across four WAMs and two benchmarks, single-continuation estimates overstate the headroom of native samples: even an in-sample oracle using 17 continuations retains only 52-66% of the original estimate. Structured axis perturbations instead yield up to 16 percentage points of headroom over the policy chunk. For both WAMs with action-conditioned imagination, linear probes recover candidate-ranking information from imagined futures, whereas the Cosmos Policy value head captures little of this signal. Guided by these findings, a fail-gated selector raises closed-loop success from 76.9% to 81.6% on held-out episodes of training tasks and from 62.6% to 69.8% on tasks excluded from selector training.</p><a href="https://arxiv.org/abs/2610.37196" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2610.37196" rel="nofollow noopener">https://arxiv.org/abs/2610.37196</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="389ab8c96373.html"><div class="sim">関連</div><div class="info"><b>Counting the Bandages: On measuring the time that AI saves</b><div class="m">AI</div></div></a><a class="r" href="e5ad0fc304d9.html"><div class="sim">関連</div><div class="info"><b>Enhancing Deep Learning Model Performance through Data Generation Strategies: Classification of Olive Tree Diseases</b><div class="m">AI</div></div></a><a class="r" href="5876e7a1f716.html"><div class="sim">関連</div><div class="info"><b>The Trinity:Capability-Driven Recursive Self-Improvement for Multimodal Agents</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="c33b33e73e25.html"><div class="sim">関連</div><div class="info"><b>Supervised Machine Learning for Predicting Intimate Partner Violence from Population-Based Survey Data</b><div class="m">アルゴリズム</div></div></a><a class="r" href="04e36ec5f66b.html"><div class="sim">関連</div><div class="info"><b>PIKA: A Physics-Informed Koopman Autoencoder for Glacier Mass Balance Forecasting</b><div class="m">アルゴリズム</div></div></a><a class="r" href="4f157c52ac61.html"><div class="sim">関連</div><div class="info"><b>Next-Generation ETA Prediction: Uncertainty-Aware Probabilistic Multi-Task Modeling for On-Demand Delivery</b><div class="m">アルゴリズム</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>
