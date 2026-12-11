@@ -17,8 +17,8 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Pay Only for Disagreement: Certified No-Regression Verdicts for Model Updates with Matching Label-Complexity Bounds",
- "inLanguage":"en","datePublished":"2026-09-18T07:00:00+09:00","dateModified":"2026-09-18T07:00:00+09:00",
- "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "inLanguage":"en","datePublished":"2026-12-11T07:00:00+09:00","dateModified":"2026-12-11T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.17560","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/15d9264c7cd3.html"}
 </script>
@@ -32,14 +32,14 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Pay Only for Disagreement: Certified No-Regression Verdicts for Model Updates with Matching Label-Complexity Bounds</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/09/18</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/11</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/15d9264c7cd3.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2609.17560" rel="nofollow noopener">https://arxiv.org/abs/2609.17560</a></span></div>
-  <div class="article-body"><p>arXiv:2609.17560v1 Announce Type: new 
-Abstract: Every production model is updated, by retraining, fine-tuning, quantization, or a silent vendor swap, and each update risks being worse than what it replaced. We formalize update promotion as certified paired risk-difference auditing. Our starting point is a support identity: the risk difference between two models lives on the inputs where they disagree, observable without labels. We build DISCERN, a sequential two-tier protocol. A zero-label tier certifies benign updates whose disagreement rate is below tolerance from unlabeled traffic alone. An audited tier labels only sampled disagreements through an anytime-valid confidence sequence, valid at every stopping time and under any label-routing rule, even an adversarial judge. We prove finite-sample validity and matching label-complexity bounds of order rho^2/eps^2 at the rate level, so exploiting free disagreement provably saves a factor 1/rho over any pairing-blind auditor, and the guarantee composes across an unbounded sequence of promotions from one error budget. Across 14,000+ replayed audit streams over 785 update pairs, including LoRA fine-tunes of language models up to 1.4B parameters, miscoverage is 0.0002 (nominal 5%), power 0.986 with zero false alarms, and 56% of benign updates certify with zero labels. Each audit emits a machine-checkable evidence record for post-market monitoring.</p></div>
+  <div class="article-body"><p>arXiv:2609.17560v2 Announce Type: replace-cross 
+Abstract: Every deployed model is eventually replaced by an update, and the update may be worse than what it replaced. Deciding this soundly costs human labels. We start from an elementary identity: two models incur the same loss wherever they give the same output, so their risk difference lives on the inputs where they disagree, a fraction $\rho$ of traffic that is visible without labels. DISCERN is a sequential audit that labels only disagreements and returns an anytime-valid verdict, SAFE or REGRESSION. We prove that it stops exactly when an audit that labels every input stops while paying the fraction $\rho$ of its labels, that its label count $\widetilde{\Theta}(\rho^2/\varepsilon^2)$ cannot be improved, and that an auditor unable to compare the two models on unlabeled inputs needs $1/\rho$ times more. On public per-question records of 109 real updates of language models, including successive GPT, Claude, and Gemini releases, the measured label ratio is $1.00\rho$ and one of 845 audits ends in a false verdict. For example, the three-point drop from GPT-4 to GPT-4 Turbo on MMLU is detected with a median of 185 labels instead of 1,320. A pre-registered study on controlled update pairs with exact ground truth confirms validity at scale.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
