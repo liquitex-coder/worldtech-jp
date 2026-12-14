@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Token-Level Evidential Support Is Linearly Decodable from the Residual Stream — NewsMatome (EN)</title>
+<meta name="description" content="Token-Level Evidential Support Is Linearly Decodable from the Residual Stream — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6cd7793cd2a9.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/6cd7793cd2a9.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6cd7793cd2a9.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/6cd7793cd2a9.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Token-Level Evidential Support Is Linearly Decodable from the Residual Stream">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Token-Level Evidential Support Is Linearly Decodable from the Residual Stream",
+ "inLanguage":"en","datePublished":"2026-12-14T07:00:00+09:00","dateModified":"2026-12-14T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.18702","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/6cd7793cd2a9.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/6cd7793cd2a9.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Token-Level Evidential Support Is Linearly Decodable from the Residual Stream</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/14</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/6cd7793cd2a9.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.18702" rel="nofollow noopener">https://arxiv.org/abs/2612.18702</a></span></div>
+  <div class="article-body"><p>arXiv:2612.18702v1 Announce Type: new 
+Abstract: We replace hallucination detection with a relaxation decidable by construction: for each generated token, was its evidence present in the context, and does the model&#x27;s internal state reflect that? Each item is a two-part question about a 10-K filing, with the supporting sentence for one part replaced by a length-matched sentence from another filing. The label is exact because we delete it ourselves, and because both parts are answered in one generation, the two classes share prompt, document, question and output. A linear probe on mid-network activations ranks the supported part&#x27;s tokens above the withheld part&#x27;s at $0.862$ AUC ($[0.841, 0.882]$ over $493$ answers; pre-set bar $0.70$).
+  It also localizes: its per-token score recovers the supported part&#x27;s tokens at an intersection over union of $0.545$, against $0.461$ for next-token entropy, and leads entropy by $0.164$ AUC per token and $0.088$ per part.
+  Three pre-declared controls and a random-init placebo come out at chance, and two positive controls come out high. One leak is real: a bag-of-words classifier on the answer text separates conditions across answers at $71.8\%$, so the answer-level gate is benchmarked against it. Within one answer the contrast is not recoverable from the generated tokens, and the main result rests on that control.
+  The probe reads support, not accuracy: answers with evidence present but a wrong value look like correct supported ones. This matters most on long documents, where the model stops flagging the problem itself: padding the document from $300$ to $3{,}200$ tokens cuts its refusal rate from $57.3\%$ to $9.3\%$, while the depth of the signal does not move, refuting a registered hypothesis.
+  The probe gives a ranking within an answer, not a calibrated score, and a pre-registered locality test failed. All results come from one $4.2$B-parameter model, with the headline replicated on one other.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

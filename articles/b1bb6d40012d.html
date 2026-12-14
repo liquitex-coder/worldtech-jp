@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement — NewsMatome</title>
-<meta name="description" content="RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement（EN→JA 翻訳・出典付き）">
+<title>RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers — NewsMatome</title>
+<meta name="description" content="RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/b1bb6d40012d.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/b1bb6d40012d.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/b1bb6d40012d.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement">
-<meta property="og:description" content="RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers">
+<meta property="og:description" content="RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement",
- "inLanguage":"ja","datePublished":"2026-12-05T07:00:00+09:00","dateModified":"2026-12-05T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers",
+ "inLanguage":"ja","datePublished":"2026-12-14T07:00:00+09:00","dateModified":"2026-12-14T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.05815","url":"https://liquitex-coder.github.io/worldtech-jp/articles/b1bb6d40012d.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement</h1>
+      <h1>RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/12/05 07:00</span><span>· 更新 2026/12/05</span>
+        <span>公開 2026/12/14 07:00</span><span>· 更新 2026/12/14</span>
       </div>
     </div>
     
@@ -74,16 +74,16 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2612.05815" rel="nofollow noopener">RSInfer: Re-architecting LLM Serving Engines for Fast, Safe, and Accountable Self-Improvement</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2612.05815" rel="nofollow noopener">RSInfer: Rethinking Inference Infrastructure When AI Agents Become the Systems Engineers</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2612.05815v1 Announce Type: cross 
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2612.05815v3 Announce Type: replace-cross 
 Abstract: In agent-driven Recursive Self-Improvement (RSI), coding agents iteratively probe, rewrite, and benchmark schedulers, caches, and GPU kernels on a live LLM serving engine every few minutes. Existing engines (vLLM, SGLang, DeepInfer) bind mutable code to context-bound GPU weights, memory pools, communicators, and CUDA graphs, forcing 1-15.5 min restarts across 1-4 GPUs, while in-place patching and host dynamic updaters silently replay stale graphs, deadlock lockstep collectives, or mask bugs behind residual warm state. We present RSInfer, an LLM serving engine re-architected for fast, safe, and accountable RSI. RSInfer keeps early GPU binding on the data plane while turning state ownership, bindings, and identity into statically checked control-plane contracts. A stable, domain-agnostic microkernel decouples resident state units from stateless logic units so all serving code reloads in place in seconds (fast); typed GPU bindings (live, by-address, by-value) drive minimal rebuilds under a TLA+-checked epoch-aligned multi-rank transaction (safe); and canonical state identities pair residue-free reverts with asynchronous cold-start verification (accountable). RSInfer commits 1-GPU code and configuration edits in 1.00-2.22 s (32x-99x faster than warm vLLM/SGLang restarts) and 4-GPU graph reloads in a 5.18 s median. Across 4-12 h autonomous campaigns on three 27B-1.0T models (1-4 GPUs), it blocks 12 silent-corrupting kernels, reverts regressions with zero HBM residue, and catches a warm-masked cold-start bug. All three evolved engines outperform SGLang and prefix-cached DeepInfer, reaching 19.0%-31.8% higher output throughput on unseen 256K AgentX traces and 1.74x higher peak throughput on colocated 1.0T MoE traffic.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2612.05815v1 Announce Type: cross 
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2612.05815v3 Announce Type: replace-cross 
 Abstract: In agent-driven Recursive Self-Improvement (RSI), coding agents iteratively probe, rewrite, and benchmark schedulers, caches, and GPU kernels on a live LLM serving engine every few minutes. Existing engines (vLLM, SGLang, DeepInfer) bind mutable code to context-bound GPU weights, memory pools, communicators, and CUDA graphs, forcing 1-15.5 min restarts across 1-4 GPUs, while in-place patching and host dynamic updaters silently replay stale graphs, deadlock lockstep collectives, or mask bugs behind residual warm state. We present RSInfer, an LLM serving engine re-architected for fast, safe, and accountable RSI. RSInfer keeps early GPU binding on the data plane while turning state ownership, bindings, and identity into statically checked control-plane contracts. A stable, domain-agnostic microkernel decouples resident state units from stateless logic units so all serving code reloads in place in seconds (fast); typed GPU bindings (live, by-address, by-value) drive minimal rebuilds under a TLA+-checked epoch-aligned multi-rank transaction (safe); and canonical state identities pair residue-free reverts with asynchronous cold-start verification (accountable). RSInfer commits 1-GPU code and configuration edits in 1.00-2.22 s (32x-99x faster than warm vLLM/SGLang restarts) and 4-GPU graph reloads in a 5.18 s median. Across 4-12 h autonomous campaigns on three 27B-1.0T models (1-4 GPUs), it blocks 12 silent-corrupting kernels, reverts regressions with zero HBM residue, and catches a warm-masked cold-start bug. All three evolved engines outperform SGLang and prefix-cached DeepInfer, reaching 19.0%-31.8% higher output throughput on unseen 256K AgentX traces and 1.74x higher peak throughput on colocated 1.0T MoE traffic.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2612.05815v1 Announce Type: cross 
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2612.05815v3 Announce Type: replace-cross 
 Abstract: In agent-driven Recursive Self-Improvement (RSI), coding agents iteratively probe, rewrite, and benchmark schedulers, caches, and GPU kernels on a live LLM serving engine every few minutes. Existing engines (vLLM, SGLang, DeepInfer) bind mutable code to context-bound GPU weights, memory pools, communicators, and CUDA graphs, forcing 1-15.5 min restarts across 1-4 GPUs, while in-place patching and host dynamic updaters silently replay stale graphs, deadlock lockstep collectives, or mask bugs behind residual warm state. We present RSInfer, an LLM serving engine re-architected for fast, safe, and accountable RSI. RSInfer keeps early GPU binding on the data plane while turning state ownership, bindings, and identity into statically checked control-plane contracts. A stable, domain-agnostic microkernel decouples resident state units from stateless logic units so all serving code reloads in place in seconds (fast); typed GPU bindings (live, by-address, by-value) drive minimal rebuilds under a TLA+-checked epoch-aligned multi-rank transaction (safe); and canonical state identities pair residue-free reverts with asynchronous cold-start verification (accountable). RSInfer commits 1-GPU code and configuration edits in 1.00-2.22 s (32x-99x faster than warm vLLM/SGLang restarts) and 4-GPU graph reloads in a 5.18 s median. Across 4-12 h autonomous campaigns on three 27B-1.0T models (1-4 GPUs), it blocks 12 silent-corrupting kernels, reverts regressions with zero HBM residue, and catches a warm-masked cold-start bug. All three evolved engines outperform SGLang and prefix-cached DeepInfer, reaching 19.0%-31.8% higher output throughput on unseen 256K AgentX traces and 1.74x higher peak throughput on colocated 1.0T MoE traffic.</p><a href="https://arxiv.org/abs/2612.05815" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2612.05815" rel="nofollow noopener">https://arxiv.org/abs/2612.05815</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
@@ -91,7 +91,7 @@ Abstract: In agent-driven Recursive Self-Improvement (RSI), coding agents iterat
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="f6b7c3234ef8.html"><div class="sim">関連</div><div class="info"><b>Knowledge compression and reuse in AI and human contributions to mathematics</b><div class="m">AI</div></div></a><a class="r" href="6cf8383edeab.html"><div class="sim">関連</div><div class="info"><b>The Impossibility of Universal Alignment: What Must be Sacrificed?</b><div class="m">AI</div></div></a><a class="r" href="ee5abeb14712.html"><div class="sim">関連</div><div class="info"><b>SKILLTIDE: Managing the Tencent Machine Learning Platform Agent with Evolving Skills</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="2618ab9d2246.html"><div class="sim">関連</div><div class="info"><b>Auditing Semantic Fidelity in Autonomous Formalisation: Evidence from Anthropic&#x27;s Lean Mechanisation of Fermat&#x27;s Last Theorem</b><div class="m">AI</div></div></a><a class="r" href="6606d79d3b6d.html"><div class="sim">関連</div><div class="info"><b>LLMs as Automated Trading Strategy Generators</b><div class="m">AI</div></div></a><a class="r" href="2c88f3ef65db.html"><div class="sim">関連</div><div class="info"><b>Disentangling Answer Correctness and Evidence Provenance in Retrieval-Augmented Generation for Engineering Standards</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>
