@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PatchGate: Narrowing the Verbalization Gap with Intrinsic Object Inventories in Frozen Vision-Language Models — NewsMatome (EN)</title>
-<meta name="description" content="PatchGate: Narrowing the Verbalization Gap with Intrinsic Object Inventories in Frozen Vision-Language Models — original-language edition. Japanese translation available.">
+<title>Your VLM Knows the Objects It Won&#x27;t Mention: Recovering Omission in a Single Pass while Reducing Hallucination — NewsMatome (EN)</title>
+<meta name="description" content="Your VLM Knows the Objects It Won&#x27;t Mention: Recovering Omission in a Single Pass while Reducing Hallucination — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/30d6cf4031f0.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/30d6cf4031f0.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/30d6cf4031f0.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/30d6cf4031f0.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="PatchGate: Narrowing the Verbalization Gap with Intrinsic Object Inventories in Frozen Vision-Language Models">
+<meta property="og:title" content="Your VLM Knows the Objects It Won&#x27;t Mention: Recovering Omission in a Single Pass while Reducing Hallucination">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"PatchGate: Narrowing the Verbalization Gap with Intrinsic Object Inventories in Frozen Vision-Language Models",
- "inLanguage":"en","datePublished":"2026-08-26T07:00:00+09:00","dateModified":"2026-08-26T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Your VLM Knows the Objects It Won&#x27;t Mention: Recovering Omission in a Single Pass while Reducing Hallucination",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.21819","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/30d6cf4031f0.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>PatchGate: Narrowing the Verbalization Gap with Intrinsic Object Inventories in Frozen Vision-Language Models</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/26</span></div>
+    <h1>Your VLM Knows the Objects It Won&#x27;t Mention: Recovering Omission in a Single Pass while Reducing Hallucination</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/30d6cf4031f0.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.21819" rel="nofollow noopener">https://arxiv.org/abs/2608.21819</a></span></div>
-  <div class="article-body"><p>arXiv:2608.21819v1 Announce Type: cross 
-Abstract: Reliable image captioning in Vision-Language Models (VLMs) requires captions to be both precise and complete, avoiding unsupported object mentions while covering visible objects. Existing training-free methods primarily address the former requirement, suppressing unsupported object words by intervening on model-predicted mentions during generation. Because they operate only on objects the model is already likely to mention, visible objects omitted from the output remain difficult to recover. We propose PatchGate, a training-free framework that extracts prompt-free object evidence intrinsic to a frozen VLM before generation and uses it to narrow the gap between an intrinsic object set and final object mentions. In the first stage, Visual Evidence eXtraction (VEX) reads patch-level lexical evidence from the latter half of LM decoder layers and constructs an image-conditioned object set without any task prompt. In the second stage, Visual-Evidence Inclusion-Exclusion Decoding (VIED) uses this object evidence to calibrate decoding logits, promoting evidence-supported but under-verbalized objects and suppressing weakly supported but over-verbalized objects. On AMBER, PatchGate improves both sides of object-level reliability, increasing visible-object coverage from 49.4 to 56.0 (+13.4%) and reducing object hallucination by lowering CHAIR from 7.5 to 6.6 (-12.0%), without external detectors or fine-tuning and with one extra forward pass.</p></div>
+  <div class="article-body"><p>arXiv:2608.21819v2 Announce Type: replace-cross 
+Abstract: Faithful image captioning in Vision-Language Models (VLMs) requires recovering omitted visible objects as well as avoiding hallucinations. While many existing training-free methods primarily adjust high-probability objects to suppress unsupported mentions, they remain limited in recovering unmentioned objects, whereas other approaches that strengthen visual features without explicit object candidates risk misamplifying incorrect predictions that share similar visual patterns. We find that many visible objects omitted from captions can still be identified from the model&#x27;s internal image representations before generation, and that these representations reveal more omitted objects than the model&#x27;s word predictions during caption generation. Building on this finding, we propose PatchGate, a training-free, single-pass framework that reads patch-level lexical evidence from LM decoder layers to construct a prompt-free object inventory before generation, enabling selective omission recovery and hallucination reduction. It calibrates decoding logits to promote unmentioned inventory objects and suppress weakly supported mentions, with a supplementary gate filtering selected object words whose logits receive insufficient direct contribution from the image. We evaluate PatchGate on AMBER across VLM families and size using FaithCover, a score that jointly assesses object coverage and hallucination, achieving the highest score among the evaluated methods and improving both coverage and hallucinations (Cover +8.4%, Hal -18.3% relative to LLaVA-v1.5-7B) without auxiliary visual models, fine-tuning, or additional VLM forward passes. Code will be made available upon publication.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

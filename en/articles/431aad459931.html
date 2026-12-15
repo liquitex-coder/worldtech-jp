@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference — NewsMatome (EN)</title>
+<meta name="description" content="Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/431aad459931.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/431aad459931.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/431aad459931.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/431aad459931.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.21497","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/431aad459931.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/431aad459931.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Page Parcels: Reducing Memory Storage and Traffic Requirements for Lossless LLM Inference</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/431aad459931.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.21497" rel="nofollow noopener">https://arxiv.org/abs/2612.21497</a></span></div>
+  <div class="article-body"><p>arXiv:2612.21497v1 Announce Type: cross 
+Abstract: Large language model (LLM) inference places high demands on memory capacity and bandwidth through model weights and the key-value (KV) cache. We present Page Parcels, a memory-system organization that stores these data in a compact, bit-exact form and reconstructs native FP8 or BF16 values before computation. A fixed-width exponent code, an outlier stream, and unchanged sign and mantissa fields provide the evaluated lossless codec. The architectural contribution is the organization around that codec: independently decodable, variable-size chunks; chunk-vector indexing; packing of parcels across physical-frame boundaries; and shared metadata for offline-recoded weights and dynamically generated KV entries. Where Linearly Compressed Pages uses fixed-size compressed cache-line slots, Page Parcels uses independently decodable chunks of variable physical length and packs their parcels across frame boundaries. The design targets read-only weights and write-once KV chunks and requires operating-system and allocation support while retaining native inference arithmetic and kernels. Across four LLMs, checkpoint and captured-KV analysis yields net footprints of 70.9-71.2% of native size for BF16 configurations and 84.4-88.2% for mixed-precision configurations with FP8 weights and BF16 KV data. Two-layer DRAM replay reports 24.7-28.7% lower BF16 traffic. Native-A100-calibrated roofline models project 1.26-1.40$\times$ decode speedup for three models, conditional on sufficient decoder throughput. These projections establish potential under the modeled conditions; they are not measurements of an integrated Page Parcels system.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Open-Weight Masked Introspection: Measuring What Language Models Can Report About Their Own Computation",
- "inLanguage":"en","datePublished":"2026-08-25T07:00:00+09:00","dateModified":"2026-08-25T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.20569","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c93080dc8f7f.html"}
@@ -35,13 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Open-Weight Masked Introspection: Measuring What Language Models Can Report About Their Own Computation</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/25</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c93080dc8f7f.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.20569" rel="nofollow noopener">https://arxiv.org/abs/2608.20569</a></span></div>
-  <div class="article-body"><p>arXiv:2608.20569v1 Announce Type: new 
-Abstract: Are frontier models able to introspect about their internal states? Recent work suggests that under certain conditions a complex enough model can audit its own internals, call out what changed, and report back confidently about it. We tested that claim on eight open-weight models from seven families and found no such ability: asked whether their own computation had been altered, none answered better than chance. To test it we built Open-Weight Masked Introspection (OWMI), a framework that intervenes on residual-stream sites, attention heads and sparse-autoencoder features, then interrogates the model about the change against the null conditions an answer has to beat: sham runs where nothing was altered, impact-matched random perturbations, and a text-only observer that sees only the visible output.
-  Over 78,000 measurements, no model&#x27;s report discriminates a real intervention from a sham beyond chance (AUROC ~0.5007), and an equivalence test bounds the effect below 0.15 percentage points of AUROC. Surprisingly, all the information needed is in the models. A model fine-tuned to report this class of intervention reaches near-perfect recovery on held-out directions, and a linear probe recovers intervention presence from the same activations at 75% to 95.8% accuracy, sharpening to no held-out error at the last layer before the model speaks. In one model the signal surfaces in the confidence rather than the words: its yes-or-no report never varies, while the confidence attached to it separates intervention from sham at AUROC 0.647. The failure sits in the path from internal state to verbal report, so oversight that reads a model&#x27;s own testimony needs validating against an internal reference.
-  While our results show the inability of current open-weight models to introspect, the debate is not settled for future models.</p></div>
+  <div class="article-body"><p>arXiv:2608.20569v3 Announce Type: replace 
+Abstract: Can we trust what an open-weight model says about whether its own computation has been altered? Recent work reports that language models notice concept vectors injected into their activations and name the sentence an injection touched. We tested these claims on 8 models from seven laboratories, from 0.5B to 15B parameters, and Qwen3-235B, against an impact-matched control: a random direction that shifts the next-token distribution as much as the intervention does. Self-reports respond to a disturbance and to where it happened, but not to what caused it. In the published localization task the model names the disturbed sentence in 96% of trials while an observer of its verbatim output stays at chance, yet the matched random direction is localized as accurately in all but 3 of 18 settings. For injected concepts, the advantage over the control stays below 0.05 AUROC in 14 of 16 model-wording tests, and in Qwen3-235B the control draws more detection claims than the concept. Surprisingly, the activations carry what the reports lack: linear probes separate the concept from its control with accuracy up to 0.97. We release Open-Weight Masked Introspection (OWMI) to score any self-report against noise matched for its effect on the output.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

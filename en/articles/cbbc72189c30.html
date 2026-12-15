@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Negative Result on Cross-Model Activation Transfer in a Pythia Multi-Hop Setting — NewsMatome (EN)</title>
-<meta name="description" content="A Negative Result on Cross-Model Activation Transfer in a Pythia Multi-Hop Setting — original-language edition. Japanese translation available.">
+<title>Auditing Answer Containment under Cross-Model Activation Replacement: A Pythia Case Study — NewsMatome (EN)</title>
+<meta name="description" content="Auditing Answer Containment under Cross-Model Activation Replacement: A Pythia Case Study — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cbbc72189c30.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/cbbc72189c30.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cbbc72189c30.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/cbbc72189c30.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="A Negative Result on Cross-Model Activation Transfer in a Pythia Multi-Hop Setting">
+<meta property="og:title" content="Auditing Answer Containment under Cross-Model Activation Replacement: A Pythia Case Study">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"A Negative Result on Cross-Model Activation Transfer in a Pythia Multi-Hop Setting",
- "inLanguage":"en","datePublished":"2026-06-09T07:00:00+09:00","dateModified":"2026-06-09T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Auditing Answer Containment under Cross-Model Activation Replacement: A Pythia Case Study",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.03280","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/cbbc72189c30.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>A Negative Result on Cross-Model Activation Transfer in a Pythia Multi-Hop Setting</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/06/09</span></div>
+    <h1>Auditing Answer Containment under Cross-Model Activation Replacement: A Pythia Case Study</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/cbbc72189c30.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.03280" rel="nofollow noopener">https://arxiv.org/abs/2606.03280</a></span></div>
-  <div class="article-body"><p>arXiv:2606.03280v2 Announce Type: replace 
-Abstract: Recent work shows that language models can transmit behavioural traits through hidden signals in generated data during training. We ask whether a different activation-mediated channel is viable: can one language model communicate a useful intermediate reasoning state to another at inference time through a post-hoc linear activation bridge, rather than through a textual or structured-token relay? We test this question in a controlled Pythia-160M to Pythia-410M multi-hop reasoning setting. A linear translation layer learns a strong normalized-space map between sender and receiver hidden states, with normalized cosine similarity near 0.97 across seeds. However, when the translated activations are injected into the receiver at inference time, they do not improve downstream answering. Low-strength additive injection remains near the no-injection baseline, with confidence intervals that cross zero. Replacement-style injection is consistently destructive, and rescaling translated vectors to the receiver hidden-state norm does not rescue performance. The result is therefore a scoped negative result: in this setting, offline representational alignment is not sufficient for useful causal communication inside the receiver.</p></div>
+  <div class="article-body"><p>arXiv:2606.03280v3 Announce Type: replace 
+Abstract: Can a single linear layer translate hidden states between models while preserving answer containment? We audit archived generations from a Pythia-160M sender and a frozen Pythia-410M receiver on 396 multi-hop prompts. We count a hit when the output contains the gold answer at word boundaries. Incidental mentions count, and normalized exact match is zero throughout. Without injection, 35 of 396 outputs contain the answer (8.84%). Replacing the receiver&#x27;s states at every prompt position reduces mean containment to 0.25% across three seeds and retains none of those 35 hits. Matching the receiver&#x27;s activation norm yields 0.76% and retains two hits per run. Passing native states through the same hook reproduces all 396 baseline outputs. On 383 prompts, correctly paired translations, translations from other prompts of the same length and random directions, all at the native norm, yield 8, 6 and 0 hits in 1149 evaluations each. The pairing difference of +0.17 percentage points (90% interval [-0.43,+0.78]) leaves the contribution of prompt identity unresolved. A post-hoc audit identifies a constraint on the endpoint. For 148 prompts, a space-prefixed encoding of the answer contains a three-token sequence already in the prompt. The decoder forbids repeating that sequence. On the other 248 prompts, containment still falls from 14.11% to 0.40% under replacement and 1.21% after norm matching. High archived offline scores (mean normalized R^2 ~ 0.88, cosine ~ 0.97) thus coexist with a substantial loss of containment. They do not establish reconstruction quality at the positions where the intervention was applied.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>PicoVMs: Agent Environments as Deterministic State Machines — NewsMatome (EN)</title>
-<meta name="description" content="PicoVMs: Agent Environments as Deterministic State Machines — original-language edition. Japanese translation available.">
+<title>PicoVMs: Deterministic, Branchable Agent Environments via Kernel-VMM Co-Design — NewsMatome (EN)</title>
+<meta name="description" content="PicoVMs: Deterministic, Branchable Agent Environments via Kernel-VMM Co-Design — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/73ca163701e9.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/73ca163701e9.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/73ca163701e9.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/73ca163701e9.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="PicoVMs: Agent Environments as Deterministic State Machines">
+<meta property="og:title" content="PicoVMs: Deterministic, Branchable Agent Environments via Kernel-VMM Co-Design">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"PicoVMs: Agent Environments as Deterministic State Machines",
- "inLanguage":"en","datePublished":"2026-12-11T07:00:00+09:00","dateModified":"2026-12-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"PicoVMs: Deterministic, Branchable Agent Environments via Kernel-VMM Co-Design",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.16603","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/73ca163701e9.html"}
@@ -34,11 +34,11 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>PicoVMs: Agent Environments as Deterministic State Machines</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/11</span></div>
+    <h1>PicoVMs: Deterministic, Branchable Agent Environments via Kernel-VMM Co-Design</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/73ca163701e9.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.16603" rel="nofollow noopener">https://arxiv.org/abs/2612.16603</a></span></div>
-  <div class="article-body"><p>arXiv:2612.16603v1 Announce Type: cross 
+  <div class="article-body"><p>arXiv:2612.16603v2 Announce Type: replace-cross 
 Abstract: AI agents increasingly run untrusted commands in isolated, ephemeral Linux environments. These environments need to be lightweight, branchable, and reproducible. In existing stacks, heavy, scattered state makes branching costly, and nondeterminism makes past states hard to reproduce.
   We introduce picoVMs, virtual machines that run these environments as deterministic state machines. PicoVMs co-design the guest kernel and virtual machine monitor (VMM) around three principles. A deviceless interface replaces virtual hardware with hypercalls, funneling all external events through one narrow boundary. Self-contained state keeps everything in guest memory, so branching needs no serialization. Deterministic execution makes state depend only on external events, so a compact journal of them rebuilds any past state.
   We build Picobox, a picoVM for unmodified Linux container images. Host-coordinated memory management lets the host zero and reclaim memory, so environments start fast and stay small. A direct-access container filesystem shares images across environments and serves files from memory. A host fork branches an environment, sharing unmodified pages copy-on-write.

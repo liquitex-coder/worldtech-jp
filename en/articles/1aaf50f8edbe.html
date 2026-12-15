@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling — NewsMatome (EN)</title>
-<meta name="description" content="Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling — original-language edition. Japanese translation available.">
+<title>Hindsight Token Weighting for Reinforcement Learning with Verifiable Rewards — NewsMatome (EN)</title>
+<meta name="description" content="Hindsight Token Weighting for Reinforcement Learning with Verifiable Rewards — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1aaf50f8edbe.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/1aaf50f8edbe.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1aaf50f8edbe.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/1aaf50f8edbe.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling">
+<meta property="og:title" content="Hindsight Token Weighting for Reinforcement Learning with Verifiable Rewards">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling",
- "inLanguage":"en","datePublished":"2026-10-17T07:00:00+09:00","dateModified":"2026-10-17T07:00:00+09:00",
- "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Hindsight Token Weighting for Reinforcement Learning with Verifiable Rewards",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.20497","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/1aaf50f8edbe.html"}
 </script>
@@ -32,14 +32,14 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Hindsight-Privileged RLVR: Single-Rollout Token Credit Without Group Sampling</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/10/17</span></div>
+    <h1>Hindsight Token Weighting for Reinforcement Learning with Verifiable Rewards</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/1aaf50f8edbe.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2610.20497" rel="nofollow noopener">https://arxiv.org/abs/2610.20497</a></span></div>
-  <div class="article-body"><p>arXiv:2610.20497v2 Announce Type: replace 
-Abstract: Reinforcement learning with verifiable rewards (RLVR) trains language models from checked task outcomes, but assigning a terminal reward to individual reasoning tokens or actions remains difficult. Group-relative methods such as Group Relative Policy Optimization (GRPO) sample several attempts per prompt, but lose their reward-based learning signal when all attempts receive the same outcome. We propose Hindsight-Privileged RLVR (HP-RLVR), a single-rollout method that turns a completed trajectory&#x27;s own future into token-level update weights. The generating policy snapshot scores each eligible token under its causal history and under a hindsight context containing the realized future and verifier feedback. A normalized Jensen--Shannon divergence between the two views weights the reward relative to a historical baseline, yielding bounded token credit for both successful and failed attempts, with no reference solution or learned critic. In paired Qwen3-8B runs over a shared $100$-step schedule, HP-RLVR trains $1.21\times$, $1.46\times$, and $2.30\times$ faster than GRPO on mathematics, code generation, and ALFWorld, using one eighth the rollouts per prompt. Accuracy is comparable overall, with HP-RLVR ahead on mathematics at all three sizes and GRPO ahead on code and ALFWorld. In ALFWorld, $43.2\%$ (4B) and $49.0\%$ (8B) of GRPO&#x27;s gradient-norm records are zero, versus none for HP-RLVR.</p></div>
+  <div class="article-body"><p>arXiv:2610.20497v3 Announce Type: replace-cross 
+Abstract: A verifier can check a final answer or a program, but its verdict alone gives no guidance on how to weight individual tokens. We introduce Hindsight-Privileged Reinforcement Learning with Verifiable Rewards (HP-RLVR), which uses the continuation a language model has already generated to revisit its earlier predictions. The frozen rollout policy predicts each eligible token from its prefix and then scores the same position with access to the suffix and verdict. For both successful and failed attempts, the reward relative to a historical baseline determines the sign of each nonzero token coefficient. The more the prediction changes in hindsight, the larger the coefficient&#x27;s magnitude. This requires no learned critic, reference solution, or additional rollout. After $100$ training steps, HP-RLVR outperforms eight-rollout GRPO by $2.93$--$4.07$ percentage points in mean accuracy on three mathematics benchmarks across Qwen3-1.7B, 4B, and 8B. On LiveCodeBench, training is $1.45$--$1.47\times$ faster with a $0.05$--$1.78$ point decrease in Pass@$1$. Phase timings show when generation savings cover the cost of hindsight scoring.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

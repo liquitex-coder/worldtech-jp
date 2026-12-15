@@ -3,22 +3,22 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification — NewsMatome (EN)</title>
-<meta name="description" content="CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification — original-language edition. Japanese translation available.">
+<title>CuBAS: Curvature-Based Adaptive Sampling — NewsMatome (EN)</title>
+<meta name="description" content="CuBAS: Curvature-Based Adaptive Sampling — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ad73b7bd347d.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/ad73b7bd347d.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ad73b7bd347d.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/ad73b7bd347d.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification">
+<meta property="og:title" content="CuBAS: Curvature-Based Adaptive Sampling">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification",
- "inLanguage":"en","datePublished":"2026-07-08T07:00:00+09:00","dateModified":"2026-07-08T07:00:00+09:00",
- "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"CuBAS: Curvature-Based Adaptive Sampling",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.03145","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/ad73b7bd347d.html"}
 </script>
@@ -32,14 +32,14 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>CuBAS: Information Geometric Curvature-Based Adaptive Sampling for Supervised Classification</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/07/08</span></div>
+    <h1>CuBAS: Curvature-Based Adaptive Sampling</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/ad73b7bd347d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.03145" rel="nofollow noopener">https://arxiv.org/abs/2607.03145</a></span></div>
-  <div class="article-body"><p>arXiv:2607.03145v1 Announce Type: new 
-Abstract: The informativeness of a training set is as consequential as its size, yet most sampling strategies remain agnostic to the intrinsic geometry of the data distribution. We introduce CuBAS (Curvature-Based Adaptive Sampling), an information-geometric framework for adaptive data selection in supervised classification, grounded in the q-state Potts Markov random field (MRF) model. The central insight is that a labeled dataset can be viewed as a statistical manifold, on which local curvature, estimated via the ratio of second to first-order observed Fisher information, faithfully encodes the geometric complexity of the data distribution. We construct a k-nearest-neighbor graph over the labeled data and derive a closed-form curvature score at each vertex from the Potts sufficient statistics. This curvature signal partitions the graph into two complementary regimes: low-curvature regions, corresponding to smooth, homogeneous clusters, and high-curvature regions, concentrated around decision boundaries that are disproportionately informative for classification. By selecting nodes from both regimes, CuBAS constructs compact yet maximally informative training subsets. Empirical evaluation across more than 60 benchmark datasets demonstrates consistent and statistically significant improvements over random sampling and uncertainty-based baselines, across a wide range of labeling budgets and classifier architectures. CuBAS is computationally efficient (linear in the number of k-NN graph edges), theoretically grounded in the differential geometry of statistical manifolds, and interpretable in terms of the local shape operator of the data manifold.</p></div>
+  <div class="article-body"><p>arXiv:2607.03145v2 Announce Type: replace-cross 
+Abstract: When only a small fraction of a labeled pool can be used for training, which examples should be kept? We study this question through a local statistical model of label agreement: a $q$-state Potts field on the $k$-nearest-neighbor graph, fitted by pseudo-likelihood. We prove that the ratio between its two local Fisher quantities, the squared score and the log-likelihood curvature, is a node-level Rao score statistic; it reduces exactly to the $k$-NN vote margin for two classes and separates homogeneous from out-voted vertices exponentially fast in general. The analysis yields CuBAS, a model-free selection rule whose three ingredients are formally justified: curvature strata, a $\beta$-freefilter for probable label errors, and class-stratified allocation, whose variance advantage decays as $(1-f)/f$ with the budget fraction $f$. On 60 OpenML datasets and seven classifiers, CuBAS is the best of eight methods at a 10\% budget for every classifier (mean rank 2.94), beating entropy-based uncertainty sampling by up to 2.6 percentage points (significant for five classifiers) and stratified sampling for six; its advantage vanishes above about 40\%, where uncertainty sampling leads. Casting a sequential variant as greedy maximisation of a submodular coverage function, we explain with a-posteriori certificates why its fast surrogate underperforms.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

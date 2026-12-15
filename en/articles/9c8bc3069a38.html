@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lossless Compression of NVFP4 Expert Scales for Long-Context MoE Serving — NewsMatome (EN)</title>
+<meta name="description" content="Lossless Compression of NVFP4 Expert Scales for Long-Context MoE Serving — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9c8bc3069a38.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/9c8bc3069a38.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9c8bc3069a38.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/9c8bc3069a38.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lossless Compression of NVFP4 Expert Scales for Long-Context MoE Serving">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Lossless Compression of NVFP4 Expert Scales for Long-Context MoE Serving",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.19178","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/9c8bc3069a38.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/9c8bc3069a38.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Lossless Compression of NVFP4 Expert Scales for Long-Context MoE Serving</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/9c8bc3069a38.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.19178" rel="nofollow noopener">https://arxiv.org/abs/2612.19178</a></span></div>
+  <div class="article-body"><p>arXiv:2612.19178v1 Announce Type: cross 
+Abstract: In NVIDIA&#x27;s NVFP4 format, every sixteen four-bit weights share an eight-bit scale. These scales can occupy several gigabytes on one inference GPU. We study how much of this memory a serving runtime can recover for its key-value (KV) cache. On a Flash-Next mixture-of-experts (MoE) checkpoint, a four-bit range code with exact literal escapes reduced 7.03 GiB of routed-expert scales to 3.87 GiB. The loader verifies the reconstructed FP8 bytes before releasing the prepared scale allocations. Two gate/up layouts had identical encoded size, yet changing their storage order and staging code reduced a 24-row expert-layer call from 680 to 328 microseconds. On one RTX PRO 6000, two cold-prompt replays achieved 2.25 and 2.02 times the scheduler prefill throughput of whole-layer expansion when the prefill kernels reconstructed tiles directly. The GPU KV pool grew from 1,134,720 tokens in the uncompressed release to 1,321,280 with packed scales, then to 1,336,128 after releasing startup scratch (+201,408 tokens, 17.75 percent). Mean decode throughput was 3.5 percent below the release at one request and 2.3 percent below at six. Time to first token in that comparison rose from 4.79 to 6.12 seconds at 63,906 tokens and from 46.73 to 53.43 seconds at 489,921 tokens.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

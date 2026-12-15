@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Algorithmic Foundations of Deep Learning: Complexity-Theoretic Rates and a Characterization of Universal Approximation — NewsMatome (EN)</title>
-<meta name="description" content="Algorithmic Foundations of Deep Learning: Complexity-Theoretic Rates and a Characterization of Universal Approximation — original-language edition. Japanese translation available.">
+<title>Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size — NewsMatome (EN)</title>
+<meta name="description" content="Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/e904e3376606.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/e904e3376606.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/e904e3376606.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/e904e3376606.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Algorithmic Foundations of Deep Learning: Complexity-Theoretic Rates and a Characterization of Universal Approximation">
+<meta property="og:title" content="Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Algorithmic Foundations of Deep Learning: Complexity-Theoretic Rates and a Characterization of Universal Approximation",
- "inLanguage":"en","datePublished":"2026-06-28T07:00:00+09:00","dateModified":"2026-06-28T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size",
+ "inLanguage":"en","datePublished":"2026-12-16T07:00:00+09:00","dateModified":"2026-12-16T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.26705","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/e904e3376606.html"}
@@ -34,14 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Algorithmic Foundations of Deep Learning: Complexity-Theoretic Rates and a Characterization of Universal Approximation</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/06/28</span></div>
+    <h1>Algorithmic Scaling Laws: Why Algorithmic Complexity, Not Smoothness, Controls Neural Network Size</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/16</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/e904e3376606.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.26705" rel="nofollow noopener">https://arxiv.org/abs/2606.26705</a></span></div>
-  <div class="article-body"><p>arXiv:2606.26705v1 Announce Type: cross 
-Abstract: Feedforward neural network (NN) expressivity is typically studied by emulating optimal basis-expansion schemes. While powerful, this perspective is incomplete: it primarily captures complexity through regularity, and therefore does not distinguish intuitively simple and complicated objects with comparable regularity, such as the square-root function and a typical Brownian path.
-  The guiding message is that neural networks should be viewed not only as flexible basis functions, but also as models of computation. If a function is computable by a real-valued circuit over a prescribed elementary gate language, then it can be computed to comparable accuracy by an NN with explicit depth, width, and non-zero-parameter bounds controlled by the depth, width, gate count, and gate structure. Thus, neural-network complexity is not governed by regularity alone, but also by algorithmic complexity. We then show that any definable NN model satisfying a natural parallelization condition, allowing possibly multivariate non-linearities such as attention or layer normalization, is a universal approximator if and only if it contains a non-affine nonlinearity.
-  The scope of our theory is illustrated by deducing universal approximation guarantees for continuous functions, minimax-optimal approximation guarantees for Besov classes, logarithmic-error complexity for holomorphic functions, and by showing that NNs can emulate numerical algorithms such as Newton-Raphson root finding and power iteration without architecture-specific arguments. Its precision is illustrated by shortest-path computation on $k$-vertex graphs: compiling the tropical dynamic-programming circuit yields NNs with O(log(1/{\epsilon})) non-zero parameters, exponentially improving in 1/{\epsilon} over the generic $O({\epsilon}^{-c k^2})$ Lipschitz-approximation scale, for a constant c&gt;0.</p></div>
+  <div class="article-body"><p>arXiv:2606.26705v2 Announce Type: replace-cross 
+Abstract: Feedforward neural network (NN) expressivity is typically studied by emulating optimal basis expansions. This perspective ties complexity to regularity, obscuring differences between simple and complicated objects of comparable regularity, such as the square-root function and a typical Brownian path. We view NNs as both flexible basis functions and models of computation. We prove a quantitative circuit-to-NN compilation theorem: if $f:[-1,1]^d\to\mathbb{R}$ is computable to accuracy $\varepsilon&gt;0$ by a real-valued circuit over a prescribed elementary gate language, then an NN computes $f$ to comparable accuracy, with explicit depth, width, and non-zero-parameter bounds controlled by the circuit&#x27;s depth, width, gate count, and gate language. We then show that any definable feedforward NN model satisfying a natural parallelization condition, allowing multivariate nonlinearities such as attention or layer normalization, is a universal approximator if and only if it contains a non-affine nonlinearity. This extends universality characterizations beyond shallow multilayer perceptrons, where the criterion is non-polynomiality of the componentwise activation. Applications include universal approximation of continuous functions, minimax-optimal approximation of Besov classes, logarithmic-error complexity for holomorphic functions, and emulation of Newton-Raphson root finding and power iteration, without architecture-specific arguments. For shortest-path computation on $k$-vertex graphs, compiling the tropical dynamic-programming circuit yields NNs with $\mathcal{O}(\log(1/\varepsilon))$ non-zero parameters for fixed $k$, compared with the generic $\widetilde{\mathcal{O}}(\varepsilon^{-c k^2})$ Lipschitz-approximation scale, for an absolute constant $c&gt;0$.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
