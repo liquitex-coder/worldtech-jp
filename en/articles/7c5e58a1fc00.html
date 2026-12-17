@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin — NewsMatome (EN)</title>
+<meta name="description" content="Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7c5e58a1fc00.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/7c5e58a1fc00.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7c5e58a1fc00.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/7c5e58a1fc00.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin",
+ "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.23081","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/7c5e58a1fc00.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/7c5e58a1fc00.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Decoupling Sequence Reading from Target-Selective Latent Recurrence via Asymmetric Two-Sweep Modelin</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/7c5e58a1fc00.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.23081" rel="nofollow noopener">https://arxiv.org/abs/2612.23081</a></span></div>
+  <div class="article-body"><p>arXiv:2612.23081v1 Announce Type: new 
+Abstract: Standard autoregressive models tie context reading and target computation in one uniform stack, forcing memory/compute to scale symmetrically over long histories and prediction frontiers. Homogeneous looped Transformers relax fixed depth via weight reuse but repeat full-sequence passes and overwrite shared residual workspace. We introduce Asymmetric Two-Sweep Architecture (ATSA), a backbone-agnostic paradigm separating linear-time reading and exclusive prefix maintenance from target-selective latent refinement. Pass 1 processes all N tokens once via a linear-time recurrent encoder, a dense latent sweep over a shared procedure library, and exclusive FP32 prefix memory; Pass 2 gathers only M&lt;&lt;N targets and re-executes same procedure weights conditioned on prefix memory plus Pass-2-only sparse Mixture-of-Experts bank. We prove a bfloat16 stagnation bound requiring FP32 prefix-memory accumulation, and show convexly pooled shared-weight multi-workspace branches incur collinear terminal gradients; a collapse confirmed empirically (W=3 cosine similarity 0.99895). In matched 124M from-scratch study (1.0B FineWeb-Edu tokens), ATSA outperforms modernized Transformer by 1.67 FineWeb-Edu PPL, 2.74 WikiText-103 PPL, 4.31 PPL on 2x length extrapolation, and +2.4 pp on LAMBADA while tracking identical 3:1 single-pass hybrid within 0.19 PPL at fewer parameters (Sweep 2 contributing -9.62 PPL). At 0.88B scale, Sweep-2-only MoE shows growing causal reliance under Experts-Off interventions; post-RL verifiable accuracy doubles (6.0% to 13.4%) with 75.0% unseen-harness agentic transfer; Two-Sweep Jacobian Lens demonstrates 93.5%-100.0% cross-sweep causal edit survival (vs. 18.7% in homogeneous loops) while diagnosing why memory gain alpha=0.1 caps prefix-slot amplitude. Exact streaming primitives sustain zero-offload 256K-token training and 5.44x-5.67x faster margin-verified decoding on one 16 GiB GPU.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench",
- "inLanguage":"en","datePublished":"2026-11-15T07:00:00+09:00","dateModified":"2026-11-15T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2611.14581","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/96196630acda.html"}
@@ -35,13 +35,13 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>When Evaluators of AI Agents Disagree: An Empirical Study of Native Scoring, LLM Judges, and Commit-Boundary Checks on tau2-bench</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/11/15</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/17</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/96196630acda.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2611.14581" rel="nofollow noopener">https://arxiv.org/abs/2611.14581</a></span></div>
-  <div class="article-body"><p>arXiv:2611.14581v1 Announce Type: cross 
-Abstract: Agentic workflows, in which a large language model (LLM) calls tools to read and write data, are evaluated in two ways. Benchmarks compare the final state against a gold answer. Deployed services have none; an LLM judge reads the transcript and decides. Practice treats the two as interchangeable. This paper measures whether they are.
+  <div class="article-body"><p>arXiv:2611.14581v2 Announce Type: replace-cross 
+Abstract: Agentic workflows, in which a large language model (LLM) calls tools to read and write data, are evaluated in two ways. Benchmarks compare the final state against a gold answer. Deployed services usually have none, so teams often use an LLM judge that reads the transcript. This paper measures whether the two are interchangeable.
   We ran 2,160 episodes in tau2-bench&#x27;s airline and retail domains and recorded every database write. We scored each episode four ways: native scoring against gold state, an LLM judge, that judge given the policy document, and the boundary evaluator, a minimal rule-based check of whether a write was expected against whether one occurred in the trace. Two annotators independently labeled 120 episodes for task correctness, policy compliance, and commitment correctness.
-  The judge repeated its verdict 98.2% of the time but agreed with native scoring on 56.2%. In 11 episodes the agent executed a forbidden write. The judge passed 10 to 11, with or without the policy or transcript. A stronger judge still passed 6. The boundary evaluator, with no model call, caught all 11; no judge significantly exceeded it on human labels. Forbidden writes occurred in 11.1% of episodes without gates. Verification, correction, and safe-termination gates did not reduce them significantly. The traces show a candidate cause: the gates&#x27; evidence digest dropped the order status and customer authentication, so valid requests were rejected. The choice of evaluator decides the conclusion; the minimal check exposes failures the judges miss. Traces, code, prompts, and labels are released.</p></div>
+  The judge repeated its verdict 98.1% of the time but agreed with native scoring on 56.2%. Of 13 labeled episodes that the boundary evaluator flagged for an unexpected write, annotators judged the commitment wrong in 11. Across policy and input-length settings, the gpt-4.1-mini judge passed 10 or 11 of these; gpt-5.6 Sol, without the policy, passed 6. No judge matched the human task and commitment labels significantly better than the boundary evaluator. Without gates, 11.1% of episodes contained an unexpected write. Verification, correction, and safe-termination gates did not reduce this rate significantly. Separately, the traces show that the gates&#x27; evidence digest dropped order status and customer authentication, so valid requests were rejected. The choice of evaluator decides the conclusion. Traces, code, prompts, and labels are released.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

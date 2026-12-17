@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks — NewsMatome (EN)</title>
+<meta name="description" content="DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6191320e795b.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/6191320e795b.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6191320e795b.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/6191320e795b.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks",
+ "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.17467","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/6191320e795b.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/6191320e795b.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>DSALT: Sparse Attention with Adaptive Windows and Content-Selected Landmarks</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/6191320e795b.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.17467" rel="nofollow noopener">https://arxiv.org/abs/2612.17467</a></span></div>
+  <div class="article-body"><p>arXiv:2612.17467v2 Announce Type: replace-cross 
+Abstract: Sparse attention lets a language model read long contexts at near-linear cost, but each design must decide which distant tokens a query can reach. We propose DSALT (Dynamic Sparse Attention with Landmark Tokens). Each token attends to a local window whose size it predicts, plus a few distant landmark tokens chosen by a score built from their value and hidden-state norms. A custom Triton kernel computes attention only on this support, at a cost of $\mathcal{O}((\bar w+k)d)$ per token instead of $\mathcal{O}(Ld)$. We train dense attention, DSALT, a sliding window and a fixed-stride sparse Transformer from scratch at $4096$ tokens, up to $48$ layers, and graft them into Qwen2.5-3B. At the training length DSALT costs $1$ to $3\%$ in perplexity in the models trained from scratch. At $131{,}072$ tokens it reaches $23.9$ against $79.6$ for dense attention on the $48$-layer model (three seeds). With the whole-sequence selection used in the kernel, it runs $3.6$ to $7.3\times$ faster than FlashAttention at that length and up to $2.5\times$ slower at $4096$ tokens. The sliding window degrades almost as little ($25.8$ on a single seed), so much of this gain is shared by restricted supports. A counterfactual test separates the sparse operators. When the distant context is replaced with unrelated text, the sliding window&#x27;s predictions barely change, while DSALT&#x27;s change by a small amount, about $3\%$ of its perplexity. DSALT therefore still depends on the distant context. We also measure every attention layer with the Dobrushin coefficient. Dense attention contracts in every model (mean $0.766$ over $48$ layers) while DSALT stays above $0.955$, a property of the operator that does not by itself predict long-context perplexity. The $48$-layer numbers use a causal landmark selection, within $2.3\%$ of the whole-sequence one.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

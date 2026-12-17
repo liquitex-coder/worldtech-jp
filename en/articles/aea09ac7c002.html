@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Noise in Diffusion Models Is a Learnable Input — NewsMatome (EN)</title>
-<meta name="description" content="Noise in Diffusion Models Is a Learnable Input — original-language edition. Japanese translation available.">
+<title>Randomness as a Learnable Input in Generative Models: Evidence from Diffusion — NewsMatome (EN)</title>
+<meta name="description" content="Randomness as a Learnable Input in Generative Models: Evidence from Diffusion — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/aea09ac7c002.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/aea09ac7c002.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/aea09ac7c002.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/aea09ac7c002.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Noise in Diffusion Models Is a Learnable Input">
+<meta property="og:title" content="Randomness as a Learnable Input in Generative Models: Evidence from Diffusion">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Noise in Diffusion Models Is a Learnable Input",
- "inLanguage":"en","datePublished":"2026-09-11T07:00:00+09:00","dateModified":"2026-09-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Randomness as a Learnable Input in Generative Models: Evidence from Diffusion",
+ "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.02575","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/aea09ac7c002.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Noise in Diffusion Models Is a Learnable Input</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/09/11</span></div>
+    <h1>Randomness as a Learnable Input in Generative Models: Evidence from Diffusion</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/aea09ac7c002.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.02575" rel="nofollow noopener">https://arxiv.org/abs/2608.02575</a></span></div>
-  <div class="article-body"><p>arXiv:2608.02575v3 Announce Type: replace 
-Abstract: Stochastic learning objectives are typically written as expectations over abstract random variables. Actual training, however, uses concrete random inputs that enter both the realized loss and its gradient. Structure in these inputs that is accessible to the learning system can therefore be learned and exploited. Much prior structured-noise work asks how noise should be distributed or designed; we instead ask what structure in the concrete realized randomness becomes exploitable by the learner. We develop this general view and analyze its mechanism in diffusion models: in noise prediction, clean data and realized noise jointly form the noisy input, so the model can improve prediction by learning clean-data regularities or exploiting structure introduced through the noise, and the two routes can interact. Using pseudorandom streams as controlled, reproducible instances of structured noise, we provide mechanistic evidence on MNIST and CIFAR-10: random-role ablations localize the dominant effect to diffusion noise; in a diffusion probe, structured-noise training can reduce prediction loss below the IID reference, but replacing the test noise with IID reverses this advantage; and shuffling the same values largely removes the source-dependent loss reduction. This learned dependence can also affect generation. The same view offers a unified interpretation of data-dependent noise assignment, noise-based backdoors, and temporally correlated noise in video diffusion: although these methods introduce different structures, all alter what the model can exploit through noise and its interaction with clean-data learning. Our results indicate that diffusion noise is not merely a passive stochastic perturbation, but a learnable---and therefore potentially designable---input dimension.</p></div>
+  <div class="article-body"><p>arXiv:2608.02575v4 Announce Type: replace 
+Abstract: Stochastic learning theory treats randomness as idealized IID noise, yet truly IID randomness does not exist in standard digital computation. Training instead consumes deterministic pseudorandom streams that enter the loss and gradients alongside the data. Because optimization minimizes this loss, models can exploit accessible structure in the random stream just as they learn data regularities. Lower training loss therefore need not reflect better data learning, and learned noise dependence can affect generation. In noise-prediction diffusion models, we prove that any finite-precision pseudorandom number generator (PRNG) makes the Bayes-optimal IID-Gaussian denoiser suboptimal at every interior timestep. On MNIST and CIFAR-10, ablations localize loss reduction and FID degradation to diffusion noise, and marginal-preserving shuffling largely removes both effects. Even on independent uniform tensors, PRNG training lowers loss below the IID reference while IID testing reverses the gain. Matched-source initialization lowers FID relative to IID initialization in 77 of 78 comparisons, supporting learned noise as a generation cue. When noise features correlate with clean data, we further prove that a first-order signal emerges at high noise even with both marginals preserved. More broadly, viewing random inputs as learnable helps explain prior studies from GANs to billion-parameter diffusion models, where structured streams accelerate training, improve generation and text infilling, steer motion, or implant backdoors. Training randomness is thus a learnable and designable input dimension. Our findings also motivate testing whether large generative models learn structure in industrial-grade PRNGs in ways that affect generation.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

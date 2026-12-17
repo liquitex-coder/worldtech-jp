@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Far Must Gradients Travel in Fast-Weight Language Models? — NewsMatome (EN)</title>
+<meta name="description" content="How Far Must Gradients Travel in Fast-Weight Language Models? — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/fba0d579a070.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/fba0d579a070.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/fba0d579a070.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/fba0d579a070.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Far Must Gradients Travel in Fast-Weight Language Models?">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"How Far Must Gradients Travel in Fast-Weight Language Models?",
+ "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.23341","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/fba0d579a070.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/fba0d579a070.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>How Far Must Gradients Travel in Fast-Weight Language Models?</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/fba0d579a070.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.23341" rel="nofollow noopener">https://arxiv.org/abs/2612.23341</a></span></div>
+  <div class="article-body"><p>arXiv:2612.23341v1 Announce Type: new 
+Abstract: Linear-time fast-weight language models compress context into a fixed $O(1)$ inference state, yet standard training backpropagates across all $L$ tokens, incurring $O(L)$ activation memory or multi-pass checkpointing. We ask how far temporal gradients must travel when exact forward memory crosses $C$-token chunks while backward gradients stop at chunk boundaries via \texttt{stop\_gradient}. Under this decoupled regime (\textbf{DUCK}: \textbf{D}ecoupled \textbf{U}pdates for \textbf{C}hunkwise \textbf{K}ey-Value Memory), zero cross-chunk Jacobians enable single-pass streaming accumulation (\textbf{Stream $O(1)$}) with activation memory constant in $L$. On FineWeb-Edu ($10\text{M}$--$125\text{M}$ parameters, up to $500\text{M}$ tokens, $L=2048$) and 3-seed MQAR, we find: (1) truncation cost falls with $C \in \{64,128,256\}$ at $45\text{M}$ ($+8.8\% \to +3.6\% \to +1.0\%$) and $125\text{M}$ ($+9.1\% \to +3.9\% \to +1.1\%$); (2) post-boundary evaluation ($\text{pos} \ge 1024$) confirms confound-free decay ($+14.9\% \to +1.2\%$, $C=64$--$512$); (3) 3-seed $500\text{M}$-token runs separate $C=64$ ($+11.9\%$) from $C=128$ ($+2.5\%$); (4) decoupling transfers to RetNet, GLA, Additive DUCK, and Gated Delta-DUCK ($+22$--$+27$ PPL survival), with Delta-DUCK retaining $98.7$--$99.9\%$ MQAR recall at $d=512$ across eight boundaries. On 125M BF16 RTX 6000 Ada benchmarks ($B=8$), \textbf{Stream $O(1)$} beats matched-$C$ checkpointing ($1.28$--$5.39\times$ less memory at $L=16384$, $1.19$--$1.29\times$ faster), surpasses cuDNN FlashAttention at $L=8192$ ($29.3\times$ less memory, $1.17\times$ faster at $C=128$; $15.2\times$ and $1.33\times$ at $C=256$), and trains flat under a $2.0\text{ GB}$ temporary activation budget at $L=16384$ where FlashAttention and Flash + Checkpointing run out of memory.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>
