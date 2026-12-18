@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GatedFWA: Linear Flash Windowed Attention with Gated Associative Memory — NewsMatome (EN)</title>
+<meta name="description" content="GatedFWA: Linear Flash Windowed Attention with Gated Associative Memory — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/4046566cff49.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/4046566cff49.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/4046566cff49.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/4046566cff49.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GatedFWA: Linear Flash Windowed Attention with Gated Associative Memory">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"GatedFWA: Linear Flash Windowed Attention with Gated Associative Memory",
+ "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2512.07782","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/4046566cff49.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/4046566cff49.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>GatedFWA: Linear Flash Windowed Attention with Gated Associative Memory</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/18</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/4046566cff49.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2512.07782" rel="nofollow noopener">https://arxiv.org/abs/2512.07782</a></span></div>
+  <div class="article-body"><p>arXiv:2512.07782v3 Announce Type: replace 
+Abstract: Modern autoregressive models rely on attention, yet full Softmax attention in Transformers scales quadratically with sequence length. Sliding Window Attention (SWA) achieves linear-time encoding/decoding by constraining the attention pattern, but under an Associative Memory interpretation, its difference-style update renders the training objective effectively unbounded and prone to gradient instability. In contrast, Softmax attention normalizes updates, which progressively attenuates memory and leads to gradient vanishing. We propose GatedFWA: a Memory-Gated (Flash-)Windowed Attention mechanism that preserves SWA&#x27;s efficiency while stabilizing memory updates and making gradient flow controllable. Specifically, GatedFWA accumulates a non-negative per-token/head gate into a decay bias added to the attention logits, acting as a learnable contraction in the memory recurrence. This design provides a principled balance between retaining useful long-range dependencies and suppressing noisy history, while preserving the linear-time footprint of SWA. We implement a fused one-pass gate preprocessing and a FlashAttention-compatible kernel that injects the gate under a sliding mask, ensuring I/O efficiency and numerical stability. On language modeling benchmarks, GatedFWA delivers competitive throughput with negligible overhead and better use of global context; it also integrates cleanly with token compression/selection methods such as NSA and generalizes across diverse autoregressive domains.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

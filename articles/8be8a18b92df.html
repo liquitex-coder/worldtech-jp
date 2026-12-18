@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks — NewsMatome</title>
-<meta name="description" content="StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks（EN→JA 翻訳・出典付き）">
+<title>Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies — NewsMatome</title>
+<meta name="description" content="Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/8be8a18b92df.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/8be8a18b92df.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/8be8a18b92df.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks">
-<meta property="og:description" content="StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies">
+<meta property="og:description" content="Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks",
- "inLanguage":"ja","datePublished":"2026-10-02T07:00:00+09:00","dateModified":"2026-10-02T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies",
+ "inLanguage":"ja","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.36352","url":"https://liquitex-coder.github.io/worldtech-jp/articles/8be8a18b92df.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks</h1>
+      <h1>Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/10/02 07:00</span><span>· 更新 2026/10/02</span>
+        <span>公開 2026/12/18 07:00</span><span>· 更新 2026/12/18</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.36352" rel="nofollow noopener">StructRL: Online Structured Reinforcement Learning for Long-Horizon Vision-Language-Action Tasks</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.36352" rel="nofollow noopener">Waymark: Milestone Rewards for Long-Horizon Vision-Language-Action Policies</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.36352v1 Announce Type: cross 
-Abstract: Vision-language-action (VLA) models perform well on shorter-horizon manipulation tasks but still struggle with long-horizon tasks that require multiple dependent manipulations from a single command. Online reinforcement learning (RL) can improve these policies through environment interaction, yet many existing methods provide reward only after the complete task succeeds. However, such terminal supervision is sparse and does not distinguish early failures from rollouts that make substantial partial progress. We propose StructRL, an online RL framework that constructs structured intermediate supervision from verifiable subtask completions. StructRL decomposes each task into verifiable subtasks, grants intermediate rewards only after the prerequisite subtasks have been completed, and scales each reward according to completion pace. Across RoboCasa365 and LIBERO-Long with GR00T-N1.5 and pi 0.5, StructRL consistently outperforms evaluated online RL baselines. These results show that verifiable, structured intermediate rewards improve long-horizon VLA post-training. Code is available at https://github.com/amazon-science/StructRL.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.36352v1 Announce Type: cross 
-Abstract: Vision-language-action (VLA) models perform well on shorter-horizon manipulation tasks but still struggle with long-horizon tasks that require multiple dependent manipulations from a single command. Online reinforcement learning (RL) can improve these policies through environment interaction, yet many existing methods provide reward only after the complete task succeeds. However, such terminal supervision is sparse and does not distinguish early failures from rollouts that make substantial partial progress. We propose StructRL, an online RL framework that constructs structured intermediate supervision from verifiable subtask completions. StructRL decomposes each task into verifiable subtasks, grants intermediate rewards only after the prerequisite subtasks have been completed, and scales each reward according to completion pace. Across RoboCasa365 and LIBERO-Long with GR00T-N1.5 and pi 0.5, StructRL consistently outperforms evaluated online RL baselines. These results show that verifiable, structured intermediate rewards improve long-horizon VLA post-training. Code is available at https://github.com/amazon-science/StructRL.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.36352v2 Announce Type: replace-cross 
+Abstract: Vision-language-action (VLA) policies still fail on long-horizon tasks that chain dependent manipulations from one command. Online reinforcement learning (RL) can improve them, but terminal rewards give no credit for partial accomplishment, and learned progress models can score a failed rollout almost as high as a successful one. To credit partial accomplishment reliably, we introduce WayMark, which rewards milestones: checked subtask completions whose prerequisites have been credited. An LLM splits each command into subtasks and dependencies before training; each milestone pays once, scaled by its pace relative to demonstrations. Completions are checked by state predicates or by a visual detector on the policy&#x27;s own features. On RoboCasa365 and LIBERO-Long, predicate-based WayMark outperforms every baseline with both GR00T-N1.5 and pi_0.5; GR00T-N1.5 success rises from 37.6% to 48.7% and from 89.4% to 96.5%, 7.2 and 4.4 points above the strongest terminal-reward baseline. With a detector that never saw either benchmark, most of that margin remains. Paying the same reward at random times loses most of the gain, and success peaks at about five subtasks per task: long-horizon VLA RL needs rewards that mark actual completions, not denser feedback. Code is available at https://github.com/amazon-science/WayMark.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.36352v2 Announce Type: replace-cross 
+Abstract: Vision-language-action (VLA) policies still fail on long-horizon tasks that chain dependent manipulations from one command. Online reinforcement learning (RL) can improve them, but terminal rewards give no credit for partial accomplishment, and learned progress models can score a failed rollout almost as high as a successful one. To credit partial accomplishment reliably, we introduce WayMark, which rewards milestones: checked subtask completions whose prerequisites have been credited. An LLM splits each command into subtasks and dependencies before training; each milestone pays once, scaled by its pace relative to demonstrations. Completions are checked by state predicates or by a visual detector on the policy&#x27;s own features. On RoboCasa365 and LIBERO-Long, predicate-based WayMark outperforms every baseline with both GR00T-N1.5 and pi_0.5; GR00T-N1.5 success rises from 37.6% to 48.7% and from 89.4% to 96.5%, 7.2 and 4.4 points above the strongest terminal-reward baseline. With a detector that never saw either benchmark, most of that margin remains. Paying the same reward at random times loses most of the gain, and success peaks at about five subtasks per task: long-horizon VLA RL needs rewards that mark actual completions, not denser feedback. Code is available at https://github.com/amazon-science/WayMark.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.36352v1 Announce Type: cross 
-Abstract: Vision-language-action (VLA) models perform well on shorter-horizon manipulation tasks but still struggle with long-horizon tasks that require multiple dependent manipulations from a single command. Online reinforcement learning (RL) can improve these policies through environment interaction, yet many existing methods provide reward only after the complete task succeeds. However, such terminal supervision is sparse and does not distinguish early failures from rollouts that make substantial partial progress. We propose StructRL, an online RL framework that constructs structured intermediate supervision from verifiable subtask completions. StructRL decomposes each task into verifiable subtasks, grants intermediate rewards only after the prerequisite subtasks have been completed, and scales each reward according to completion pace. Across RoboCasa365 and LIBERO-Long with GR00T-N1.5 and pi 0.5, StructRL consistently outperforms evaluated online RL baselines. These results show that verifiable, structured intermediate rewards improve long-horizon VLA post-training. Code is available at https://github.com/amazon-science/StructRL.</p><a href="https://arxiv.org/abs/2609.36352" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.36352v2 Announce Type: replace-cross 
+Abstract: Vision-language-action (VLA) policies still fail on long-horizon tasks that chain dependent manipulations from one command. Online reinforcement learning (RL) can improve them, but terminal rewards give no credit for partial accomplishment, and learned progress models can score a failed rollout almost as high as a successful one. To credit partial accomplishment reliably, we introduce WayMark, which rewards milestones: checked subtask completions whose prerequisites have been credited. An LLM splits each command into subtasks and dependencies before training; each milestone pays once, scaled by its pace relative to demonstrations. Completions are checked by state predicates or by a visual detector on the policy&#x27;s own features. On RoboCasa365 and LIBERO-Long, predicate-based WayMark outperforms every baseline with both GR00T-N1.5 and pi_0.5; GR00T-N1.5 success rises from 37.6% to 48.7% and from 89.4% to 96.5%, 7.2 and 4.4 points above the strongest terminal-reward baseline. With a detector that never saw either benchmark, most of that margin remains. Paying the same reward at random times loses most of the gain, and success peaks at about five subtasks per task: long-horizon VLA RL needs rewards that mark actual completions, not denser feedback. Code is available at https://github.com/amazon-science/WayMark.</p><a href="https://arxiv.org/abs/2609.36352" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2609.36352" rel="nofollow noopener">https://arxiv.org/abs/2609.36352</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="8008f7ae2f61.html"><div class="sim">関連</div><div class="info"><b>Improving OCR Faithfulness via Gated and Attenuated On-Policy Distillation</b><div class="m">AI</div></div></a><a class="r" href="9ec943da0996.html"><div class="sim">関連</div><div class="info"><b>AREX-2: Advancing Self-Improving Agents through Long-Horizon Reflective Tasks</b><div class="m">AI</div></div></a><a class="r" href="29122f347cc1.html"><div class="sim">関連</div><div class="info"><b>MoFlow: Multi-Objective Agentic Workflow Generation</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="19ec5b89925c.html"><div class="sim">関連</div><div class="info"><b>RSIGraph: A Recursively Self-Improving Planner for Scalable Graph Reasoning</b><div class="m">AI</div></div></a><a class="r" href="266c64539698.html"><div class="sim">関連</div><div class="info"><b>Calibrating Agentic LLMs for Clinical Prediction</b><div class="m">AI</div></div></a><a class="r" href="e617365201db.html"><div class="sim">関連</div><div class="info"><b>Does Performance on Educational Tasks Depend on LLMs&#x27; Math Ability?</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

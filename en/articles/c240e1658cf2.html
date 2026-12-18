@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Baseline-Free Policy Optimization for Neural Combinatorial Optimization — NewsMatome (EN)</title>
-<meta name="description" content="Baseline-Free Policy Optimization for Neural Combinatorial Optimization — original-language edition. Japanese translation available.">
+<title>Group-Relative and Pairwise Policy Optimization for Neural Combinatorial Optimization: A Training-Stability Study — NewsMatome (EN)</title>
+<meta name="description" content="Group-Relative and Pairwise Policy Optimization for Neural Combinatorial Optimization: A Training-Stability Study — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c240e1658cf2.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c240e1658cf2.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c240e1658cf2.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c240e1658cf2.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Baseline-Free Policy Optimization for Neural Combinatorial Optimization">
+<meta property="og:title" content="Group-Relative and Pairwise Policy Optimization for Neural Combinatorial Optimization: A Training-Stability Study">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Baseline-Free Policy Optimization for Neural Combinatorial Optimization",
- "inLanguage":"en","datePublished":"2026-06-11T07:00:00+09:00","dateModified":"2026-06-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Group-Relative and Pairwise Policy Optimization for Neural Combinatorial Optimization: A Training-Stability Study",
+ "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.10321","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c240e1658cf2.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Baseline-Free Policy Optimization for Neural Combinatorial Optimization</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/06/11</span></div>
+    <h1>Group-Relative and Pairwise Policy Optimization for Neural Combinatorial Optimization: A Training-Stability Study</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/18</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c240e1658cf2.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.10321" rel="nofollow noopener">https://arxiv.org/abs/2606.10321</a></span></div>
-  <div class="article-body"><p>arXiv:2606.10321v1 Announce Type: new 
-Abstract: Neural combinatorial optimization (NCO) trains autoregressive policies to solve routing problems. The standard training algorithm, REINFORCE with a rollout baseline, requires maintaining and periodically updating a frozen copy of the policy for variance reduction. This baseline introduces a structural vulnerability: on harder instances, a poor baseline produces noisy gradient estimates that can destabilize training. We evaluate Group Relative Policy Optimization (GRPO), an algorithm from large language model alignment that eliminates the baseline entirely by normalizing advantages within groups of sampled trajectories. In a controlled comparison of five RL algorithms on TSP and CVRP benchmarks within the RL4CO framework, we find that: (i) GRPO avoids the training collapse observed with REINFORCE on TSP-100, where performance degrades from cost 9.8 to 52.1 immediately after the warmup phase and does not recover under extended training; (ii) at matched gradient updates, GRPO achieves solution quality within 2% of POMO, a strong AM-based multi-start baseline, while requiring no external baseline; and (iii) P3O, a pairwise preference algorithm also from the alignment literature, is competitive on TSP but shows higher variability on CVRP. These results identify GRPO as a promising baseline-free alternative for NCO, particularly in settings where baseline-dependent training becomes fragile.</p></div>
+  <div class="article-body"><p>arXiv:2606.10321v2 Announce Type: replace 
+Abstract: Neural combinatorial optimization (NCO) typically trains autoregressive routing policies with REINFORCE and a frozen-policy rollout baseline. We investigate two baseline-free methods originating in large language model alignment: Group Relative Policy Optimization (GRPO), which normalizes advantages across sampled trajectories, and Pairwise Proximal Policy Optimization (P3O), which compares trajectory pairs. We evaluate GRPO and P3O against POMO, REINFORCE, and PPO on TSP and CVRP using a common framework, five random seeds, confidence intervals, and paired significance tests, focusing on training stability as well as solution quality. Despite comparable solution quality, stability differs markedly: GRPO and POMO show no destabilization (0/20 runs each), PPO destabilizes in 14/20 runs, and REINFORCE and P3O in 2/20 each. Rollout-baseline instability varies by seed (2/5 on TSP-100) and disappears with an exponential baseline or a slightly modified per-epoch data configuration retaining the same number of optimizer updates. These observations suggest sensitivity to baseline choice and training configuration without establishing a unique cause. In a single-seed matched-compute comparison, POMO is more efficient per gradient update, whereas GRPO is more efficient per unique instance. GRPO achieves a statistically significant 1.6-2.5% median cost advantage over POMO on TSP; its smaller CVRP advantage is not significant. Method rankings persist across distributions and with sampling, while POMO leads on TSP only with multi-start decoding. These results introduce GRPO and P3O to NCO and clarify trade-offs among training approaches.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"MarkovSim: an LLM Agent Harness with Bounded Context for Long-Horizon Computational Simulation",
- "inLanguage":"en","datePublished":"2026-10-28T07:00:00+09:00","dateModified":"2026-10-28T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.35349","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/9648bf6bc564.html"}
@@ -35,11 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>MarkovSim: an LLM Agent Harness with Bounded Context for Long-Horizon Computational Simulation</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/10/28</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/18</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/9648bf6bc564.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2610.35349" rel="nofollow noopener">https://arxiv.org/abs/2610.35349</a></span></div>
-  <div class="article-body"><p>arXiv:2610.35349v1 Announce Type: cross 
-Abstract: Recent studies have applied large language model (LLM) agent systems to computational simulation workflows. Such workflows are long-horizon, so the information generated can exceed what an LLM can reason over at once, its context window. Context management is therefore essential, yet existing systems have either neglected it or treated it as a supporting mechanism rather than a subject of study. This paper presents MarkovSim, an LLM agent harness for long-horizon computational simulation, whose core is a context management scheme built into the workflow. The workflow record is written to a memory system with a predefined schema, and at workflow-defined boundaries, namely the state transitions of a finite-state machine a compact representation of the solution progress is constructed from it as the agent&#x27;s context. Instantiated on finite element analysis and evaluated on six benchmark problems, MarkovSim passed 16 of 18 runs and corrected its own faults in both the solver operations and the model physics. The engineer was consulted only where engineering judgement was needed. The context remained bounded throughout every run, regardless of its length.</p></div>
+  <div class="article-body"><p>arXiv:2610.35349v2 Announce Type: replace-cross 
+Abstract: Recent studies have applied large language model (LLM) agents to computational simulation. As simulation workflows are inherently long-horizon, the workflow history that accumulates in the context of an agent can degrade its performance and eventually exceed its context window. The reliability of such agents therefore depends on how the context is managed. This paper presents MarkovSim, an LLM agent harness with context management built into the workflow. The workflow is divided hierarchically into phases run by separate agents, steps of a task-specific simulation plan, and states of a finite-state machine within each step. Each unit is designed to need only what the earlier ones produced, which is the Markov property. At each unit boundary, the outputs are saved to a memory system, and the context is rebuilt with only what the next unit needs, leaving the records available on demand. MarkovSim was implemented for finite element analysis with Abaqus and evaluated on six benchmark problems against three baselines, with an LLM as the engineer. First, its workflow length varied up to twofold between runs of the same problem, because LLM output is stochastic and modelling proceeds by trial and error. Second, its context stayed bounded in every run, whatever the length. Third, it achieved the highest success rate among the systems compared, 93%. Fourth, the work divided clearly, with MarkovSim handling the implementation and the engineer supplying judgement at strategic checkpoints. Decoupling the context from the workflow length offers a basis for reliable LLM agents in long-horizon computational simulation.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

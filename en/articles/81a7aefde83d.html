@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation — NewsMatome (EN)</title>
+<meta name="description" content="Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/81a7aefde83d.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/81a7aefde83d.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/81a7aefde83d.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/81a7aefde83d.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation",
+ "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.26243","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/81a7aefde83d.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/81a7aefde83d.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Multi-Head Signed-Palette Attention: O(T * K) Decayed Linear Sequence Mixing That Outperforms RoPE + FlashAttention with Zero-Shot 8x Length Extrapolation</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/18</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/81a7aefde83d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.26243" rel="nofollow noopener">https://arxiv.org/abs/2612.26243</a></span></div>
+  <div class="article-body"><p>arXiv:2612.26243v1 Announce Type: new 
+Abstract: Quadratic $O(T^2)$ self-attention remains the central bottleneck in long-context sequence modeling, while Rotary Position Embeddings (RoPE) degrade under zero-shot length extrapolation. We introduce Multi-Head Signed-Palette Attention (MultiHeadPalette v2), a linear-time $O(T \cdot K)$ sequence mixer with zero $Q K^\top$ attention matrices. Each head routes tokens via softmax gates into $K$ memory buckets ($K=8 \ll d_h=64$) with content-gated exponential decays $\gamma_{t,h,k}$ and a symmetric signed retrieval palette $c_k \in [-1, 1]$, paired with a causal depthwise Conv1D ($k=4$) and a SiLU output gate. We prove that normalizing each decayed bucket by its accumulated write mass bounds every slot strictly inside the convex hull of past values for arbitrary $T \to \infty$, while the signed palette enables bounded additive (+) and subtractive (-) multi-timescale filtering. On streaming FineWeb (10M tokens, 1,200 steps, identical validation batches), 92.3M TritonPaletteV2 beats a 95.2M Llama baseline (RoPE + FlashAttention + SwiGLU) by 15.3% perplexity at $T=256$ (279.28 vs. 329.64 PPL) and widens its gain monotonically under zero-shot extrapolation to 27.3% at $T=2048$ (8x context: 285.35 vs. 392.58 PPL). Because each head&#x27;s $(K \times d_h)$ state occupies only 2 KB in fp32, we implement a pure-Python fused Triton forward and chunk-checkpointed backward kernel that keeps the state resident in GPU registers, matches exact PyTorch gradients ($\le 2.29 \times 10^{-5}$), accelerates 92M training by 2.1x over eager PyTorch, uses less peak VRAM than FlashAttention (SDPA) for $T \ge 512$, and runs 2.39x faster at $T=8192$ on a Tesla T4 GPU.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>
