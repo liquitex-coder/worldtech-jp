@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Adaptive Modality Reliability Diagnosis and Restoration for Robust Multimodal Intent Recognition — NewsMatome (EN)</title>
-<meta name="description" content="Adaptive Modality Reliability Diagnosis and Restoration for Robust Multimodal Intent Recognition — original-language edition. Japanese translation available.">
+<title>Diagnose, Restore, and Reassess Modality Reliability for Robust Multimodal Intent Recognition — NewsMatome (EN)</title>
+<meta name="description" content="Diagnose, Restore, and Reassess Modality Reliability for Robust Multimodal Intent Recognition — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/14560b47a909.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/14560b47a909.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/14560b47a909.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/14560b47a909.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Adaptive Modality Reliability Diagnosis and Restoration for Robust Multimodal Intent Recognition">
+<meta property="og:title" content="Diagnose, Restore, and Reassess Modality Reliability for Robust Multimodal Intent Recognition">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Adaptive Modality Reliability Diagnosis and Restoration for Robust Multimodal Intent Recognition",
- "inLanguage":"en","datePublished":"2026-08-06T07:00:00+09:00","dateModified":"2026-08-06T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Diagnose, Restore, and Reassess Modality Reliability for Robust Multimodal Intent Recognition",
+ "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.03475","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/14560b47a909.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Adaptive Modality Reliability Diagnosis and Restoration for Robust Multimodal Intent Recognition</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/06</span></div>
+    <h1>Diagnose, Restore, and Reassess Modality Reliability for Robust Multimodal Intent Recognition</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/14560b47a909.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.03475" rel="nofollow noopener">https://arxiv.org/abs/2608.03475</a></span></div>
-  <div class="article-body"><p>arXiv:2608.03475v1 Announce Type: cross 
-Abstract: Multimodal intent recognition combines linguistic, acoustic, and visual evidence, but individual modalities may be noisy, missing, semantically conflicting, or disproportionately dominant. Existing methods typically infer modality importance implicitly and either reweight or suppress unreliable inputs, without determining whether a degraded modality can be repaired and subsequently trusted. We propose PRIME (Precision-weighted Reliability Inference and Modality rEstoration), a closed-loop reliability guided framework that jointly diagnoses, restores, and reassesses modality quality at the sample level. PRIME represents the weakness of each modality through a contextual log-variance estimated from complementary diagnostic evidence, including predictive confidence, epistemic disagreement, cross-modal consensus, and feature degeneracy. Because modality-reliability annotations are unavailable, the estimator is explicitly trained using controlled modality corruption with known degradation severity, together with a heteroscedastic uncertainty objective. Rather than directly discarding an unreliable modality, PRIME uses its estimated weakness to control a prototype-conditioned variational restoration module that reconstructs the degraded representation from complementary modalities. Crucially, reliability is re-estimated after restoration, allowing the model to determine whether the repaired representation has become sufficiently trustworthy to contribute to prediction. The resulting post-restoration precisions are used for inverse-variance multimodal fusion. Experiments on multimodal intent-recognition benchmarks show that PRIME maintains competitive clean-data performance while improving robustness under missing, noisy, conflicting, and modality-imbalanced conditions.</p></div>
+  <div class="article-body"><p>arXiv:2608.03475v2 Announce Type: replace-cross 
+Abstract: Multimodal intent recognition combines linguistic, acoustic, and visual evidence, but individual modalities may be noisy, missing, semantically conflicting, or disproportionately dominant. Existing methods typically infer modality importance implicitly and either reweight or suppress unreliable inputs, without determining whether a degraded modality can be repaired and subsequently trusted. We propose PRIME (Precision-weighted Reliability Inference and Modality rEstoration), a closed-loop reliability-guided framework that jointly diagnoses, restores, and reassesses modality quality at the sample level. PRIME represents the weakness of each modality through a contextual log-variance estimated from complementary diagnostic evidence, including predictive confidence, epistemic disagreement, cross-modal consensus, and feature degeneracy. Because modality-reliability annotations are unavailable, the estimator is explicitly trained using controlled modality corruption with known degradation severity, together with a heteroscedastic uncertainty objective. PRIME uses estimated reliability to select complementary modalities for restoring each target representation. A prototype-conditioned variational module computes a correction from the selected sources and adds it to the target representation. The model then reassesses each restored representation and uses the updated reliability scores to weight each modality&#x27;s contribution to intent prediction. PRIME outperforms the compared methods across all reported metrics on MIntRec and MIntRec2.0. Ablation studies show that contextual reliability estimation, modality restoration, and precision-weighted fusion each contribute to recognition performance. With the trained checkpoints and restored representations held fixed, using post-restoration reliability estimates for fusion further improved mean accuracy.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

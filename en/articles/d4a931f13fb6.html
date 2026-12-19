@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>StackEvolve: Autonomous Optimization of AI Systems with Coding Agents — NewsMatome (EN)</title>
-<meta name="description" content="StackEvolve: Autonomous Optimization of AI Systems with Coding Agents — original-language edition. Japanese translation available.">
+<title>StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems? — NewsMatome (EN)</title>
+<meta name="description" content="StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems? — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d4a931f13fb6.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/d4a931f13fb6.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d4a931f13fb6.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/d4a931f13fb6.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="StackEvolve: Autonomous Optimization of AI Systems with Coding Agents">
+<meta property="og:title" content="StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems?">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"StackEvolve: Autonomous Optimization of AI Systems with Coding Agents",
- "inLanguage":"en","datePublished":"2026-12-11T07:00:00+09:00","dateModified":"2026-12-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems?",
+ "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.16914","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/d4a931f13fb6.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>StackEvolve: Autonomous Optimization of AI Systems with Coding Agents</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/11</span></div>
+    <h1>StackEvolve: How Much Faster Can AI Make State-of-the-Art LLM Systems?</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/d4a931f13fb6.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.16914" rel="nofollow noopener">https://arxiv.org/abs/2612.16914</a></span></div>
-  <div class="article-body"><p>arXiv:2612.16914v1 Announce Type: new 
-Abstract: Optimizing live distributed AI systems end to end is substantially harder than synthesizing standalone kernels: shared infrastructure drifts, single-run benchmarks are noisy, and faster patches can silently violate numerical or service contracts. We present StackEvolve, a target-agnostic, verification-first framework for autonomous optimization of AI systems with coding agents. Parallel agents coordinate asynchronously across isolated worktrees via file-scoped claim leases, subsystem maps, bounded microprobes, and profile-guided steering, while a frozen four-gate core controls acceptance through static checks, same-node interleaved AB/BA benchmarking with small-sample sequential gating, evidence-only review, and whole-step rollback--returning sealed verdicts and failures solely as read-only context to compound subsequent search. Deployed unchanged across three 8-GPU stacks--verl and Slime for 262k coding-agent RL, and vLLM for multi-GPU serving--StackEvolve blocks timing false positives and benchmark-winning invalid patches before merge. On verl coding-agent RL, the evolved stack achieves 2.32x whole-step speedup (2.18x token-normalized; 2.47x non-environment) in paired runs and 3.81x non-environment (3.09x step) across snapshots--combining kernel/scheduling patches with agent-engineered speculative decoding and selective routed-expert FP8--while preserving coding accuracy and BF16 rollout-to-actor alignment. The same verification core transfers directly to serving and Slime, while reusing evolved verl unchanged accelerates 200-step math RL by 1.65x at matched accuracy, showing that once strict contracts anchor the loop, coding agents uncover transferable systems optimizations beyond known recipes.</p></div>
+  <div class="article-body"><p>arXiv:2612.16914v2 Announce Type: replace 
+Abstract: How much faster can autonomous coding agents make state-of-the-art LLM training and serving systems? We introduce StackEvolve, a multi-agent framework for continuous full-stack LLM system evolution. Rather than sampling one-shot patches or retaining a flat archive of accepted diffs, concurrent coding agents synthesize improvements from prior systems techniques, targeted profiling and hardware microprobes, and a verifier-sealed record of earlier experiments---a loop we call grounded compounding. Preserving scoped failure boundaries alongside verified wins lets later agents distinguish a failed experiment from a failed idea and a local gain from a transferable mechanism, while a small frozen verification core keeps shared context trustworthy despite cluster drift, order bias, and silent contract regressions. Deployed across 8-GPU training and serving stacks (verl, Slime, vLLM, and SGLang) on Qwen3.5-35B-A3B, StackEvolve discovers cross-layer mechanisms such as three-stage lockstep FSDP scheduling, accelerates live 262k coding-agent RL by 2.32x in paired runs, and more than halves 60-step cumulative training time at comparable SWE-Pro accuracy. On fixed-replay RL at matched BF16 precision, the evolved stack outperforms default upstream verl by up to 1.64x---and outpaces Slime and Miles---while reaching 1.53x with full recipes over upstream speculative decoding. Unchanged, it accelerates dense Qwen3.5-9B math RL by 1.65x, while five agent-discovered SGLang optimizations---spanning kernels and session-aware routing---ported onto upstream SGLang 0.5.23+ raise multi-turn SWE-Pro serving throughput by +15.6%. Together, these results show that autonomous coding agents can continuously outperform human-engineered state-of-the-art LLM systems while preserving measured training quality and explicit parity contracts.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

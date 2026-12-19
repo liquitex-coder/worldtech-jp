@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>GDEPO: Group Dual-dynamic and Equal-right Advantage Policy Optimization for Sample-Efficient Reinforcement Learning — NewsMatome (EN)</title>
-<meta name="description" content="GDEPO: Group Dual-dynamic and Equal-right Advantage Policy Optimization for Sample-Efficient Reinforcement Learning — original-language edition. Japanese translation available.">
+<title>GDEPO: Correctness-Guided Policy Optimization for Formal Automated Theorem Proving — NewsMatome (EN)</title>
+<meta name="description" content="GDEPO: Correctness-Guided Policy Optimization for Formal Automated Theorem Proving — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/4c27502c2f58.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/4c27502c2f58.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/4c27502c2f58.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/4c27502c2f58.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="GDEPO: Group Dual-dynamic and Equal-right Advantage Policy Optimization for Sample-Efficient Reinforcement Learning">
+<meta property="og:title" content="GDEPO: Correctness-Guided Policy Optimization for Formal Automated Theorem Proving">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"GDEPO: Group Dual-dynamic and Equal-right Advantage Policy Optimization for Sample-Efficient Reinforcement Learning",
- "inLanguage":"en","datePublished":"2026-10-16T07:00:00+09:00","dateModified":"2026-10-16T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"GDEPO: Correctness-Guided Policy Optimization for Formal Automated Theorem Proving",
+ "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2601.06795","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/4c27502c2f58.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>GDEPO: Group Dual-dynamic and Equal-right Advantage Policy Optimization for Sample-Efficient Reinforcement Learning</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/10/16</span></div>
+    <h1>GDEPO: Correctness-Guided Policy Optimization for Formal Automated Theorem Proving</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/4c27502c2f58.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2601.06795" rel="nofollow noopener">https://arxiv.org/abs/2601.06795</a></span></div>
-  <div class="article-body"><p>arXiv:2601.06795v4 Announce Type: replace 
-Abstract: Automated Theorem Proving (ATP) is a fundamental AI challenge, requiring machine-verifiable proofs in formal languages like Lean to evaluate reasoning. Reinforcement Learning (RL), especially Group Relative Policy Optimization (GRPO), is a mainstream approach. However, GRPO faces two critical issues in ATP: its relative advantage estimation may conflict with binary verifier feedback under composite rewards, and its static sampling strategy discards batches without valid proofs, causing data waste. Repeated training on mastered problems also wastes computation. To address this, we propose Group Dual-dynamic and Equal-right Advantage Policy Optimization (GDEPO), incorporating three core mechanisms: 1) dynamic additional sampling, resampling ineffective batches until a valid proof is found; 2) equal-right advantage, decoupling the advantage function&#x27;s sign (correctness) from its magnitude (auxiliary rewards) to ensure stable policy updates while increasing effective computation; and 3) dynamic additional iterations, applying extra gradient steps to initially failed but eventually successful samples to accelerate learning. Experiments on MinF2F-test, MathOlympiadBench, and PutnamBench confirm GDEPO&#x27;s effectiveness, with ablation studies validating its synergistic components. The method enhances data utilization and optimization efficiency, offering a novel training paradigm for ATP.</p></div>
+  <div class="article-body"><p>arXiv:2601.06795v5 Announce Type: replace 
+Abstract: Further training of high-performing models for formal automated theorem proving (ATP) may yield diminishing returns under existing reinforcement learning (RL) mechanisms. We show that standard Group Relative Policy Optimization (GRPO) may assign negative advantages to correct trajectories despite correctness-prioritized reward ranking, inducing local optimization signals inconsistent with correctness feedback. To further exploit the latent learning potential of a given training problem set, we propose Group Dual-Dynamic and Equal-Right Advantage Policy Optimization (GDEPO). Equal-Right Advantage (ERA) decouples correctness-based advantage sign constraints from auxiliary reward-based magnitude modulation, ensuring advantage sign consistency when the group empirical correctness rate does not exceed a predefined threshold. Dynamic Additional Sampling (DAS) and Dynamic Additional Iterations (DAI) adaptively extend trajectory exploration and utilization according to correctness feedback, respectively. With pass@32 adopted in our evaluations, GDEPO-Prover-8B improves upon the reference performance of Goedel-Prover-V2-8B, increasing the pass rate on miniF2F-test from 84.6% to 86.2% and the numbers of solved problems on MathOlympiadBench and PutnamBench from 56 to 65 and from 25 to 46, respectively. With matched training problem sets and epoch counts, GDEPO outperforms GRPO-Binary on the latter two benchmarks across five training data configurations. Comparisons under identical composite rewards further support the effectiveness of ERA, while ablation experiments support the functional complementarity of the three components. These findings suggest that improved advantage estimation and adaptive computational allocation can provide further learning opportunities within a given training problem set.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

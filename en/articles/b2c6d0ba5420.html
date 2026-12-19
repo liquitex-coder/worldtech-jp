@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces — NewsMatome (EN)</title>
+<meta name="description" content="DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b2c6d0ba5420.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/b2c6d0ba5420.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/b2c6d0ba5420.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/b2c6d0ba5420.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces",
+ "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.28874","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/b2c6d0ba5420.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/b2c6d0ba5420.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>DIC: Decoupling GPU-Initiated Communication from RNIC Control Interfaces</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/b2c6d0ba5420.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.28874" rel="nofollow noopener">https://arxiv.org/abs/2612.28874</a></span></div>
+  <div class="article-body"><p>arXiv:2612.28874v1 Announce Type: new 
+Abstract: In Mixture-of-Experts (MoE) inference, GPU kernels determine the destination and size of each transfer at run time. Two common software paths use host proxy threads or GPU threads to build work-queue entries (WQEs) for a remote direct memory access (RDMA) network interface card (RNIC). The former relies on host proxy threads; the latter brings RNIC-specific memory registration keys, queue state, and WQE formats into GPU code.
+  We present DIC, which decouples GPU-initiated communication from the RNIC&#x27;s control interface. The initiator publishes a 64-byte Communication Offloading Request Descriptor (CORD) in its own memory, specifying memory handles, offsets, a length, and an optional synchronization action. A NIC-local executor translates each CORD into one or two WQEs and submits them to the existing RDMA engine. It uses the host send queue as backing storage for the WQE cache and tracks request completion with compact metadata.
+  We implement DIC on a 400 Gb/s FPGA RNIC and evaluate it on up to 16 H20 GPUs. With two GPUs on the same node, each using its own RNIC, mean round-trip latency for a 4-byte put+signal is 20.3 microseconds with DIC versus 26.4 microseconds with the RNIC vendor&#x27;s port of IBGDA. With NVLink disabled, DIC&#x27;s combine latency is close to IBGDA&#x27;s in DeepEP&#x27;s low-latency mode at EP8 and EP16. At 8-32 tokens per rank, DIC&#x27;s dispatch latency is about 5-10% lower than IBGDA&#x27;s. At 128 tokens per rank, it is 12.7% higher at EP8 and 6.7% higher at EP16. On the normal path, DIC requires no host proxy thread to handle submission or completion for each request.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

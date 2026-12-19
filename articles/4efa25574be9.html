@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval — NewsMatome</title>
-<meta name="description" content="SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval（EN→JA 翻訳・出典付き）">
+<title>SHARD for dense retrieval under joint limits on comparable pairs and residual keys — NewsMatome</title>
+<meta name="description" content="SHARD for dense retrieval under joint limits on comparable pairs and residual keys（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/4efa25574be9.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/4efa25574be9.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/4efa25574be9.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval">
-<meta property="og:description" content="SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="SHARD for dense retrieval under joint limits on comparable pairs and residual keys">
+<meta property="og:description" content="SHARD for dense retrieval under joint limits on comparable pairs and residual keys（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval",
- "inLanguage":"ja","datePublished":"2026-07-16T07:00:00+09:00","dateModified":"2026-07-16T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"SHARD for dense retrieval under joint limits on comparable pairs and residual keys",
+ "inLanguage":"ja","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.27976","url":"https://liquitex-coder.github.io/worldtech-jp/articles/4efa25574be9.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>SHARD for dense retrieval under joint limits on comparable pairs and residual keys</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval</h1>
+      <h1>SHARD for dense retrieval under joint limits on comparable pairs and residual keys</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/07/16 07:00</span><span>· 更新 2026/07/16</span>
+        <span>公開 2026/12/19 07:00</span><span>· 更新 2026/12/19</span>
       </div>
     </div>
     
@@ -74,30 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2606.27976" rel="nofollow noopener">SHARD: cell-keyed residual splitting for alignment-resistant private dense retrieval</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2606.27976" rel="nofollow noopener">SHARD for dense retrieval under joint limits on comparable pairs and residual keys</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2606.27976v3 Announce Type: replace-cross 
-Abstract: Dense retrieval systems expose document geometry when vector stores are compromised, and a global protective transform can often be aligned from known pairs. We study SHARD, which splits PCA coordinates into a short routing prefix and a residual protected by independent cell-local orthogonal keys. It supports CKKS ciphertext--plaintext reranking but is evaluated as a leakage trade-off, not a cryptographic document-privacy guarantee.
-  Corrected scoring uses centered document coordinates and an uncentered scoring query, preserving raw ranking up to a query-dependent constant. Across ten BEIR/MIRACL configurations it reproduces raw nDCG@10 and recall, whereas centering both sides loses up to 0.080 nDCG. Cell keys spread diffuse known-pair evidence across compartments, but minimum-norm alignment recovers useful signal far below full key rank, so there is no hard de-anonymization threshold.
-  Real CKKS has maximum score error 2.29e-6 and no top-1 flips; block packing cuts query upload by 74--87% but raises in-process p50 latency by 14--26%. In a strengthened GTR case, an unknown key lowers token-F1 from 0.665 to 0.242; a wide prefix and eight pairs restore much. Under 25--90% release overlap, the unchanged prefix and clean residual norm link persistent rows with R@1 at least 0.9996, although cell-Gram linkage degrades under churn. A formally calibrated Gaussian release gives nDCG@10 at most 0.011 at epsilon=1; its only three strict utility matches occur at epsilon=32768 with linkage R@1 at least 0.995. SHARD preserves retrieval and compartmentalizes alignment evidence, but does not provide DP, unlinkability, or cancellable templates.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2606.27976v3 Announce Type: replace-cross 
-Abstract: Dense retrieval systems expose document geometry when vector stores are compromised, and a global protective transform can often be aligned from known pairs. We study SHARD, which splits PCA coordinates into a short routing prefix and a residual protected by independent cell-local orthogonal keys. It supports CKKS ciphertext--plaintext reranking but is evaluated as a leakage trade-off, not a cryptographic document-privacy guarantee.
-  Corrected scoring uses centered document coordinates and an uncentered scoring query, preserving raw ranking up to a query-dependent constant. Across ten BEIR/MIRACL configurations it reproduces raw nDCG@10 and recall, whereas centering both sides loses up to 0.080 nDCG. Cell keys spread diffuse known-pair evidence across compartments, but minimum-norm alignment recovers useful signal far below full key rank, so there is no hard de-anonymization threshold.
-  Real CKKS has maximum score error 2.29e-6 and no top-1 flips; block packing cuts query upload by 74--87% but raises in-process p50 latency by 14--26%. In a strengthened GTR case, an unknown key lowers token-F1 from 0.665 to 0.242; a wide prefix and eight pairs restore much. Under 25--90% release overlap, the unchanged prefix and clean residual norm link persistent rows with R@1 at least 0.9996, although cell-Gram linkage degrades under churn. A formally calibrated Gaussian release gives nDCG@10 at most 0.011 at epsilon=1; its only three strict utility matches occur at epsilon=32768 with linkage R@1 at least 0.995. SHARD preserves retrieval and compartmentalizes alignment evidence, but does not provide DP, unlinkability, or cancellable templates.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2606.27976v4 Announce Type: replace-cross 
+Abstract: Purpose. A shared orthogonal key lets a vector store compute residual inner products between documents. We ask which groups should share a key when the owner limits both directly comparable pairs and stored keys. Methods. SHARD selects candidates using public principal coordinates. On a fixed list the full score preserves the original order in exact arithmetic. For each optional split, child sizes determine the number of comparisons removed and joint shortlist hits determine the extra query transformations. We optimize calibration cost and evaluate the choices on held-out workloads. Results. On three initial collections, with at least 10% of pairs removed and identical minimum key counts, calibration saved 0.088-0.564 transformations per query over splitting the largest groups first. It left more comparisons available for the most exposed row in 28 of 30 runs. Also matching the smallest possible maximum reduced savings to 0.004-0.071. On 11787 new Home Depot queries, we compared a rule using document probes against empirical calibration at the split count chosen by the combined rule. Probes saved visits on the Home Depot index and increased them on the Wayfair index. With eight groups per ciphertext, the combined rule and largest-first would send the same number of query ciphertexts in 89.6-96.6% of cases. Conclusion. A pair budget controls average direct comparability. Per-document limits, query source and ciphertext packing determine how useful the measured savings are.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2606.27976v4 Announce Type: replace-cross 
+Abstract: Purpose. A shared orthogonal key lets a vector store compute residual inner products between documents. We ask which groups should share a key when the owner limits both directly comparable pairs and stored keys. Methods. SHARD selects candidates using public principal coordinates. On a fixed list the full score preserves the original order in exact arithmetic. For each optional split, child sizes determine the number of comparisons removed and joint shortlist hits determine the extra query transformations. We optimize calibration cost and evaluate the choices on held-out workloads. Results. On three initial collections, with at least 10% of pairs removed and identical minimum key counts, calibration saved 0.088-0.564 transformations per query over splitting the largest groups first. It left more comparisons available for the most exposed row in 28 of 30 runs. Also matching the smallest possible maximum reduced savings to 0.004-0.071. On 11787 new Home Depot queries, we compared a rule using document probes against empirical calibration at the split count chosen by the combined rule. Probes saved visits on the Home Depot index and increased them on the Wayfair index. With eight groups per ciphertext, the combined rule and largest-first would send the same number of query ciphertexts in 89.6-96.6% of cases. Conclusion. A pair budget controls average direct comparability. Per-document limits, query source and ciphertext packing determine how useful the measured savings are.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2606.27976v3 Announce Type: replace-cross 
-Abstract: Dense retrieval systems expose document geometry when vector stores are compromised, and a global protective transform can often be aligned from known pairs. We study SHARD, which splits PCA coordinates into a short routing prefix and a residual protected by independent cell-local orthogonal keys. It supports CKKS ciphertext--plaintext reranking but is evaluated as a leakage trade-off, not a cryptographic document-privacy guarantee.
-  Corrected scoring uses centered document coordinates and an uncentered scoring query, preserving raw ranking up to a query-dependent constant. Across ten BEIR/MIRACL configurations it reproduces raw nDCG@10 and recall, whereas centering both sides loses up to 0.080 nDCG. Cell keys spread diffuse known-pair evidence across compartments, but minimum-norm alignment recovers useful signal far below full key rank, so there is no hard de-anonymization threshold.
-  Real CKKS has maximum score error 2.29e-6 and no top-1 flips; block packing cuts query upload by 74--87% but raises in-process p50 latency by 14--26%. In a strengthened GTR case, an unknown key lowers token-F1 from 0.665 to 0.242; a wide prefix and eight pairs restore much. Under 25--90% release overlap, the unchanged prefix and clean residual norm link persistent rows with R@1 at least 0.9996, although cell-Gram linkage degrades under churn. A formally calibrated Gaussian release gives nDCG@10 at most 0.011 at epsilon=1; its only three strict utility matches occur at epsilon=32768 with linkage R@1 at least 0.995. SHARD preserves retrieval and compartmentalizes alignment evidence, but does not provide DP, unlinkability, or cancellable templates.</p><a href="https://arxiv.org/abs/2606.27976" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2606.27976v4 Announce Type: replace-cross 
+Abstract: Purpose. A shared orthogonal key lets a vector store compute residual inner products between documents. We ask which groups should share a key when the owner limits both directly comparable pairs and stored keys. Methods. SHARD selects candidates using public principal coordinates. On a fixed list the full score preserves the original order in exact arithmetic. For each optional split, child sizes determine the number of comparisons removed and joint shortlist hits determine the extra query transformations. We optimize calibration cost and evaluate the choices on held-out workloads. Results. On three initial collections, with at least 10% of pairs removed and identical minimum key counts, calibration saved 0.088-0.564 transformations per query over splitting the largest groups first. It left more comparisons available for the most exposed row in 28 of 30 runs. Also matching the smallest possible maximum reduced savings to 0.004-0.071. On 11787 new Home Depot queries, we compared a rule using document probes against empirical calibration at the split count chosen by the combined rule. Probes saved visits on the Home Depot index and increased them on the Wayfair index. With eight groups per ciphertext, the combined rule and largest-first would send the same number of query ciphertexts in 89.6-96.6% of cases. Conclusion. A pair budget controls average direct comparability. Per-document limits, query source and ciphertext packing determine how useful the measured savings are.</p><a href="https://arxiv.org/abs/2606.27976" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2606.27976" rel="nofollow noopener">https://arxiv.org/abs/2606.27976</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="a5c14178dab3.html"><div class="sim">関連</div><div class="info"><b>Optimal Adaptive Market Making: A Theoretical Framework for High-Yield Liquidity Provision in Perpetual Futures Markets</b><div class="m">AI</div></div></a><a class="r" href="aa5c3a854e4c.html"><div class="sim">関連</div><div class="info"><b>In-Context Reinforcement Learning under Non-Stationarity: A Survey</b><div class="m">AI</div></div></a><a class="r" href="ac3ce273b680.html"><div class="sim">関連</div><div class="info"><b>Ontology-Amplified Distillation and Contextuality Auditing for Sovereign Enterprise Language Models: A Combined Proof-of-Mechanism and Negative-Results Method Study</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="ac3f27054104.html"><div class="sim">関連</div><div class="info"><b>A probability-anchored method for second-stage adjudication of suspected duplicate reports in pharmacovigilance: algorithm development and validation</b><div class="m">AI</div></div></a><a class="r" href="d2de5fd19c4f.html"><div class="sim">関連</div><div class="info"><b>Reliable Activation Steering under Sampling</b><div class="m">AI</div></div></a><a class="r" href="803b9f5d4a97.html"><div class="sim">関連</div><div class="info"><b>From Assistants to Coworkers: AI Agents in the Enterprise</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

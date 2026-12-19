@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SIRCL: Systematic Prompt Design for Single-Inference Root Cause Localization in Microservices — NewsMatome (EN)</title>
-<meta name="description" content="SIRCL: Systematic Prompt Design for Single-Inference Root Cause Localization in Microservices — original-language edition. Japanese translation available.">
+<title>CERCL: Offline Context Engineering for Single-Inference Root Cause Localization in Microservices — NewsMatome (EN)</title>
+<meta name="description" content="CERCL: Offline Context Engineering for Single-Inference Root Cause Localization in Microservices — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/18b36271ae61.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/18b36271ae61.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/18b36271ae61.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/18b36271ae61.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="SIRCL: Systematic Prompt Design for Single-Inference Root Cause Localization in Microservices">
+<meta property="og:title" content="CERCL: Offline Context Engineering for Single-Inference Root Cause Localization in Microservices">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"SIRCL: Systematic Prompt Design for Single-Inference Root Cause Localization in Microservices",
- "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"CERCL: Offline Context Engineering for Single-Inference Root Cause Localization in Microservices",
+ "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.25183","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/18b36271ae61.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>SIRCL: Systematic Prompt Design for Single-Inference Root Cause Localization in Microservices</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/18</span></div>
+    <h1>CERCL: Offline Context Engineering for Single-Inference Root Cause Localization in Microservices</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/18b36271ae61.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.25183" rel="nofollow noopener">https://arxiv.org/abs/2612.25183</a></span></div>
-  <div class="article-body"><p>arXiv:2612.25183v1 Announce Type: cross 
-Abstract: Root cause localization (RCL), which pinpoints the faulty service during a microservice incident, is a central AIOps task that must be accurate, fast, and inexpensive enough to run routinely at scale. Recent LLM-based RCL methods often rely on multi-turn agentic workflows that drive a model through tool use and intermediate analysis; these workflows can be effective, but require many calls and large token budgets per incident. Fine-tuned methods instead require labeled incidents and model-training overhead. We ask how far a single inference with a frozen language model can go when the prompt itself is systematically designed. We present SIRCL, a prompt-design framework for single-inference RCL that compiles heterogeneous telemetry into one prompt for one frozen-model call. SIRCL casts prompt construction as a search over five decisions governing both telemetry evidence and reasoning instructions, and fixes each decision through a sequential selection protocol with paired significance tests. On four held-out test sets, Qwen3.5-9B, an open-weight 9B model, reaches 0.596 MRR with the selected SIRCL design, exceeding the strongest external baseline by +0.129 while consuming far fewer tokens than agentic pipelines. The fixed design transfers across seven LLM backbones, and a per-decision analysis shows what evidence the prompt should contain and how that evidence should be shaped.</p></div>
+  <div class="article-body"><p>arXiv:2612.25183v2 Announce Type: replace-cross 
+Abstract: Root cause localization (RCL) identifies the service, pod, or node responsible for a microservice incident and is a core component of automated AIOps pipelines for web services. LLM-based RCL faces two key challenges: keeping per-incident inference costs low and transferring diagnostic capabilities to new systems without additional labeled incidents or system-specific tuning. Existing agentic approaches require multiple LLM calls per incident, whereas single-call methods rely on manually constructed contexts or optimize only the instruction text. We present CERCL, a systematic context engineering framework for single-inference RCL that uses one call to a frozen LLM per incident, making context design central to diagnostic accuracy. In the offline stage, CERCL represents the context through five typed design decisions--telemetry analyzers, modality sequence, prompt layout, auxiliary guidance, and reasoning instruction--and optimizes them sequentially using labeled incidents from existing systems, accepting changes only when a paired significance test on validation incidents indicates improvement. In the online stage, the selected configuration is fixed and applied to each incident with a single LLM call. Across four held-out test sets, including two benchmarks unseen during selection, CERCL achieves a mean reciprocal rank (MRR) of 0.596 using 12.8K tokens per incident on a shared backbone, outperforming the strongest non-fine-tuned baseline by 0.125 MRR. It also uses fewer tokens and less time than all agentic baselines, and transfers without retuning to nine LLM backbones, seven of which were not used in selection. Ablations show that how the telemetry evidence is represented matters more than how the model is instructed to reason. For web services, the per-incident context of an LLM can thus be engineered offline, tested on held-out incidents, and deployed as a versioned configuration.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
