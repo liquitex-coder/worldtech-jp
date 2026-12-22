@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fast INR Training by NTK Preconditioning without the NTK — NewsMatome (EN)</title>
+<meta name="description" content="Fast INR Training by NTK Preconditioning without the NTK — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/86b1d59a2f1f.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/86b1d59a2f1f.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/86b1d59a2f1f.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/86b1d59a2f1f.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Fast INR Training by NTK Preconditioning without the NTK">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Fast INR Training by NTK Preconditioning without the NTK",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.31098","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/86b1d59a2f1f.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/86b1d59a2f1f.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Fast INR Training by NTK Preconditioning without the NTK</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/86b1d59a2f1f.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.31098" rel="nofollow noopener">https://arxiv.org/abs/2612.31098</a></span></div>
+  <div class="article-body"><p>arXiv:2612.31098v1 Announce Type: cross 
+Abstract: Implicit neural representations (INRs) learn fine detail slowly. Gradient training favors the large-eigenvalue directions of the network&#x27;s neural tangent kernel (NTK), which typically correspond to low frequencies, so high frequencies are learned last, a phenomenon called spectral bias. Preconditioning the gradients can balance the NTK spectrum and speed up convergence, but current methods build and eigendecompose a sampled kernel at every step, which is expensive and grows quickly with resolution. To avoid this cost, we present Fourier-shell damping (FSD). Spectral bias concerns how fast each signal frequency is learned, and for INRs the frequencies are known in advance from the domain. FSD therefore needs no NTK eigenvectors. It measures only the network&#x27;s NTK rate in each frequency band, with backward passes or, in its forward-mode variant FSD-J, with Jacobian-vector products, and balances convergence in the frequency basis with two FFTs, leaving the network unchanged. In image fitting, FSD-J reaches tuned Adam&#x27;s final quality in under half the time on every architecture, up to 8x faster, and beats the baseline, Inductive Gradient Adjustment (IGA), on all of them for at most 10% extra cost per step. FSD is a cheap add-on to state-of-the-art INRs such as FINER and FR-INR, at least halves the training time of panoramas and video, and at 6.3 megapixels one FSD step costs a sixth of an IGA step. Code will be released.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

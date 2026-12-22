@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FlashTransducer: Memory-Efficient RNN-T with IO Awareness — NewsMatome (EN)</title>
+<meta name="description" content="FlashTransducer: Memory-Efficient RNN-T with IO Awareness — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cfb76b6a50c7.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/cfb76b6a50c7.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cfb76b6a50c7.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/cfb76b6a50c7.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FlashTransducer: Memory-Efficient RNN-T with IO Awareness">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"FlashTransducer: Memory-Efficient RNN-T with IO Awareness",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.31146","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/cfb76b6a50c7.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/cfb76b6a50c7.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>FlashTransducer: Memory-Efficient RNN-T with IO Awareness</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/cfb76b6a50c7.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.31146" rel="nofollow noopener">https://arxiv.org/abs/2612.31146</a></span></div>
+  <div class="article-body"><p>arXiv:2612.31146v1 Announce Type: new 
+Abstract: Transducer models are ubiquitous in streaming and low-latency automatic speech recognition (ASR), but are notoriously memory-hungry. Their joint network materialises hidden activations and vocabulary logits at every cell of the $T \times U$ alignment lattice, requiring $\mathcal{O}(BTU(V+H))$ memory, which reaches tens of gigabytes at typical scales. Several operations on these logits, such as the LogSumExp and the logit gradient, are also memory-bandwidth-bound. We introduce FlashTransducer, a family of exact, IO-aware fused kernels for the RNN-T joint network and logit normalisation, which exploit the fact that the loss&#x27;s dynamic program consumes only three scalars per lattice cell. The deep-fused variant computes the joint network, LogSumExp and logit selection in a single kernel, reducing joint memory to $\mathcal{O}(BTU)$ at the cost of 33% more GEMM FLOPs from backward recomputation. The shallow-fused variant fuses only the memory-bound operations into the adjacent GEMMs, adding no FLOPs and negligible atomic traffic; its joint network and loss are up to 18% faster than NVIDIA Apex. Combined with memory-aware batch splitting, which decouples joint memory from batch size, shallow-fused matches full-batch Apex training throughput with 33-48% less memory.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

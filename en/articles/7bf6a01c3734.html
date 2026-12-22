@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Is your uncertainty map wrong, or is its target? Exact diagnostics for the Tweedie diagonal, and a gradient-free alternative — NewsMatome (EN)</title>
-<meta name="description" content="Is your uncertainty map wrong, or is its target? Exact diagnostics for the Tweedie diagonal, and a gradient-free alternative — original-language edition. Japanese translation available.">
+<title>Exact Diagnostics of Error Ranking in Diffusion Uncertainty Maps — NewsMatome (EN)</title>
+<meta name="description" content="Exact Diagnostics of Error Ranking in Diffusion Uncertainty Maps — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7bf6a01c3734.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/7bf6a01c3734.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/7bf6a01c3734.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/7bf6a01c3734.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Is your uncertainty map wrong, or is its target? Exact diagnostics for the Tweedie diagonal, and a gradient-free alternative">
+<meta property="og:title" content="Exact Diagnostics of Error Ranking in Diffusion Uncertainty Maps">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Is your uncertainty map wrong, or is its target? Exact diagnostics for the Tweedie diagonal, and a gradient-free alternative",
- "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Exact Diagnostics of Error Ranking in Diffusion Uncertainty Maps",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.33786","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/7bf6a01c3734.html"}
@@ -34,13 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Is your uncertainty map wrong, or is its target? Exact diagnostics for the Tweedie diagonal, and a gradient-free alternative</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/18</span></div>
+    <h1>Exact Diagnostics of Error Ranking in Diffusion Uncertainty Maps</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/22</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/7bf6a01c3734.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2609.33786" rel="nofollow noopener">https://arxiv.org/abs/2609.33786</a></span></div>
-  <div class="article-body"><p>arXiv:2609.33786v2 Announce Type: replace 
-Abstract: A diffusion model can predict a follow-up medical scan from a baseline, but a clinician needs a per-voxel map of where that prediction can be trusted. Many such maps approximate the diagonal of the Tweedie posterior covariance, and are evaluated against another approximation of it, so whether the estimator or the target limits them is unclear. We compute the exact diagonal on six checkpoints across fourteen model-corpus conditions. Hutchinson at M=200 tracks it at rank agreement of at least 0.92 everywhere, yet in four of the fourteen, all of them real-image conditions of two unconditional pixel-space checkpoints, the exact diagonal is anti-correlated with the error of the mean prediction, reaching -0.13, so a faithful estimator reproduces that reversal. The limiting factor there is therefore the target.
-  We then introduce Tweedie Probe-Tangent (T-PT), a gradient-free residual probe that corrupts one model-supported prediction repeatedly and measures the voxel-wise variance of the denoiser&#x27;s response. Its second-order form ranks with the diagonal wherever the diagonal reverses, and at thirty probes its map is too unstable to be read as evidence against the reversal. We offer it as an instrument. On brain MRI at full resolution, where forward-mode Jacobian estimators run out of memory and a finite-difference one ranks the error at half the probe&#x27;s value, T-PT leads a twenty-chain Monte-Carlo ensemble on five of eight endpoints inside tissue and trails it on none, at 16x fewer network evaluations; over the whole volume the ensemble leads, and fifty chains close the tissue gap. On lung CT the ensemble is ahead throughout. The clinical maps are reproducible between independent probe sets (0.94 on lung CT, 0.81 on brain MRI). Both estimators lose most of their discrimination in the regions of longitudinal change, which remains open.</p></div>
+  <div class="article-body"><p>arXiv:2609.33786v3 Announce Type: replace 
+Abstract: Per-voxel uncertainty maps for diffusion models often approximate the diagonal of the Tweedie posterior covariance and are validated against one another, so that a failure cannot be attributed to the estimator or to its target. We compute the exact diagonal of the learned denoiser in fourteen model-corpus conditions (six checkpoints) and score it against a stated criterion, the error of the mean prediction. A Hutchinson estimator at M=200 agrees in rank with it at 0.92 or more in every condition. In four conditions, two unconditional pixel-space checkpoints on two real-image corpora each, the exact diagonal is anti-correlated with that error, reaching -0.13; a faithful estimator reproduces the reversal, and five Hutchinson probes already detect it. Under two alternative definitions of the error the same diagonals read between 0.00 and +0.02. We then use a forward-only residual probe, Tweedie Probe-Tangent (T-PT), as an experimental instrument: its maps are reproducible on two clinical follow-up tasks (0.94 and 0.81) but not on the four reversed conditions. On brain MRI at $128^3$ the probe ranks the error at twice the correlation of a finite-difference Hutchinson estimate on a twenty-volume subset, and on the full cohort it matches a twenty-chain ensemble inside tissue at 16x fewer network evaluations, whereas on lung CT the ensemble leads. Both lose most of their discrimination in the regions of longitudinal change.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

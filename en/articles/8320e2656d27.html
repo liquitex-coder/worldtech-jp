@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval — NewsMatome (EN)</title>
+<meta name="description" content="Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8320e2656d27.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/8320e2656d27.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8320e2656d27.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/8320e2656d27.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.31005","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/8320e2656d27.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/8320e2656d27.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Exact, Batch-Invariant and Fast Test-Time Query Optimization for Late-Interaction Retrieval</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/8320e2656d27.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.31005" rel="nofollow noopener">https://arxiv.org/abs/2612.31005</a></span></div>
+  <div class="article-body"><p>arXiv:2612.31005v1 Announce Type: new 
+Abstract: Test-time query optimization (TTO) refines a query embedding with a few gradient steps against a frozen candidate pool. With late-interaction retrievers, the outcome depends on how each step&#x27;s scans are executed: TF32 tensor cores change maxima and selected vectors, and the batch shape can change the reduction order of FP32 matrix products, so the same request can return different rankings under different traffic or kernels. We present ExactTTO, an executor whose TTO runs are bitwise identical to a fixed-order FP32 reference and therefore independent of batching. Approximation only decides which products are computed: tensor cores filter candidates whose FP32 maxima are then recomputed exactly, certified working sets skip rescans that cannot change the result, and a fused loop applies each step&#x27;s gradient and Adam update in a fixed order. Under the protocols of GQR and ReFIT on ViDoRe and BEIR, every query keeps its reference ranking under every batching we test, whereas switching FLASH-MaxSim from FP32 to TF32 reorders the full-corpus top-100 of 81.6% of refined ReFIT queries and changes its membership for 23.3%. On an A100 at batch size 64, ExactTTO serves 5.93$\times$ as many queries per second as GQR&#x27;s FP32 scorer in the same fused loop, 4.76$\times$ as many as a tuned batch-invariant FP32 matrix product and 1.29$\times$ as many as FLASH-MaxSim&#x27;s inexact TF32 path.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

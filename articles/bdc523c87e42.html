@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Reading Decisions Before Spans: Efficient Generative Verification — NewsMatome</title>
-<meta name="description" content="Reading Decisions Before Spans: Efficient Generative Verification（EN→JA 翻訳・出典付き）">
+<title>BranchRead: When Can a Generative Verifier Stop? — NewsMatome</title>
+<meta name="description" content="BranchRead: When Can a Generative Verifier Stop?（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/bdc523c87e42.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/bdc523c87e42.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/bdc523c87e42.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="Reading Decisions Before Spans: Efficient Generative Verification">
-<meta property="og:description" content="Reading Decisions Before Spans: Efficient Generative Verification（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="BranchRead: When Can a Generative Verifier Stop?">
+<meta property="og:description" content="BranchRead: When Can a Generative Verifier Stop?（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Reading Decisions Before Spans: Efficient Generative Verification",
- "inLanguage":"ja","datePublished":"2026-11-28T07:00:00+09:00","dateModified":"2026-11-28T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"BranchRead: When Can a Generative Verifier Stop?",
+ "inLanguage":"ja","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2611.32931","url":"https://liquitex-coder.github.io/worldtech-jp/articles/bdc523c87e42.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>Reading Decisions Before Spans: Efficient Generative Verification</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>BranchRead: When Can a Generative Verifier Stop?</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>Reading Decisions Before Spans: Efficient Generative Verification</h1>
+      <h1>BranchRead: When Can a Generative Verifier Stop?</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/11/28 07:00</span><span>· 更新 2026/11/28</span>
+        <span>公開 2026/12/22 07:00</span><span>· 更新 2026/12/22</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2611.32931" rel="nofollow noopener">Reading Decisions Before Spans: Efficient Generative Verification</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2611.32931" rel="nofollow noopener">BranchRead: When Can a Generative Verifier Stop?</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2611.32931v2 Announce Type: replace 
-Abstract: A generative verifier can flag an unsupported claim before it finishes describing the error. For applications that only screen an assistant&#x27;s report, the remaining generation may be unnecessary. We examine this possibility in a frozen 2B span verifier whose output chooses between an empty error list and its first object before producing any locations. Native8 stops at that choice. Prefill1 supplies the seven fixed syntax tokens that precede it and generates just the unrestricted branch token, keeping the native instruction. On 2,015 code-agent TEST responses, Prefill1 uses 84.84% less eager resident service than full generation, with released-reference F1 of 83.43 versus 83.41. It also saves 31.98% over Native8 despite identical logical token totals. This additional saving remains 6.74-26.73% under default compiled execution on the complete workload, with small changes in decisions. Evidence interventions test whether the alarm responds to the supplied facts; first-location decoding measures the additional work and localization losses when a caller also needs an error pointer.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2611.32931v2 Announce Type: replace 
-Abstract: A generative verifier can flag an unsupported claim before it finishes describing the error. For applications that only screen an assistant&#x27;s report, the remaining generation may be unnecessary. We examine this possibility in a frozen 2B span verifier whose output chooses between an empty error list and its first object before producing any locations. Native8 stops at that choice. Prefill1 supplies the seven fixed syntax tokens that precede it and generates just the unrestricted branch token, keeping the native instruction. On 2,015 code-agent TEST responses, Prefill1 uses 84.84% less eager resident service than full generation, with released-reference F1 of 83.43 versus 83.41. It also saves 31.98% over Native8 despite identical logical token totals. This additional saving remains 6.74-26.73% under default compiled execution on the complete workload, with small changes in decisions. Evidence interventions test whether the alarm responds to the supplied facts; first-location decoding measures the additional work and localization losses when a caller also needs an error pointer.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2611.32931v3 Announce Type: replace 
+Abstract: When AI assistants summarize their work, users need to know which reports warrant review and which claims to inspect. A generative verifier can answer both questions by listing passages unsupported by the available evidence. We observe that these answers become available at different stages of generation. The verifier can flag a report before quoting any passage. To locate a disputed claim, it must continue until a quotation matches the report or the list ends. We introduce BranchRead, a framework that stops decoding as soon as all valid continuations agree on the requested result. By supplying fixed syntax with the prompt, BranchRead enables a 2B verifier to screen each report with a single generated token. On coding-agent reports, BranchRead reduces screening time by 84.84% relative to full generation, with response-level F1 of 83.43 versus 83.41 against released references. In a separate localization experiment, it reduces inference time by 54.96% and exactly reproduces 98.51% of the first spans located by full generation.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2611.32931v3 Announce Type: replace 
+Abstract: When AI assistants summarize their work, users need to know which reports warrant review and which claims to inspect. A generative verifier can answer both questions by listing passages unsupported by the available evidence. We observe that these answers become available at different stages of generation. The verifier can flag a report before quoting any passage. To locate a disputed claim, it must continue until a quotation matches the report or the list ends. We introduce BranchRead, a framework that stops decoding as soon as all valid continuations agree on the requested result. By supplying fixed syntax with the prompt, BranchRead enables a 2B verifier to screen each report with a single generated token. On coding-agent reports, BranchRead reduces screening time by 84.84% relative to full generation, with response-level F1 of 83.43 versus 83.41 against released references. In a separate localization experiment, it reduces inference time by 54.96% and exactly reproduces 98.51% of the first spans located by full generation.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2611.32931v2 Announce Type: replace 
-Abstract: A generative verifier can flag an unsupported claim before it finishes describing the error. For applications that only screen an assistant&#x27;s report, the remaining generation may be unnecessary. We examine this possibility in a frozen 2B span verifier whose output chooses between an empty error list and its first object before producing any locations. Native8 stops at that choice. Prefill1 supplies the seven fixed syntax tokens that precede it and generates just the unrestricted branch token, keeping the native instruction. On 2,015 code-agent TEST responses, Prefill1 uses 84.84% less eager resident service than full generation, with released-reference F1 of 83.43 versus 83.41. It also saves 31.98% over Native8 despite identical logical token totals. This additional saving remains 6.74-26.73% under default compiled execution on the complete workload, with small changes in decisions. Evidence interventions test whether the alarm responds to the supplied facts; first-location decoding measures the additional work and localization losses when a caller also needs an error pointer.</p><a href="https://arxiv.org/abs/2611.32931" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2611.32931v3 Announce Type: replace 
+Abstract: When AI assistants summarize their work, users need to know which reports warrant review and which claims to inspect. A generative verifier can answer both questions by listing passages unsupported by the available evidence. We observe that these answers become available at different stages of generation. The verifier can flag a report before quoting any passage. To locate a disputed claim, it must continue until a quotation matches the report or the list ends. We introduce BranchRead, a framework that stops decoding as soon as all valid continuations agree on the requested result. By supplying fixed syntax with the prompt, BranchRead enables a 2B verifier to screen each report with a single generated token. On coding-agent reports, BranchRead reduces screening time by 84.84% relative to full generation, with response-level F1 of 83.43 versus 83.41 against released references. In a separate localization experiment, it reduces inference time by 54.96% and exactly reproduces 98.51% of the first spans located by full generation.</p><a href="https://arxiv.org/abs/2611.32931" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2611.32931" rel="nofollow noopener">https://arxiv.org/abs/2611.32931</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="5aa9e3310d13.html"><div class="sim">関連</div><div class="info"><b>Context Scaling: A New Frontier of AI Scaling</b><div class="m">AI</div></div></a><a class="r" href="3965806fbc78.html"><div class="sim">関連</div><div class="info"><b>Constraint-Aware Test-Time Scoring for LLM and VLM Candidate Selection</b><div class="m">AI</div></div></a><a class="r" href="be1cc5587b8c.html"><div class="sim">関連</div><div class="info"><b>AutoformBench: A Lean Formalization Benchmark for Advanced Mathematics</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="893eb9a437b3.html"><div class="sim">関連</div><div class="info"><b>Consilient persona induction from observed behaviour for user simulation by language models</b><div class="m">AI</div></div></a><a class="r" href="b8cbc89d036b.html"><div class="sim">関連</div><div class="info"><b>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</b><div class="m">AI</div></div></a><a class="r" href="91b99727ebc4.html"><div class="sim">関連</div><div class="info"><b>Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

@@ -17,8 +17,8 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Checking the Statistics Before the Sum: A Statistics-Aware Fault Check for One-Shot Federated Ridge Classification",
- "inLanguage":"en","datePublished":"2026-12-19T07:00:00+09:00","dateModified":"2026-12-19T07:00:00+09:00",
- "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.28445","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/984356c60c02.html"}
 </script>
@@ -32,16 +32,14 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Checking the Statistics Before the Sum: A Statistics-Aware Fault Check for One-Shot Federated Ridge Classification</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/19</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/984356c60c02.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.28445" rel="nofollow noopener">https://arxiv.org/abs/2612.28445</a></span></div>
-  <div class="article-body"><p>arXiv:2612.28445v1 Announce Type: new 
-Abstract: MiniFed2RC trains a federated time series classifier in one step: every client sends ridge sufficient statistics, and the server simply adds them up. That sum is exact for the agreed features, but a faulty client can scale its matrices, flip its labels, or send a Gram matrix that no bounded features could produce, and there is no later round to wash the damage out.
-  This paper puts a statistics-aware check in front of the sum. It first asks whether the matrices could exist, using feasibility conditions for bounded MiniRocket features, including positive semidefiniteness. It then asks whether they resemble the other clients&#x27; statistics, comparing class-conditional feature means and off-diagonal Gram correlations against robust medians. A joint layer also checks that the two matrices fit together through Schur feasibility and the class-count bound. Clients are kept at full weight, downweighted, or rejected with a recorded reason, without requiring the number of faulty clients.
-  On 21 UCR datasets that played no part in developing the final check (ten clients, five seeds, 20% faulty), the base check reached 66.90% accuracy across the five primary attack conditions, against 65.63% for a Krum adaptation, 65.45% for spectral filtering, and 67.30% for an oracle that knew which clients to remove. With no faulty clients, it lost only 0.12 to 0.30 points. On 15 further untouched datasets, the joint layer flagged no honest client (0/2,250) and lifted the primary five attacks from 72.84% to 74.00%, close to the 74.46% oracle. The same defence also performed strongly at 20, 50, and 100 clients and on multivariate UEA features, where non-IID label flip reached 71.08% against a 71.09% oracle.</p></div>
+  <div class="article-body"><p>arXiv:2612.28445v2 Announce Type: replace-cross 
+Abstract: MiniFed2RC trains a federated time series classifier in one step: every client sends ridge sufficient statistics, and the server simply adds them up. That sum is exact for the agreed features, but a faulty client can scale its matrices, flip its labels, or send a Gram matrix that no bounded features could produce, and there is no later round to wash the damage out. This paper puts a statistics-aware check in front of the sum. It asks whether the matrices could exist, using feasibility conditions including positive semidefiniteness; whether they resemble other clients&#x27; statistics, using robust medians of class means and Gram correlations; whether the two matrices fit together, through a joint Schur and class-count check; and whether each client&#x27;s labels agree with a leave-one-client-out model trained from other eligible clients. Clients are kept, downweighted, or rejected with a recorded reason, without requiring the number of faulty clients. On 21 UCR datasets not used to develop the final check (ten clients, five seeds, 20% faulty), the base check reached 66.90% accuracy across five primary attacks, against 65.63% for Krum, 65.45% for spectral filtering, and 67.30% for an oracle. On 15 further untouched datasets, the joint layer flagged no honest client (0/2,250) and lifted accuracy from 72.84% to 74.00%, close to the 74.46% oracle. On eight further untouched datasets, LOCO improved accuracy against a joint-aware attacker from 88.34% to 90.22% (oracle 91.05%) and against a LOCO-aware attacker from 89.86% to 90.21%. The defence also performed strongly at 20, 50, and 100 clients and on multivariate UEA features, reaching 71.08% against a 71.09% oracle.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

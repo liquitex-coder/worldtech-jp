@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic — NewsMatome (EN)</title>
+<meta name="description" content="Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cb8a7cd12726.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/cb8a7cd12726.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/cb8a7cd12726.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/cb8a7cd12726.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.30744","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/cb8a7cd12726.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/cb8a7cd12726.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Caesura: SLO-Aware Prefill Scheduling with Release-Aware Rollout for Bursty Traffic</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/cb8a7cd12726.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.30744" rel="nofollow noopener">https://arxiv.org/abs/2612.30744</a></span></div>
+  <div class="article-body"><p>arXiv:2612.30744v1 Announce Type: cross 
+Abstract: Long-context and agentic workloads make Time To First Token (TTFT) increasingly hard to guarantee because prompts are long, and traffic arrives in bursts. During bursts, serving engines such as SGLang lose most of their TTFT service-level objective (SLO) attainment to head-of-line blocking, both at admission and within chunked prefill. Out-of-order serving can remove this blocking, but optimal prefill scheduling solves a multi-dimensional knapsack problem at every step, and decisions are coupled across steps through the KV cache. We present Caesura, which formulates prefill scheduling as a multi-step optimal control problem that orchestrates request bypass, preemption, SLO awareness and prefix reuse. Caesura approximates the resulting dynamic program in two stages: a bounded greedy planner that optimizes a per-step surrogate of deadline misses, and a release-aware rollout that inserts short decode-only steps when predicted decode completions put more requests on time. Both run within the engine&#x27;s step time. On a 400B-class open-source model served by two B300 GPUs, with production traffic and two public workloads, Caesura&#x27;s planner meets a 3-s TTFT SLO for 1.7-4.2$\times$ more requests than the best tested SGLang scheduler, and the complete method raises attainment to 97.1% on L-Eval and 88.5% on Mooncake. The gains are consistent across models and hardware in testbed experiments and simulations.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents — NewsMatome (EN)</title>
-<meta name="description" content="EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents — original-language edition. Japanese translation available.">
+<title>Agents Don&#x27;t Need a New Index: A Scientific Knowledge Layer over Lexical Search — NewsMatome (EN)</title>
+<meta name="description" content="Agents Don&#x27;t Need a New Index: A Scientific Knowledge Layer over Lexical Search — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/429b2ea982c7.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/429b2ea982c7.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/429b2ea982c7.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/429b2ea982c7.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents">
+<meta property="og:title" content="Agents Don&#x27;t Need a New Index: A Scientific Knowledge Layer over Lexical Search">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents",
- "inLanguage":"en","datePublished":"2026-08-01T07:00:00+09:00","dateModified":"2026-08-01T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Agents Don&#x27;t Need a New Index: A Scientific Knowledge Layer over Lexical Search",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.28229","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/429b2ea982c7.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>EMBL AI Librarian: Life-Sciences Knowledge Layer for AI Agents</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/08/01</span></div>
+    <h1>Agents Don&#x27;t Need a New Index: A Scientific Knowledge Layer over Lexical Search</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/429b2ea982c7.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.28229" rel="nofollow noopener">https://arxiv.org/abs/2607.28229</a></span></div>
-  <div class="article-body"><p>arXiv:2607.28229v1 Announce Type: cross 
-Abstract: The web is increasingly accessed by AI agents rather than humans. Every agent needs knowledge, especially in the life-sciences, where agentic pipelines are growing fast. Access to the literature is a crucial part of that need, and resources such as Europe PMC, with over 40M indexed records, are widely used to meet it. Yet these resources were not built for AI agents: they take keywords and complex syntax and return whole papers, so every agent must learn the syntax, issue several searches, and read full papers to find the evidence it needs. We introduce EMBL AI Librarian, a knowledge layer that upgrades the Europe PMC interface for AI agents: an agent asks in natural language and receives evidence that answers it. A single LLM orchestrates the whole knowledge retrieval process: it plans complementary subqueries executed by the live Europe PMC search engine, then reads the selected papers and locates the relevant evidence. We evaluate Librarian across four benchmarks: literature synthesis, claim verification, open-domain question answering, and downstream biology tasks such as protocol questions and sequence manipulation. On ScholarQABench, Librarian improves Citation F1 by more than $16$ points over strong recently published baselines. Used as the retrieval layer of an existing claim-verification pipeline, it increases agreement with expert consensus; and on the open-form LitQA2 benchmark, a GPT-5.4 agent scores about $8$ points higher when grounded in Librarian than with web search. Overall, our results show that equipping life-science agents with the Librarian knowledge layer improves performance across a range of tasks. We release our code publicly at https://github.com/petroni-lab/librarian</p></div>
+  <div class="article-body"><p>arXiv:2607.28229v2 Announce Type: replace-cross 
+Abstract: The web is increasingly accessed by AI agents rather than humans. Every agent needs knowledge, and nowhere more so than in science, where agentic pipelines are proliferating. Large scientific corpora are already reachable through mature lexical search engines, but these interfaces are not built for AI agents: they expect keywords and complex syntax and return whole papers, so every agent must learn the query syntax, issue several searches, and read entire articles to find the evidence it needs. We introduce EMBL AI LIBRARIAN, a knowledge layer that upgrades lexical search interfaces for AI agents: an agent asks in natural language and receives evidence that answers it. A single LLM orchestrates the whole knowledge retrieval process: it plans complementary subqueries executed by the search engine, then reads the selected papers and locates the relevant evidence. We instantiate LIBRARIAN on Europe PMC, an open lexical search engine that provides comprehensive access to scientific literature, and we evaluate multiple AI agents across three scientific tasks: literature synthesis, claim verification, and open-form question answering, with biology workflow tasks whose answers are not in the literature as a control. On ScholarQABench, with the corpus and Synthesis Agent fixed, LIBRARIAN improves Citation F1 over BM25 by 6.0 and 8.7 points and matches OpenScholar&#x27;s dense retriever and reranker without an embedding index. As the retriever of a claim-verification agent, it raises agreement with expert consensus by 15 points over PubMed and Semantic Scholar search, and on LitQA2 a GPT-5.4 agent scores 28.6 points higher with LIBRARIAN than when it calls the Europe PMC API itself. Our results show that existing knowledge infrastructure can be reused in AI pipelines without reindexing corpora or sacrificing performance. We release EMBL AI Librarian openly at https://github.com/petroni-lab/librarian .</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Learning to Cache LoRA Adapters and Route Requests for Edge LLM Serving — NewsMatome (EN)</title>
+<meta name="description" content="Learning to Cache LoRA Adapters and Route Requests for Edge LLM Serving — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/50563639b499.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/50563639b499.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/50563639b499.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/50563639b499.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Learning to Cache LoRA Adapters and Route Requests for Edge LLM Serving">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Learning to Cache LoRA Adapters and Route Requests for Edge LLM Serving",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2604.16583","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/50563639b499.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/50563639b499.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Learning to Cache LoRA Adapters and Route Requests for Edge LLM Serving</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/50563639b499.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2604.16583" rel="nofollow noopener">https://arxiv.org/abs/2604.16583</a></span></div>
+  <div class="article-body"><p>arXiv:2604.16583v2 Announce Type: replace 
+Abstract: Edge deployment of large language models increasingly relies on libraries of lightweight LoRA adapters, yet GPU memory can hold only a small subset, and accessing non-resident adapters incurs additional loading latency. This creates a two-timescale online control problem: on a slow timescale, the system selects which adapters remain resident, while on a fast timescale it routes each request to an adapter whose context-dependent utility is unknown a priori. The two decisions are coupled: the cache determines the cost of exploration, and the router determines which adapters receive feedback. We formulate this joint caching-and-routing problem as a two-timescale contextual bandit and develop three algorithms. POLAR combines cache-aware routing with fixed-epoch cache updates and provides a worst-case guarantee under arbitrary contexts. POLAR+ incorporates forced exploration and epoch doubling to achieve sublinear regret under stochastic regularity and cacheability conditions. POLAR-ET synchronizes optimistic cache selection and routing through time- and information-based triggers. Under i.i.d. contexts and linear rewards, POLAR-ET achieves gap-free $\widetilde{\mathcal{O}}(d\sqrt{NT})$ regret with exact cache optimization, without cacheability conditions or forced exploration, where $N$ is the adapter count, $d$ the context dimension, and $T$ the horizon. We establish complementary lower bounds and exploit the submodular cache objective to obtain sublinear approximation regret for heterogeneous adapter footprints and two-tier memory. In a prompt-level evaluation across 30 tasks with measured loading latencies, POLAR-ET reduces the utility gap to a task-aware reference by 15% compared with POLAR+ and by 20% to 22% compared with demand paging.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

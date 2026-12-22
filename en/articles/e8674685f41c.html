@@ -17,8 +17,8 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Your Model Already Knows Don&#x27;t Teach It, Learn to Ask It: Soft Prompting for Few-Shot Adaptation of Vision-Language Models",
- "inLanguage":"en","datePublished":"2026-09-13T07:00:00+09:00","dateModified":"2026-09-13T07:00:00+09:00",
- "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.11310","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/e8674685f41c.html"}
 </script>
@@ -32,18 +32,18 @@
 </div></header>
 <div class="wrap"><article class="article">
   <div class="article-head">
-    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Your Model Already Knows Don&#x27;t Teach It, Learn to Ask It: Soft Prompting for Few-Shot Adaptation of Vision-Language Models</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/09/13</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/e8674685f41c.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2609.11310" rel="nofollow noopener">https://arxiv.org/abs/2609.11310</a></span></div>
-  <div class="article-body"><p>arXiv:2609.11310v1 Announce Type: cross 
-Abstract: We address few-shot object detection with vision-language models (VLMs) in out-of-domain settings such as aerial, industrial, and medical imagery, using only ten annotated images for supervision. Existing adaptation methods are discrete prompt optimization and LoRA fine-tuning. We revisit a third option: soft prompting, where a small number of continuous prompt tokens are optimized while the pretrained backbone remains frozen.
-  We identify two key design choices. First, placing prompt tokens at the cross-modal boundary between visual and text tokens outperforms other placements (10.0 vs. 8.4 mAP). Second, initializing prompts from the empty space token outperforms semantic and random initialization.
-  With these choices, one to three learned tokens (7,168 parameters on average) match the best LoRA configuration on Roboflow20-VL (14.2 mAP, 10-shot) while training over 20,000x fewer parameters. Soft prompting remains harder to optimize, exhibiting higher variance across random seeds. Unlike LoRA, however, it causes no forgetting: the LoRA rank matching our accuracy reduces NaturalBench VQA accuracy by 35% relative, rising to 56% at the largest rank, whereas soft prompting leaves pretrained performance unchanged.
-  The learned tokens behave like prompts rather than weights. They transfer to a newer model without retraining (+0.8 mAP on Qwen3.5-9B) and can be verbalized into readable prompts competitive with prompt-search methods (matching DetPO and outperforming GEPA).
-  The approach also extends beyond detection. On RoboCasa manipulation tasks, the frozen $\pi_{0.5}$ vision-language-action policy benefits from soft prompting, matching the LoRA baseline on two of three tasks when tokens are placed at the gradient bottleneck. These results suggest modern VLMs already encode much of what is needed for specialized domains; the challenge is learning how to ask.</p></div>
+  <div class="article-body"><p>arXiv:2609.11310v2 Announce Type: replace-cross 
+Abstract: Modern vision-language models (VLMs) possess broad visual knowledge, yet adapting them to specialized domains with only a handful of annotated examples remains challenging. We study few-shot object detection across aerial, industrial, and medical imagery using ten annotated images per domain.
+  Alongside discrete prompt optimization and LoRA fine-tuning, we revisit soft prompting, which optimizes a few continuous prompt tokens by gradient descent while keeping the backbone frozen. Two design choices matter. Placing tokens between visual and text tokens outperforms every other ordering, including prefix placement (10.0 vs. 8.4 average mAP). Initializing prompts from a semantically empty space token outperforms semantic and random initialization.
+  With these choices, one to three learned tokens per domain (7,168 parameters on average) match the best LoRA configuration on Roboflow20-VL (14.2 mAP, 10-shot) while training over 20,000x fewer parameters. Soft prompting shows higher variance across random seeds than LoRA. However, SoftPrompt leaves pretrained weights unchanged and causes no forgetting. The LoRA rank matching our detection accuracy reduces NaturalBench VQA accuracy by 35% relative, rising to 56% at the largest rank.
+  The learned tokens transfer to a newer model without retraining (+0.8 mAP on Qwen3.5-9B) and can be verbalized into readable prompts that match DetPO and outperform GEPA.
+  On RoboCasa manipulation tasks, soft prompts improve the frozen $\pi_{0.5}$ vision-language-action policy, matching the coverage-matched LoRA baseline on two of three tasks when placed where gradients reach them. Our results suggest that modern VLMs already encode much of what specialized domains require. The challenge is learning how to ask.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

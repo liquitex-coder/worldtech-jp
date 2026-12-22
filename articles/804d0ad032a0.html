@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose — NewsMatome</title>
-<meta name="description" content="A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose（EN→JA 翻訳・出典付き）">
+<title>A Faster Algorithm and a Lower Bound for Computing Gram Matrices — NewsMatome</title>
+<meta name="description" content="A Faster Algorithm and a Lower Bound for Computing Gram Matrices（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/804d0ad032a0.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/804d0ad032a0.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/804d0ad032a0.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose">
-<meta property="og:description" content="A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="A Faster Algorithm and a Lower Bound for Computing Gram Matrices">
+<meta property="og:description" content="A Faster Algorithm and a Lower Bound for Computing Gram Matrices（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose",
- "inLanguage":"ja","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"A Faster Algorithm and a Lower Bound for Computing Gram Matrices",
+ "inLanguage":"ja","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.24224","url":"https://liquitex-coder.github.io/worldtech-jp/articles/804d0ad032a0.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>A Faster Algorithm and a Lower Bound for Computing Gram Matrices</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose</h1>
+      <h1>A Faster Algorithm and a Lower Bound for Computing Gram Matrices</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/12/17 07:00</span><span>· 更新 2026/12/17</span>
+        <span>公開 2026/12/22 07:00</span><span>· 更新 2026/12/22</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2612.24224" rel="nofollow noopener">A Faster Algorithm and a Lower Bound for Multiplying a Real Matrix by Its Transpose</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2612.24224" rel="nofollow noopener">A Faster Algorithm and a Lower Bound for Computing Gram Matrices</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2612.24224v1 Announce Type: cross 
-Abstract: We study the cost of computing $AA^T$ for a real matrix $A$ relative to the cost of a general matrix product when both are computed by Strassen-type recursion. The best published algorithms achieve the ratios $8/13 \approx 0.615$ and, with an additional kind of recursive call, $22/37 \approx 0.595$. We give a scheme on $4 \times 4$ block matrices, Gram-18, with $18$ general products and $14$ recursive products of the form $XX^T$, which achieves the ratio $18/35 \approx 0.514$. We also prove a lower bound: every real scheme on $4 \times 4$ blocks needs at least $17$ general products, and every real scheme on $b \times b$ blocks needs at least $b(b-1)$. The bounds do not hold over the complex numbers. We analyse the rounding error of the scheme, derive a variant that loses two to three of the $24$ bits of single precision relative to the conventional algorithm, and measure an implementation on a multicore CPU. For $n \ge 16000$ on eight threads it computes $AA^T$ in $0.80$ of the time of the symmetric rank-$k$ update of an optimised BLAS and in $0.88$ of the time of the best published scheme.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2612.24224v1 Announce Type: cross 
-Abstract: We study the cost of computing $AA^T$ for a real matrix $A$ relative to the cost of a general matrix product when both are computed by Strassen-type recursion. The best published algorithms achieve the ratios $8/13 \approx 0.615$ and, with an additional kind of recursive call, $22/37 \approx 0.595$. We give a scheme on $4 \times 4$ block matrices, Gram-18, with $18$ general products and $14$ recursive products of the form $XX^T$, which achieves the ratio $18/35 \approx 0.514$. We also prove a lower bound: every real scheme on $4 \times 4$ blocks needs at least $17$ general products, and every real scheme on $b \times b$ blocks needs at least $b(b-1)$. The bounds do not hold over the complex numbers. We analyse the rounding error of the scheme, derive a variant that loses two to three of the $24$ bits of single precision relative to the conventional algorithm, and measure an implementation on a multicore CPU. For $n \ge 16000$ on eight threads it computes $AA^T$ in $0.80$ of the time of the symmetric rank-$k$ update of an optimised BLAS and in $0.88$ of the time of the best published scheme.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2612.24224v2 Announce Type: replace-cross 
+Abstract: The Gram matrix $AA^T$ of a real matrix $A$ is computed in least squares, covariance estimation, and optimizers such as Shampoo and Muon. We present a faster algorithm, Gram-18: a recursive scheme on $4 \times 4$ block matrices with $18$ general products and $14$ recursive products of the form $XX^T$. Gram-18 costs about $0.514$ of a general product, where the best published scheme costs about $0.595$ with Strassen&#x27;s algorithm for the general products. A variant of our scheme loses at most three of the $24$ significant bits of single precision relative to the conventional algorithm. On eight CPU threads and for $n \ge 16\mathrm{k}$, it is about $1.25$ times as fast as OpenBLAS and about $1.13$ times as fast as the best published scheme. On an H200 GPU, it is about $1.35$ times as fast as cuBLAS at $n = 64\mathrm{k}$ and, in the 16-bit format BF16, up to $1.59$ times as fast as the general product for the shapes of the feed-forward weight matrices of current large language models. We also prove that every real scheme on $4 \times 4$ blocks needs at least $17$ general products, one fewer than Gram-18.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2612.24224v2 Announce Type: replace-cross 
+Abstract: The Gram matrix $AA^T$ of a real matrix $A$ is computed in least squares, covariance estimation, and optimizers such as Shampoo and Muon. We present a faster algorithm, Gram-18: a recursive scheme on $4 \times 4$ block matrices with $18$ general products and $14$ recursive products of the form $XX^T$. Gram-18 costs about $0.514$ of a general product, where the best published scheme costs about $0.595$ with Strassen&#x27;s algorithm for the general products. A variant of our scheme loses at most three of the $24$ significant bits of single precision relative to the conventional algorithm. On eight CPU threads and for $n \ge 16\mathrm{k}$, it is about $1.25$ times as fast as OpenBLAS and about $1.13$ times as fast as the best published scheme. On an H200 GPU, it is about $1.35$ times as fast as cuBLAS at $n = 64\mathrm{k}$ and, in the 16-bit format BF16, up to $1.59$ times as fast as the general product for the shapes of the feed-forward weight matrices of current large language models. We also prove that every real scheme on $4 \times 4$ blocks needs at least $17$ general products, one fewer than Gram-18.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2612.24224v1 Announce Type: cross 
-Abstract: We study the cost of computing $AA^T$ for a real matrix $A$ relative to the cost of a general matrix product when both are computed by Strassen-type recursion. The best published algorithms achieve the ratios $8/13 \approx 0.615$ and, with an additional kind of recursive call, $22/37 \approx 0.595$. We give a scheme on $4 \times 4$ block matrices, Gram-18, with $18$ general products and $14$ recursive products of the form $XX^T$, which achieves the ratio $18/35 \approx 0.514$. We also prove a lower bound: every real scheme on $4 \times 4$ blocks needs at least $17$ general products, and every real scheme on $b \times b$ blocks needs at least $b(b-1)$. The bounds do not hold over the complex numbers. We analyse the rounding error of the scheme, derive a variant that loses two to three of the $24$ bits of single precision relative to the conventional algorithm, and measure an implementation on a multicore CPU. For $n \ge 16000$ on eight threads it computes $AA^T$ in $0.80$ of the time of the symmetric rank-$k$ update of an optimised BLAS and in $0.88$ of the time of the best published scheme.</p><a href="https://arxiv.org/abs/2612.24224" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2612.24224v2 Announce Type: replace-cross 
+Abstract: The Gram matrix $AA^T$ of a real matrix $A$ is computed in least squares, covariance estimation, and optimizers such as Shampoo and Muon. We present a faster algorithm, Gram-18: a recursive scheme on $4 \times 4$ block matrices with $18$ general products and $14$ recursive products of the form $XX^T$. Gram-18 costs about $0.514$ of a general product, where the best published scheme costs about $0.595$ with Strassen&#x27;s algorithm for the general products. A variant of our scheme loses at most three of the $24$ significant bits of single precision relative to the conventional algorithm. On eight CPU threads and for $n \ge 16\mathrm{k}$, it is about $1.25$ times as fast as OpenBLAS and about $1.13$ times as fast as the best published scheme. On an H200 GPU, it is about $1.35$ times as fast as cuBLAS at $n = 64\mathrm{k}$ and, in the 16-bit format BF16, up to $1.59$ times as fast as the general product for the shapes of the feed-forward weight matrices of current large language models. We also prove that every real scheme on $4 \times 4$ blocks needs at least $17$ general products, one fewer than Gram-18.</p><a href="https://arxiv.org/abs/2612.24224" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2612.24224" rel="nofollow noopener">https://arxiv.org/abs/2612.24224</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="66353d85ff89.html"><div class="sim">関連</div><div class="info"><b>An Evidence-Constrained Multi-Agent Framework Driven by LLM for Auditable Mechanical Design with Closed-Loop Design-Analysis Verification</b><div class="m">AI</div></div></a><a class="r" href="37e3705db564.html"><div class="sim">関連</div><div class="info"><b>SkillRefiner: Offline Skill Refinement from Historical Agent Traces</b><div class="m">AI</div></div></a><a class="r" href="e9119fe8bdc6.html"><div class="sim">関連</div><div class="info"><b>Beyond Getting It Done: Decoupling What Agents Achieve from How They See and Act</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="893eb9a437b3.html"><div class="sim">関連</div><div class="info"><b>Consilient persona induction from observed behaviour for user simulation by language models</b><div class="m">AI</div></div></a><a class="r" href="b8cbc89d036b.html"><div class="sim">関連</div><div class="info"><b>NVIDIA-Labs Open Computer Agent (NOCA): Secure, Scalable Computer Use</b><div class="m">AI</div></div></a><a class="r" href="91b99727ebc4.html"><div class="sim">関連</div><div class="info"><b>Division-Free Resultants, All-Density Modular Subset-Sum, and Algebraic Syzygies on Elliptic Curves</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

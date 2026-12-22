@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs — NewsMatome (EN)</title>
+<meta name="description" content="Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/78402fed54fc.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/78402fed54fc.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/78402fed54fc.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/78402fed54fc.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs",
+ "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.30743","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/78402fed54fc.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/78402fed54fc.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Full Parameter Extraction on Multilayer Transformers with Discrete Token-ID Inputs</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/22</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/78402fed54fc.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.30743" rel="nofollow noopener">https://arxiv.org/abs/2612.30743</a></span></div>
+  <div class="article-body"><p>arXiv:2612.30743v1 Announce Type: cross 
+Abstract: We present a full-parameter extraction attack that achieves high-precision numerical recovery on known-architecture Llama-2-style decoders---comprising token embeddings, sequential attention and feed-forward network (FFN) blocks, and an untied readout---by submitting only discrete token-ID sequences and observing full last-position logits. To the best of our knowledge, this is the first end-to-end extraction of all effective parameters of a multilayer Transformer with discrete token-ID inputs. Prior discrete-token attacks recovered only partial components, whereas existing full-stack extractions required continuous post-embedding vector inputs.
+  Our key mechanism is prefix dilution: repeating a background token forces all prefix states to coincide at every block, so a lag-one replacement injects an $O(1/n)$ perturbation without continuous control. For any fixed depth $L$ and $H$ heads per block, we prove that adjacent-length differences isolate a mixture of $LH$ rotary head profiles with $O(n^{-1})$ error, each traversing its ordered SwiGLU FFN suffix. Combining spectral separation, block assignment, an $\epsilon$-anchored readout metric, iterative SwiGLU peeling, and coupled refinement reconstructs the full decoder in one orthogonal basis.
+  We evaluate nine randomly initialized width-64 decoders in float64 precision---three at each depth $L\in\{2,3,6\}$---recovering all effective parameters with worst block-level relative Frobenius errors of $1.80\times 10^{-8}$, $3.02\times 10^{-8}$, and $7.49\times 10^{-8}$, held-out relative logit errors below $3.7\times 10^{-9}$, and 100% top-1 agreement across all 88,776 test positions. Each six-block model uses $2^{20.47}$ distinct queries (worst head--band error $1.70\times 10^{-7}$), matching top-1 predictions on all 1,280 unseen short sequences and all 12,288 positions of three long sequences.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>
