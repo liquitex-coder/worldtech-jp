@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>When There Is No Task: The Default Assistant Mode of Instruction-Tuned LLMs — NewsMatome (EN)</title>
-<meta name="description" content="When There Is No Task: The Default Assistant Mode of Instruction-Tuned LLMs — original-language edition. Japanese translation available.">
+<title>Geometry Is Not Control: No-Task States and the Assistant Axis — NewsMatome (EN)</title>
+<meta name="description" content="Geometry Is Not Control: No-Task States and the Assistant Axis — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d8c5e23d7f14.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/d8c5e23d7f14.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/d8c5e23d7f14.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/d8c5e23d7f14.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="When There Is No Task: The Default Assistant Mode of Instruction-Tuned LLMs">
+<meta property="og:title" content="Geometry Is Not Control: No-Task States and the Assistant Axis">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"When There Is No Task: The Default Assistant Mode of Instruction-Tuned LLMs",
- "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Geometry Is Not Control: No-Task States and the Assistant Axis",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.09633","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/d8c5e23d7f14.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>When There Is No Task: The Default Assistant Mode of Instruction-Tuned LLMs</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
+    <h1>Geometry Is Not Control: No-Task States and the Assistant Axis</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/d8c5e23d7f14.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.09633" rel="nofollow noopener">https://arxiv.org/abs/2612.09633</a></span></div>
-  <div class="article-body"><p>arXiv:2612.09633v2 Announce Type: replace 
-Abstract: Ask an instruction-tuned LLM to do nothing -- send an empty message, a bare &quot;Hi.&quot;, or pure whitespace -- and before it writes a single word, its internal state has already settled into a specific configuration. We call this the default assistant mode, and we show it is not a vague intuition but a measurable, causally load-bearing direction in the residual stream. Across four instruction-tuned models (Qwen2.5 0.5B/3B/7B, Llama-3.2-3B) plus base-weight controls, states under eight heterogeneous null inputs (empty strings, multilingual greetings, whitespace, emoji, gibberish) are linearly separable from task states with leave-one-out accuracy 1.0 (reproduced at Qwen3.5-9B, LOO 1.0 at the final layer) -- and the separation survives length matching, is not the attention sink, and is absent in raw-text mode (the chat protocol elicits it even from base weights). The mode is causally load-bearing: patching it into a task context flips the output from structured code to &quot;Hello! How can I help you with writing...&quot;; ablating it removes the contraction that steering toward rest produces. The mode deepens with scale: rest-ness grows +0.14 -&gt; +0.27 -&gt; +0.28 across 0.5B/3B/7B (peaking at +0.48 mid-layer on Llama-3B). A deployment-time gauge built from turn-1 rest-ness predicts subsequent drift at r = -0.83 to -0.87 (n=24 per model); a knob built from the direction contracts or extends responses without changing a prompt token -- but does not improve arithmetic accuracy (a null we report). Anthropic has documented a &quot;spiritual bliss attractor&quot; in Claude-to-Claude dialogue; across twelve 48-turn open self-dialogues, we find no Qwen model approaches the resting manifold, while Llama-3B hugs the boundary (2/3 dialogues marginally crossing). The attractor, if real, is not a property of open models at or below 7B.</p></div>
+  <div class="article-body"><p>arXiv:2612.09633v4 Announce Type: replace 
+Abstract: Ask a model to do nothing. Before it writes Hello, its residual stream has already chosen a state. We call it the no-task state. Is it the Assistant Axis? Not necessarily: the two overlap geometrically in some families, while only the Assistant Axis moves role behavior. Across four core models (Qwen2.5 0.5B/3B/7B, Llama-3.2-3B) and a nine-model cross-family panel, states under minimal null inputs are linearly separable from task states (LOO 0.96-1.0), survive length matching, and are not the attention sink. Causal evidence is Qwen-scoped: patching the state flips structured code to greeting, with complete task-to-greeting flips at matched overshoot dose in the four core models; on Llama-3B the behavioral patch is null. On three released-Axis models the geometry-behavior relation diverges. Qwen3-32B has near-null mid-layer overlap with the Assistant Axis (mean |cos| 0.027/0.031; read layer -0.051/-0.043), yet the no-task direction flips 16/18 task prompts to greeting and leaves role adherence at 4.89/5, while Assistant-Axis steering leaves 3/18 and lowers role adherence from 5.00 to 2.17. Gemma-2-27B-it shows substantial overlap concentrated in early layers (up to 0.69; mid 0.201/0.244; read layer 0.124/0.143; full precision 0.203/0.246 and 0.127/0.154), but its original role battery is ceiling-limited; on a harder-role battery (baseline 2.58), Assistant-Axis steering away from default raises role adherence to 3.50 (+0.92, p=0.005), a positive control, while no-task steering is null (p=1.0). Llama-3.3-70B-Instruct (4-bit) has low overlap (mid 0.052/0.024; read layer 0.048/0.024), placing it with Qwen3-32B. Geometry is therefore not control: a direction can be geometrically close to a persona axis and still not be that mechanism; interpretability needs behavioral checks. Circuit, gauge, knob and older boundary analyses are in the appendix.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

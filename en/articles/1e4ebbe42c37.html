@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Distributional Biases in Post-Training: A Markovian Analysis of Reasoning Trajectories — NewsMatome (EN)</title>
-<meta name="description" content="Distributional Biases in Post-Training: A Markovian Analysis of Reasoning Trajectories — original-language edition. Japanese translation available.">
+<title>Which Reasoning Paths Should Post-Training Preserve? A Markovian Analysis of Coverage and Compute — NewsMatome (EN)</title>
+<meta name="description" content="Which Reasoning Paths Should Post-Training Preserve? A Markovian Analysis of Coverage and Compute — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1e4ebbe42c37.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/1e4ebbe42c37.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1e4ebbe42c37.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/1e4ebbe42c37.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Distributional Biases in Post-Training: A Markovian Analysis of Reasoning Trajectories">
+<meta property="og:title" content="Which Reasoning Paths Should Post-Training Preserve? A Markovian Analysis of Coverage and Compute">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Distributional Biases in Post-Training: A Markovian Analysis of Reasoning Trajectories",
- "inLanguage":"en","datePublished":"2026-06-16T07:00:00+09:00","dateModified":"2026-06-16T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Which Reasoning Paths Should Post-Training Preserve? A Markovian Analysis of Coverage and Compute",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2511.07368","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/1e4ebbe42c37.html"}
@@ -34,13 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Distributional Biases in Post-Training: A Markovian Analysis of Reasoning Trajectories</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/06/16</span></div>
+    <h1>Which Reasoning Paths Should Post-Training Preserve? A Markovian Analysis of Coverage and Compute</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/1e4ebbe42c37.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2511.07368" rel="nofollow noopener">https://arxiv.org/abs/2511.07368</a></span></div>
-  <div class="article-body"><p>arXiv:2511.07368v3 Announce Type: replace 
-Abstract: Foundation models exhibit broad knowledge but limited task-specific reasoning, motivating post-training strategies such as RL with verifiable rewards (RLVR) and test-time scaling (TTS). While recent work highlights the role of exploration in improving pass@K, empirical evidence points to a paradox: RLVR and ORM/PRM typically reinforce existing paths rather than expanding the reasoning scope, raising the question of why exploration helps if no new patterns emerge.
-  To reconcile this paradox, we adopt the perspective of Kim et al. (2025), viewing easy (e.g., simplifying a fraction) versus hard (e.g., discovering the some symmetry) reasoning steps as low versus high probability Markov transitions. In this tractable model, pretraining corresponds to tree-graph discovering, while post-training corresponds to CoT reweighting. We provably show that, both RLVR and ORM/PRM would favor heavily to several high-probability paths, and thereby forget rare-but-crucial CoTs. Building on this, we further prove that exploration strategies such as rejecting easy instances and KL regularization help preserve rare CoTs. Empirical simulations corroborate our theoretical results.</p></div>
+  <div class="article-body"><p>arXiv:2511.07368v4 Announce Type: replace 
+Abstract: Which reasoning paths should a policy preserve when it gets $K$ attempts per problem? A path earns its place by solving problems the other paths miss. In a layered Markov model, we construct two populations with identical mean-reward gradients at every policy and opposite initial changes in Pass@2. For $K\geq 2$ and a unique best path, the initial coverage gain per unit of one-draw accuracy sacrificed equals $K$ times the largest ratio of exclusive success probability to accuracy gap. A fractional cover of the remaining failures determines the cost of near-complete coverage. If the cover costs $\tau$, sacrificing $\tau\log(K)/K$ in one-draw accuracy brings coverage within $O(1/K)$ of the solvable ceiling. At the same accuracy, exact KL-regularized mean-reward updates can miss a fixed fraction of solvable problems. We test the theory by exact enumeration and introduce PathShield, a controller that adjusts token updates using reward history and changes in token frequency. Across three training seeds and 1,024 held-out Countdown problems, PathShield generates 22.4% more distinct correct programs per problem than GRPO in 64 draws (3.08 versus 2.52). Of the 1,733 net additional programs, 1,699 occur on problems both policies solve under the same training seed.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

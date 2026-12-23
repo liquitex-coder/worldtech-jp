@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding — NewsMatome (EN)</title>
+<meta name="description" content="Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/daad9adc1d1a.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/daad9adc1d1a.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/daad9adc1d1a.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/daad9adc1d1a.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32635","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/daad9adc1d1a.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/daad9adc1d1a.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Routing the Speculation: Expert-Activation Footprint as a Missing Dimension in MoE Speculative Decoding</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/daad9adc1d1a.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32635" rel="nofollow noopener">https://arxiv.org/abs/2612.32635</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32635v1 Announce Type: new 
+Abstract: Speculative decoding accelerates LLM inference by verifying a tree of draft tokens in one target forward pass, and every serving system that sizes that tree relies on a cost model for verification. For dense models this cost is accurately linear in the number of draft tokens; we show it \emph{breaks} for Mixture-of-Experts (MoE) targets, where verify cost is governed by the tree&#x27;s \emph{expert-activation footprint}---how many distinct experts its tokens route to---because the grouped expert GEMM pays for every activated expert, not per token. A token-count model therefore mis-prices width and mis-ranks tree shapes under load. Measuring the footprint directly inside a production stack (SGLang), a single footprint term lifts within-operating-point cost-model \Rsq from $0.78$ to $0.92$ and collapses the fitted width cost by a median of $76\%$; the footprint is itself load-dependent through verify-batch coalescing. A cost-model-driven tree-shape picker, evaluated across multiple MoE targets and hardware against static and adaptive baselines (including the stack&#x27;s built-in adaptive speculation), improves goodput under load by up to $2\times$ over a static default and $63\%$ over an architecture-blind budget, while doing no harm where hardware leaves no headroom. We validate the effect on three MoE targets spanning ${\sim}7\times$ in activated-expert count, recovering the fit to $\Rsq\approx0.90$--$0.95$ on all three.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels — NewsMatome (EN)</title>
+<meta name="description" content="ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/24b634f5adc4.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/24b634f5adc4.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/24b634f5adc4.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/24b634f5adc4.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32866","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/24b634f5adc4.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/24b634f5adc4.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>ZipSRAdamW: Masterless 4-Bit AdamW via Emb32/LN32 Protection, Zero-Division Preconditioner-Space Stochastic Rounding, and Single-Pass Fused Triton Kernels</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/24b634f5adc4.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32866" rel="nofollow noopener">https://arxiv.org/abs/2612.32866</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32866v1 Announce Type: new 
+Abstract: Most 4-bit AdamW optimizers shrink optimizer states from 8.0 to 1.00 or 0.51 B/p yet keep a 4.0 B/p FP32 master copy, stalling persistent memory near 4.51-5.52 B/p. We present ZipSRAdamW (v0.1.0, Triton v3.1, Schema v2), a pure Python and Triton optimizer that deletes the FP32 master copy on dense 2D blocks while keeping full elementwise second moments, running on CUDA (SM75/SM80/SM120) and ROCm 6.4 with zero C++ build extensions. Emb32/LN32 retains sparse embeddings and 1D norms in FP32 and applies unbiased BF16 stochastic rounding (SR) to 2D weights, yielding 3.10-3.70 B/p persistent storage (1.06 B/p block-128 NF4/Dyn4 state; 3.10 B/p at 6.74B). Algebraic zero-division preconditioner-space Dyn4 SR with L1-cached codebooks and Philox-7 RNG achieves 0 mismatches over 100,000 elements and 0 register spills; dot-segment 2D-only Cautious masking protects untied lm_head layers. On RTX PRO 6000 Blackwell (SM120), opt.step() beats fused FP32 AdamW across 124M-3.48B (1.65x-2.68x) and torchao 4-bit by 4.73x-14.3x up to 6.74B (fused AdamW OOMs 96 GB); A100 SM80 reaches 1.43x (1.42B) and 1.44x (3.48B). In 24 GB VRAM, 3.48B runs in auto_bypass (17.80 GiB reserved; 14.29 GiB A100 / 14.52 GiB SM120 step-in-backward) and 6.74B runs via CPUOffloadZipSR plus step-in-backward (16.76 GiB alloc, 17.791 GiB reserved, 8.07 GB pinned host). A zero-confounder SM120 2x2 ablation isolates Cautious-2D gains of -0.0732 nat (124M) and -0.1259 nat (774M); ZipSR is 4.16x faster than torchao+Emb32 and 15.94x faster than nubank ZIP-SR at 774M. On RX 7800 XT ROCm 6.4, legacy v2 beats fused AdamW (1.365x/1.361x) while OSS v3.1 measures 0.779x/0.825x (Wave64 Philox-7). A single-seed Qwen2.5-1.5B RLVR check fits in 10.68 GiB reserved (0 nonfinite). Code: https://github.com/a2o-labs/zipsr-adamw</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

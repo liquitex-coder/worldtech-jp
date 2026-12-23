@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes",
- "inLanguage":"en","datePublished":"2026-12-22T07:00:00+09:00","dateModified":"2026-12-22T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.29884","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/3f1f3512238d.html"}
@@ -35,10 +35,10 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Sandswap: Compute-Disk Decoupled tinyVM Pooling for Millisecond AI Agent Sandboxes</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/22</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/3f1f3512238d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.29884" rel="nofollow noopener">https://arxiv.org/abs/2612.29884</a></span></div>
-  <div class="article-body"><p>arXiv:2612.29884v1 Announce Type: cross 
+  <div class="article-body"><p>arXiv:2612.29884v2 Announce Type: replace-cross 
 Abstract: AI agents do millisecond-scale work between second-scale LLM waits. A bare-metal Claude Code trace makes the mismatch concrete: 54.31 s of LLM calls, 0.30 s of exclusive tool execution, and 1.1-1.3 ms for a Python source-file read or write. Stateful sandbox systems resume a full microVM before such work; published reference figures are approximately 570 ms on E2B and less than 500 ms on Agent Substrate, so over 99% of compute time can be spent swapping state rather than doing agent work. This report presents Sandswap, a compute-disk decoupled tinyVM pooling architecture. A tinyVM is not a smaller microVM: it is a stateless, hardware-isolated execution slot that runs a custom-hardened Linux kernel but has no persistent disk and only a PID 1 Warden at rest. Sandswap keeps a resident clean tinyVM pool and hot-swaps each agent&#x27;s SandFS (the agent&#x27;s rootfs) through virtio-fs. Warm gateway P95 is 0.88-0.96 ms, cold P95 is 1.99-2.19 ms, and asynchronous swap-out is approximately 3.1 ms; one tinyVM reaches up to 183 reuses/s under ideal pacing and 50-100 agent reuses/s under realistic traffic. In the bare-metal Claude Code run, Sandswap-layer overhead is 8.2 ms across six sandbox calls, a mean of 1.37 ms per call and less than 0.1% of the agent loop. This report details the mechanism, the four-layer isolation stack, and the design choices that make the swap path ultra-low-latency.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>

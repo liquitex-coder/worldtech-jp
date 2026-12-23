@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion — NewsMatome (EN)</title>
+<meta name="description" content="Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6b7df30986a8.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/6b7df30986a8.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6b7df30986a8.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/6b7df30986a8.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.34419","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/6b7df30986a8.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/6b7df30986a8.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Sparse Hotspot Readouts for Early Seed Triage in Text-to-Video Diffusion</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/6b7df30986a8.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.34419" rel="nofollow noopener">https://arxiv.org/abs/2612.34419</a></span></div>
+  <div class="article-body"><p>arXiv:2612.34419v1 Announce Type: new 
+Abstract: Text-to-video (T2V) diffusion models exhibit large seed-dependent quality variation, and the standard best-of-
+  workflow draws many seeds per prompt only to discard most of them after full generation. We ask whether the model&#x27;s own early cross-attention already reveals which candidate seeds are worth continuing. Our key finding is that early cross-attention contains a sparse, localized signal: a small number of \emph{(analysis level, branch, step, layer)} hotspots in the first denoising steps expose attention entropy and dispersion patterns that correlate with final seed quality. We turn this observation into a lightweight seed-selection method. Given a pool of seeds for the same prompt, we run only an early two-step probe, extract scalar statistics from the four discovered hotspots, and use a ridge readout to decide which seeds should continue to full generation. On Wan2.1-T2V-1.3B, evaluated on 91 unseen prompts of the VBench overall-consistency suite with 20 seeds per prompt, the readout consistently separates selected from rejected seeds, yielding positive gaps in our per-clip embedding-distance target on both held-out prompts and the full VBench-scale evaluation ( , 95% CI at top-1 keep). Under an identical two-step probe budget, seed-selection rules transferred from four published mechanisms all land below a permutation-based random reference. Coupled with Wan2.1&#x27;s native \texttt{stop_after_step} hook, the method saves 79.7% wall-clock time in a two-GPU deployment while operating as a population-level soft pruner. These results suggest that early internal attention can serve as a practical pre-generation signal for reducing wasted compute in video generation.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

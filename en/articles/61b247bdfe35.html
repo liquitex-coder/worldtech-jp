@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Mechanistic Attention Guidance for Agent Memory Refinement",
- "inLanguage":"en","datePublished":"2026-07-22T07:00:00+09:00","dateModified":"2026-07-22T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.17621","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/61b247bdfe35.html"}
@@ -35,11 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Mechanistic Attention Guidance for Agent Memory Refinement</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/07/22</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/61b247bdfe35.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.17621" rel="nofollow noopener">https://arxiv.org/abs/2607.17621</a></span></div>
-  <div class="article-body"><p>arXiv:2607.17621v1 Announce Type: new 
-Abstract: Existing self-evolving memory systems mainly improve agent memory based on textual outputs, such as task trajectories and reflections. However, this text-based paradigm rarely incorporates internal mechanistic signals, leaving how retrieved memory is actually utilized during task execution underexplored. This limitation can lead to unreliable error attribution and hallucinated memory modifications. In this work, we show that retrieval-head attention provides a mechanistic signal for revealing segment-level memory utilization. By aggregating attention over memory segments and decision steps, we construct a context utilization matrix that exposes recurring memory-use patterns and indicates corresponding refinement strategies. Building on this observation, we propose Attention-Guided Memory Refinement (AGMR), a framework that uses utilization patterns revealed by attention to guide targeted segment-level memory updates. AGMR corrects or enhances memory for failed executions, simplifies memory for successful executions, and verifies each update through re-execution. Experiments on interactive decision-making benchmarks show that AGMR improves both task performance and memory efficiency over text-only memory refinement baselines. Code is available at https://anonymous.4open.science/r/AGMR_code-3262/</p></div>
+  <div class="article-body"><p>arXiv:2607.17621v2 Announce Type: replace 
+Abstract: Self-evolving agent memory is usually updated from task outcomes, execution trajectories, and post-hoc textual reflections. These signals can guide memory writing, but they provide limited evidence about how retrieved memory was actually used in the decisions made during execution. Without such read-side evidence, it is difficult to distinguish among different causes of memory-related errors. We introduce \emph{execution-time memory utilization} as a complementary signal for persistent memory refinement. To estimate this utilization, we turn to attention as an indicator of memory access. Because raw attention is distributed across layers and heads, remains at the token level, and is not aligned with semantic memory segments or agent decisions, we identify model-specific retrieval heads and aggregate their attention into a segment-by-decision memory-use trace. Intervention experiments provide temporal and segment-level evidence that this trace reflects memory utilization. We then apply this signal in Attention-Guided Memory Refinement (AGMR), a simple refinement procedure that compares the utilization expected from reflection with the utilization observed in the trace to propose targeted edits. Across three interactive benchmarks and two models, AGMR improves task performance while generally reducing memory length.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Sky sphere representation in language models",
- "inLanguage":"en","datePublished":"2026-07-31T07:00:00+09:00","dateModified":"2026-07-31T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.27092","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/1a4d762274e3.html"}
@@ -35,12 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Sky sphere representation in language models</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/07/31</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/1a4d762274e3.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.27092" rel="nofollow noopener">https://arxiv.org/abs/2607.27092</a></span></div>
-  <div class="article-body"><p>arXiv:2607.27092v1 Announce Type: new 
-Abstract: We analyze whether language models of size ~100B have a representation of the night sky map that is decodable from their residual stream. We find that most of the considered open-source models do have such a representation, and it often even surfaces to the top principal components on prompts that ask questions like ``what is close to this object in the night sky&#x27;&#x27;. In all but one model this representation showed significant scores in LOO testing, containing up to 65-85% of variance ($R^2$-score) and having median angular error down to $12^\circ-21^\circ$. We verify that our representation is not a simple leak from a correlated flat representation. To our knowledge, this representation is the first example of a curved high-dimensional irreducible feature manifold.
-  Codes used in the paper are published at https://github.com/l3erdnik/Decodable-sky</p></div>
+  <div class="article-body"><p>arXiv:2607.27092v2 Announce Type: replace 
+Abstract: We analyze whether language models have an internal representation of the night sky that they use in answering questions about proximity on the sky. We find such a representation (a ``sky sphere&#x27;&#x27;) in residual streams of tested LLMs (size 32B-235B parameters) on prompts like ``in the night sky [object X] appears near&#x27;&#x27;. In 6 out of 7 models the sky sphere is linearly decodable ($R^2$ score of 70--90\% and median angular error down to $11^\circ$--$18^\circ$ in 80-20 split tests; best values across layers, spreads across models). We show that adding conventional flat and cylindrical models does not improve the score, which argues against these particular alternatives. Spectral embeddings of graphs derived from constellation adjacency or from corpus co-occurrence failed to fit the observed geometry significantly better than the straight sphere, and performed worse than the sphere bent by higher harmonics. Including deg-2 spherical harmonics in our model was crucial for the following intervention experiments that tested causal use of the sky sphere. Ablating the 8 directions utilized by the bent sky sphere raises the angular distance to a neighbor provided by LLM&#x27;s output from $17^\circ$--$22^\circ$ to $72^\circ$--$86^\circ$ in most models (for control, ablating the complementary $\mathbb{R}^8$ to the sky sphere in top 16 PCA raises the separation by about $3^\circ$ or less). In steering, when asked for a neighbor of constellation $A$, replacing ``sky&#x27;&#x27; directions with the model fit for a distant constellation $B$ shifts its prediction (probability 64\%--85\% near $A$, $&lt;2\%$ near $B$) to the target (57\%--77\% near $B$, $&lt;2\%$ still near $A$), which shows active use of the sky sphere. Code is released at github.com/AnonymusPurposes/Decodable-sky.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

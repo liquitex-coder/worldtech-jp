@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Muse: Representation Geometry of Muon Beyond Normalized Momentum",
- "inLanguage":"en","datePublished":"2026-07-19T07:00:00+09:00","dateModified":"2026-07-19T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.14536","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/fcc0aee35cc0.html"}
@@ -35,11 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Muse: Representation Geometry of Muon Beyond Normalized Momentum</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/07/19</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/fcc0aee35cc0.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.14536" rel="nofollow noopener">https://arxiv.org/abs/2607.14536</a></span></div>
-  <div class="article-body"><p>arXiv:2607.14536v1 Announce Type: new 
-Abstract: Muon-style optimizers apply a polar map to matrix momentum, but their updates also depend on the representation of each parameter block before orthogonalization. We study this representation choice as a form of optimizer geometry and introduce {\method}, a family of Muon-style optimizers that shares the same momentum rule and Newton--Schulz backend across native, nearest-square, skinny, and vector representations. Each Frobenius-isometric representation induces a distinct polar steepest-descent geometry, in which the shorter matrix dimension determines the number of supported singular channels, the pullback scaling, and the constants in stochastic nonconvex convergence bounds. In a teacher--student model, curvature collapse and an isotropic Marchenko--Pastur spectral profile connect early-stage dissipation to the represented nuclear-to-squared-Frobenius norm ratio. Pretraining experiments on LLaMA2-130M and LLaMA2-600M, together with fixed-momentum diagnostics, show that balanced non-native representations can match the performance of the native representation, whereas reducing the shorter dimension weakens the scaling and singular-channel support, leading to behavior that increasingly resembles normalized momentum.</p></div>
+  <div class="article-body"><p>arXiv:2607.14536v2 Announce Type: replace 
+Abstract: Muon applies a spectral transformation to matrix momentum, whereas normalized SGD with momentum (nSGDM) normalizes its vectorized form. We introduce \method{} to isolate what matrix representation contributes beyond vector normalization by varying matrix shape and entry organization while keeping parameters and momentum in their native coordinates. In 130M and 600M language-model pretraining, order-preserving reshaping retains Muon&#x27;s validation-loss advantage over nSGDM, whereas fixed-shape entry shuffling eliminates it and degrades performance below nSGDM. To explain this dichotomy, we establish unified stationarity bounds for exact polar and fixed-coefficient five-step Newton--Schulz updates and show that under heterogeneous native row-block curvature, spectral constraints cap row-group update energy and replace nSGDM&#x27;s worst-block curvature cost with weighted-average curvature. Comparing nSGDM, row-normalized momentum (RMNP), and Muon in 600M pretraining further decomposes Muon&#x27;s gain into two layers: row-energy control already captures nearly half of the validation-loss gap on weakly coupled attention blocks, while cross-row spectral coupling additionally suppresses directional curvature on strongly coupled MLP blocks where row normalization stalls. Shared-state energy-exchange and Hessian curvature-relocation interventions confirm that aligning spectral energy constraints with native curvature blocks causally lowers second-order costs, yielding a concrete principle for choosing tensor-to-matrix layouts in spectral optimizers.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"ReCoPII: A Relation-Grounded Framework for Building Contextual PII Masking Datasets",
- "inLanguage":"en","datePublished":"2026-10-29T07:00:00+09:00","dateModified":"2026-10-29T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.35925","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/838fb6fc490a.html"}
@@ -35,11 +35,11 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>ReCoPII: A Relation-Grounded Framework for Building Contextual PII Masking Datasets</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/10/29</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/838fb6fc490a.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2610.35925" rel="nofollow noopener">https://arxiv.org/abs/2610.35925</a></span></div>
-  <div class="article-body"><p>arXiv:2610.35925v1 Announce Type: cross 
-Abstract: Training contextual masking systems for personally identifiable information (PII) requires examples distinguishing maskable from preservable mentions of one entity type, but privacy restrictions limit access to real data. Author-based augmentation (SPY) labels mentions unrelated to the author as non-PII, presuming a single data subject and overlooking others. We propose ReCoPII (Relation-grounded Contextual PII masking), a framework that builds such data without this premise: it plans ontology-constrained entity relations, writes insertion sentences with placeholders, reconstructs annotations with code, checks the result with a separate LLM, and derives MASK/KEEP labels from entity relations. On Korean documents from six domains, it yields ReCoPII-Ko, a corpus with relation, privacy, and MASK/KEEP annotations, which we validate. Across 300 pairs, four annotators agree with 88.42% of its sampled KEEP labels, against 26.27% for SPY-style augmentation of the same sources. Classifiers trained on it over-mask less than under that reference on a matched test. Contextual masking fine-tuned jointly with a PII detector removes most over-masking of detection alone within a fixed leakage budget; on human-verified entity records, the four detectors meeting it over-mask at most 5.04% with at most 4.18% leakage. The detector is comparable to XLM-R-large on KDPII with about a quarter of its parameters.</p></div>
+  <div class="article-body"><p>arXiv:2610.35925v2 Announce Type: replace-cross 
+Abstract: Masking personally identifiable information (PII) by entity type alone can hide information readers need. For example, masking all bank accounts to protect an employee&#x27;s payroll account also hides the company&#x27;s account for premium payments. To address this, we introduce ReCoPII. The framework plans relations using domain ontologies and inserts sentences expressing them. It then judges whether each relation reveals personal information in context and combines these judgments into one MASK/KEEP label per entity. We built ReCoPII-Ko by labeling 1,857 synthetic Korean documents across six domains. For comparison, our SPY-style baseline requested additions unrelated to anyone mentioned and labeled accepted additions KEEP. Four annotators then assessed label quality across 300 document pairs. They agreed with sampled KEEP labels in 88.42% of judgments on ReCoPII-Ko versus 26.27% on SPY-style data. We next tested two model variants trained on ReCoPII-Ko. One predicts MASK/KEEP directly, while the other predicts relations and their privacy labels. With four of five detectors, both reduced over-masking relative to detection alone. For each of these four, the direct head averaged less over-masking but more leakage than the relation-conditioned heads on human-verified mentions.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

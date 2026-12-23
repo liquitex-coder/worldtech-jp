@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading — NewsMatome (EN)</title>
+<meta name="description" content="MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/dd8202496efb.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/dd8202496efb.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/dd8202496efb.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/dd8202496efb.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"AI担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32217","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/dd8202496efb.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/dd8202496efb.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>MoE-Suika: Reusing Quantized Draft Weights for Lossless MoE Expert Offloading</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/dd8202496efb.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32217" rel="nofollow noopener">https://arxiv.org/abs/2612.32217</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32217v1 Announce Type: new 
+Abstract: Expert offloading lets a GPU serve a mixture-of-experts (MoE) model whose weights exceed device memory, but host-to-device (H2D) transfers over PCIe can limit throughput. Some speculative offloading systems already keep a quantized copy of the model on the GPU to predict expert activations. Independent lossless codecs ignore the information this copy provides about the target weights. We present MoE-Suika, a system that reuses the resident draft as \emph{side information}. For each missing expert, the host sends only the residual information needed to recover the original weights bit for bit. MoE-Suika uses each weight&#x27;s quantization code and group scale to predict its native representation. On Qwen3-30B-A3B, the compact layout uses 7.82 bits per target weight, excluding the resident draft. Cache hits avoid transfers but still require restoration. To reduce this cost, MoE-Suika provides a block-parallel layout that reduces median restoration time per Qwen3 expert from 47.4 to 10.3\,$\mu$s ($4.6\times$) on the RTX~5090. A startup probe selects a layout based on link bandwidth, cache capacity, and restoration cost. Across nine model--GPU combinations, MoE-Suika achieves \(1.07\times\)--\(1.51\times\) the complete-request throughput of the fastest baseline in each comparison.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

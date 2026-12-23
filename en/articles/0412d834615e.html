@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models — NewsMatome (EN)</title>
+<meta name="description" content="Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/0412d834615e.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/0412d834615e.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/0412d834615e.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/0412d834615e.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32344","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/0412d834615e.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/0412d834615e.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Breaking and Hardening Activation-Probe Monitor Cascades on Open-Weight Reasoning Models</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/0412d834615e.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32344" rel="nofollow noopener">https://arxiv.org/abs/2612.32344</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32344v1 Announce Type: new 
+Abstract: A promising way to monitor language models cheaply is a two-stage cascade: a lightweight probe inspects internal activations during inference and escalates only suspicious turns to an LLM safety judge. While these cascades catch most static jailbreaks on hosted models, we test whether they hold up on open-weight reasoning models (DeepSeek-R1-Distill-Llama-8B and Qwen3-4B) paired with a frontier judge (gemini-4-hydrogen) and StrongREJECT compliance evaluator (gemini-4-neon).
+  We find that standard activation probes break down under three practical attacks. First, prefilling the assistant&#x27;s response to skip its reasoning block causes probes that read the end-of-reasoning token to miss almost all harmful prompts (recall falls below 14% at 1% false positive rate, letting up to 32% of harmful completions pass unflagged). Second, wrapping a harmful request inside 800 tokens of benign text drops both mean-pooled and standard hybrid probes to 0% recall. Third, keeping the defender&#x27;s probe weights, layers, and architecture secret does not prevent evasion on open-weight models: an attacker who trains a separate linear probe on public data and simply picks the lowest-scoring of eight prompt variations reduces hidden-probe recall by up to 84 percentage points.
+  To harden monitoring without fine-tuning the base model, we train a three-layer probe ensemble that scores prompt and response spans separately using synthetic prefill and long-context training examples (under 1.5% prefill latency overhead and 0% false positives on dual-use biology and chemistry questions). This hardened cascade restores prefill detection to nearly 80% on Qwen3-4B and over 91% on DeepSeek-R1-8B while cutting overall unflagged harmful compliance below 1% on both models, though strict 1% false-positive detection under heavy benign padding and open-weight surrogate attacks remains only partially solved.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Towards Understanding and Analyzing Agentic AI Execution: A CPU-Centric Perspective — NewsMatome (EN)</title>
+<meta name="description" content="Towards Understanding and Analyzing Agentic AI Execution: A CPU-Centric Perspective — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/f419fdd8f673.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/f419fdd8f673.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/f419fdd8f673.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/f419fdd8f673.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Towards Understanding and Analyzing Agentic AI Execution: A CPU-Centric Perspective">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Towards Understanding and Analyzing Agentic AI Execution: A CPU-Centric Perspective",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2511.00739","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/f419fdd8f673.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/f419fdd8f673.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Towards Understanding and Analyzing Agentic AI Execution: A CPU-Centric Perspective</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/f419fdd8f673.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2511.00739" rel="nofollow noopener">https://arxiv.org/abs/2511.00739</a></span></div>
+  <div class="article-body"><p>arXiv:2511.00739v4 Announce Type: replace-cross 
+Abstract: Agentic AI systems extend the capabilities of large language models (LLMs) by interleaving reasoning with external tool calls. While GPUs perform most of the computation during LLM inference, CPUs execute local tools and support inference serving. As concurrency increases, these activities can compete for the same CPU cores, leaving the GPU waiting for tool results or for the host to dispatch model calls. Because the GPU continues to draw power while waiting, CPU contention can both limit throughput and increase GPU energy per task. We present a CPU-centric characterization of agentic AI serving. We first classify agentic workflows by their degree of parallelism, use of feedback, and orchestration. Guided by this classification, we profile five representative workloads on two CPU-GPU systems with Intel x86 (Sys 1) and NVIDIA Grace Arm (Sys 2) hosts. We measure end-to-end latency and separately profile the CPU time and microarchitectural behavior of tools and inference serving. We then vary CPU allocation and concurrency to study their impact on throughput and energy per task. Our experiments link CPU bottlenecks and contention to provisioning and energy efficiency. Bottleneck: with one task in flight, CPU-based tools can account for over half of end-to-end latency, while vLLM serving consumes 27-64% of host CPU time. Contention: Reserving two of eight cores for vLLM shifts contention to tools, lowering throughput by 7% for the Theorem-Proving Agent and 26% for the Web-Augmented Agent. Provisioning: across all five workloads with 64 tasks in flight on Sys 2, 8 to 32 cores per GPU suffice to sustain at least 95% of the 72-core throughput. Efficiency: For each of the five workloads, the concurrency that minimizes vLLM serving CPU time per task also minimizes execution-induced (active) energy per task on both the CPU socket and GPU.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DeltaPass: Measuring How Weight Updates Interact — NewsMatome (EN)</title>
+<meta name="description" content="DeltaPass: Measuring How Weight Updates Interact — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/db5902bbfdfd.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/db5902bbfdfd.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/db5902bbfdfd.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/db5902bbfdfd.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="DeltaPass: Measuring How Weight Updates Interact">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"DeltaPass: Measuring How Weight Updates Interact",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.33249","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/db5902bbfdfd.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/db5902bbfdfd.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>DeltaPass: Measuring How Weight Updates Interact</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/db5902bbfdfd.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.33249" rel="nofollow noopener">https://arxiv.org/abs/2612.33249</a></span></div>
+  <div class="article-body"><p>arXiv:2612.33249v1 Announce Type: new 
+Abstract: When two weight updates act on a Transformer together, their predictive KL drift departs from adding separate logit changes by a signed interaction $N$. Shrinking the updates sharpens the local law governing $N$--its cubic coefficient is the Fisher inner product of the joint tangent and mixed response, which also selects which mixed-response errors reach the readout--yet drives $N$ deeper beneath total drift. How many bits does it take to measure an interaction? Identical drift curves can require different precision depending on representation and computation: our finite-perturbation precision law exhibits three splits of one quartic curve costing zero, half or one extra bit per halving under componentwise perturbations, with the half-bit barrier arising from second-order rounding coupling. Guided by this law, DeltaPass propagates $O(t)$ finite increments under one read-only base-weight copy, while Mixed DeltaPass forms and propagates the $O(t^2)$ mixed response inside each layer with a direct signed readout. Across 7B--72B Transformers, DeltaPass preserves small-step resolution where endpoint subtraction collapses. On 15 small-projection cases in Qwen and Llama at $t=1/64$, propagating the mixed response cuts median relative error from 13.87% to 0.44% at fixed FP32 arithmetic, and three-slice BF16 projections bring it to 0.12%. On a 24-point Qwen2.5-14B timing subset on A100, Mixed DeltaPass and streaming FP64 both resolve every interaction, with a 2.05x speedup for Mixed DeltaPass.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs — NewsMatome (EN)</title>
+<meta name="description" content="Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a077c78107eb.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/a077c78107eb.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a077c78107eb.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/a077c78107eb.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32631","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/a077c78107eb.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/a077c78107eb.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Composable Performance Modeling for Coupled Program Transformation and Kernel Scheduling on Multi-Engine NPUs</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/a077c78107eb.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32631" rel="nofollow noopener">https://arxiv.org/abs/2612.32631</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32631v1 Announce Type: cross 
+Abstract: Multi-engine NPUs expose explicit DMA, software-managed scratchpad, and tensor, vector, and scalar engines. Scheduling directly controls movement overlap and engine utilization, yet its best choice depends on program transformations-tiling, loop order, hoisting, and mapping-that determine operations, dependencies, and buffer lifetimes. On Trainium 2, legal schedules for one transformation span 3.3x in latency, and transformation rankings change with scheduling policy. Existing search typically scores transformations without optimizing their induced schedules, while profiling every transformation-schedule pair requires generation, compilation, and device execution.
+  We present STEP, a framework that couples program transformation and kernel scheduling through a composable performance model. For each transformed kernel, STEP constructs a directed acyclic graph (DAG) of DMA and compute operations, synthesizes a legal multi-engine schedule, and derives full-kernel latency, engine utilization, and scratchpad pressure by composing pre-characterized operation costs under dependency and capacity constraints. The modeled operations retain their transformation provenance, allowing attributed bottlenecks to guide the next transformation update. Across validation workloads, the model preserves candidate rankings while evaluating candidates 859x faster than profiling on geometric mean (485-1,642x). A shared optimization core supports AWS Trainium 2 and Google TPU v5e/v6e through compact performance-and-constraints tables and thin code-generation backends. STEP outperforms vendor compilers by 2.1x, 1.4x, and 1.3x geomean, exceeds NKI-ported academic baselines by 1.2x to 2.5x, and on full-model Qwen-8B serving improves TTFT by up to 2.3x and decode throughput by up to 1.8x.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning — NewsMatome (EN)</title>
-<meta name="description" content="UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning — original-language edition. Japanese translation available.">
+<title>$\pi$-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning — NewsMatome (EN)</title>
+<meta name="description" content="$\pi$-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1e999a5a52d6.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/1e999a5a52d6.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/1e999a5a52d6.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/1e999a5a52d6.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning">
+<meta property="og:title" content="$\pi$-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning",
- "inLanguage":"en","datePublished":"2026-06-20T07:00:00+09:00","dateModified":"2026-06-20T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"$\pi$-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.20559","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/1e999a5a52d6.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>UNIEGO: Proxies as Mediators for Unified Egocentric Video Representation Learning</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/06/20</span></div>
+    <h1>$\pi$-EGO: Proxies as Mediators for Poly-Modal-Induced Egocentric Video Representation Learning</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/1e999a5a52d6.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2606.20559" rel="nofollow noopener">https://arxiv.org/abs/2606.20559</a></span></div>
-  <div class="article-body"><p>arXiv:2606.20559v1 Announce Type: cross 
-Abstract: Egocentric video understanding is inherently limited by the narrow perspective of wearable cameras: a single viewpoint, a single modality, a single model cannot capture the full richness of human action. We argue that a truly expressive egocentric representation must subsume complementary knowledge across viewpoints, modalities, and foundation model representations, yet remain deployable from egocentric video alone. To this end, we introduce a hierarchical multi-teacher distillation framework that produces UNIEGO, a unified egocentric encoder trained with nine teachers spanning ego-exo viewpoints, RGB, depth, and skeleton modalities, and four foundation models. Rather than distilling directly from heterogeneous teachers whose incompatible architectures and feature geometries induce conflicting gradients, our framework interposes a layer of representation-specific Proxy models that translate diverse teacher knowledge into a homogeneous egocentric space. A second distillation stage, Selective Proxy Distillation (SPD), then adaptively selects, for each training sample, the subset of proxies that are both correct and confident, distilling exclusively from reliable supervision and suppressing erroneous signals. SPD is further stabilized by initializing UNIEGO as a learned convex combination of proxy parameters, placing the unified model in a well-conditioned region of the loss landscape before distillation begins. UNIEGO achieves state-of-the-art performance across three egocentric video understanding tasks - action recognition, video retrieval, and action segmentation on three challenging ego-exo benchmarks, outperforming naive multi-teacher distillation baselines and demonstrating that structured, proxy-mediated knowledge transfer yields richer and more discriminative egocentric representations.</p></div>
+  <div class="article-body"><p>arXiv:2606.20559v2 Announce Type: replace-cross 
+Abstract: Egocentric RGB video provides an inherently limited view of human actions, often obscuring body motion and surrounding scene context. Privileged information from complementary modalities, exocentric views, and foundation models can provide richer supervision during training, but is often unavailable or impractical at inference. To this end, we introduce $\pi$-EGO, a poly-modal-induced egocentric RGB encoder learned through ProxyDist, a multi-teacher distillation framework that uses proxies as mediators to consolidate knowledge from nine heterogeneous teachers spanning viewpoints, modalities, and foundation model representations. ProxyDist learns representation-specific proxies that translate heterogeneous knowledge into a homogeneous egocentric space rather than directly distilling from incompatible teacher feature spaces. Then, the proxies are merged through a learned convex initialization, followed by Selective Proxy Distillation (SPD), which selectively distills from the most reliable proxies for each training sample. The resultant $\pi$-EGO achieves state-of-the-art performance across action recognition, video retrieval, and action segmentation on four challenging ego-exo benchmarks, outperforming direct multi-teacher distillation while requiring only egocentric RGB video and no additional computational overhead at inference.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

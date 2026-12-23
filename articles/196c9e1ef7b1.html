@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>SPIN: Decentralized Swarm Control via Tensorized Policy Coordination — NewsMatome</title>
-<meta name="description" content="SPIN: Decentralized Swarm Control via Tensorized Policy Coordination（EN→JA 翻訳・出典付き）">
+<title>SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules — NewsMatome</title>
+<meta name="description" content="SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/196c9e1ef7b1.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/196c9e1ef7b1.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/196c9e1ef7b1.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="SPIN: Decentralized Swarm Control via Tensorized Policy Coordination">
-<meta property="og:description" content="SPIN: Decentralized Swarm Control via Tensorized Policy Coordination（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules">
+<meta property="og:description" content="SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"SPIN: Decentralized Swarm Control via Tensorized Policy Coordination",
- "inLanguage":"ja","datePublished":"2026-07-22T07:00:00+09:00","dateModified":"2026-07-22T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules",
+ "inLanguage":"ja","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2606.07557","url":"https://liquitex-coder.github.io/worldtech-jp/articles/196c9e1ef7b1.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>SPIN: Decentralized Swarm Control via Tensorized Policy Coordination</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>SPIN: Decentralized Swarm Control via Tensorized Policy Coordination</h1>
+      <h1>SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/07/22 07:00</span><span>· 更新 2026/07/22</span>
+        <span>公開 2026/12/23 07:00</span><span>· 更新 2026/12/23</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2606.07557" rel="nofollow noopener">SPIN: Decentralized Swarm Control via Tensorized Policy Coordination</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2606.07557" rel="nofollow noopener">SPIN: A Modular Steering Architecture for Multi-Agent Coordination with Configurable Group Rules</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2606.07557v2 Announce Type: replace 
-Abstract: Decentralized multi-agent swarm coordination remains fundamentally challenged by the combinatorial scaling of joint action spaces and high-overhead training or optimization loops when managing localized group behaviors. To address this problem from a different perspective, this paper introduces the Swarm Policy Interference Network (SPIN) framework, which models multi-agent communication topologies as compressed tensor networks. By factorizing the joint policy tensors of local multi-agent cliques into Open Boundary Condition Matrix Product State (MPS) chains, SPIN replaces explicit exponential joint-action enumeration with clique-level contractions that scale linearly in clique length for fixed local behavior and bond dimensions. To connect raw spatial geometry with this discrete algebraic backend without relying on online training loops, we introduce a decoupled framework combining a lightweight frozen neural mapper evaluated offline with a deterministic zero-shot importance-reweighting filter based on the Radon-Nikod\&#x27;ym derivative. We evaluate an executable prototype of this framework within a simulation experiment across distinct task regimes: single-target tracking, decentralized area coverage, and structured multi-goal coordination. The results demonstrate that SPIN functions as a reusable decentralized coordination layer across tracking, dispersion / area coverage, and structured multi-goal coordination, with its strongest gains appearing in multi-goal coordination and dense local interaction regimes, without requiring scenario-specific online optimization or retraining.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2606.07557v2 Announce Type: replace 
-Abstract: Decentralized multi-agent swarm coordination remains fundamentally challenged by the combinatorial scaling of joint action spaces and high-overhead training or optimization loops when managing localized group behaviors. To address this problem from a different perspective, this paper introduces the Swarm Policy Interference Network (SPIN) framework, which models multi-agent communication topologies as compressed tensor networks. By factorizing the joint policy tensors of local multi-agent cliques into Open Boundary Condition Matrix Product State (MPS) chains, SPIN replaces explicit exponential joint-action enumeration with clique-level contractions that scale linearly in clique length for fixed local behavior and bond dimensions. To connect raw spatial geometry with this discrete algebraic backend without relying on online training loops, we introduce a decoupled framework combining a lightweight frozen neural mapper evaluated offline with a deterministic zero-shot importance-reweighting filter based on the Radon-Nikod\&#x27;ym derivative. We evaluate an executable prototype of this framework within a simulation experiment across distinct task regimes: single-target tracking, decentralized area coverage, and structured multi-goal coordination. The results demonstrate that SPIN functions as a reusable decentralized coordination layer across tracking, dispersion / area coverage, and structured multi-goal coordination, with its strongest gains appearing in multi-goal coordination and dense local interaction regimes, without requiring scenario-specific online optimization or retraining.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2606.07557v3 Announce Type: replace 
+Abstract: Multi-agent steering must turn local motion preferences into continuous commands while accommodating different group rules. The Swarm Policy Interference Network (SPIN) separates preference generation, group conditioning, reconciliation across overlapping groups, and continuous decoding. In simulation, one mapper pretrained on synthetic offsets serves tracking, dispersion, multi-goal navigation, and actor-local navigation and pursuit in the Multi-Agent Particle Environment without task-specific retraining. Direct conditioning replaces matrix product state contraction for the restricted tracking rule and reproduces commands and trajectories on 24 maneuver layouts. For this rule, one pinpoint probability per peer suffices to reconstruct clique estimates that use the same peer input; reconciliation converges for fixed inputs. Median controller time reached 28.71~ms at 32 robots on one logical CPU, and simulated preference-message impairment increased computational work. At matched mean travel, preserving clique boundaries did not establish the prespecified tracking benefit over single-pass pooling.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2606.07557v3 Announce Type: replace 
+Abstract: Multi-agent steering must turn local motion preferences into continuous commands while accommodating different group rules. The Swarm Policy Interference Network (SPIN) separates preference generation, group conditioning, reconciliation across overlapping groups, and continuous decoding. In simulation, one mapper pretrained on synthetic offsets serves tracking, dispersion, multi-goal navigation, and actor-local navigation and pursuit in the Multi-Agent Particle Environment without task-specific retraining. Direct conditioning replaces matrix product state contraction for the restricted tracking rule and reproduces commands and trajectories on 24 maneuver layouts. For this rule, one pinpoint probability per peer suffices to reconstruct clique estimates that use the same peer input; reconciliation converges for fixed inputs. Median controller time reached 28.71~ms at 32 robots on one logical CPU, and simulated preference-message impairment increased computational work. At matched mean travel, preserving clique boundaries did not establish the prespecified tracking benefit over single-pass pooling.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2606.07557v2 Announce Type: replace 
-Abstract: Decentralized multi-agent swarm coordination remains fundamentally challenged by the combinatorial scaling of joint action spaces and high-overhead training or optimization loops when managing localized group behaviors. To address this problem from a different perspective, this paper introduces the Swarm Policy Interference Network (SPIN) framework, which models multi-agent communication topologies as compressed tensor networks. By factorizing the joint policy tensors of local multi-agent cliques into Open Boundary Condition Matrix Product State (MPS) chains, SPIN replaces explicit exponential joint-action enumeration with clique-level contractions that scale linearly in clique length for fixed local behavior and bond dimensions. To connect raw spatial geometry with this discrete algebraic backend without relying on online training loops, we introduce a decoupled framework combining a lightweight frozen neural mapper evaluated offline with a deterministic zero-shot importance-reweighting filter based on the Radon-Nikod\&#x27;ym derivative. We evaluate an executable prototype of this framework within a simulation experiment across distinct task regimes: single-target tracking, decentralized area coverage, and structured multi-goal coordination. The results demonstrate that SPIN functions as a reusable decentralized coordination layer across tracking, dispersion / area coverage, and structured multi-goal coordination, with its strongest gains appearing in multi-goal coordination and dense local interaction regimes, without requiring scenario-specific online optimization or retraining.</p><a href="https://arxiv.org/abs/2606.07557" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2606.07557v3 Announce Type: replace 
+Abstract: Multi-agent steering must turn local motion preferences into continuous commands while accommodating different group rules. The Swarm Policy Interference Network (SPIN) separates preference generation, group conditioning, reconciliation across overlapping groups, and continuous decoding. In simulation, one mapper pretrained on synthetic offsets serves tracking, dispersion, multi-goal navigation, and actor-local navigation and pursuit in the Multi-Agent Particle Environment without task-specific retraining. Direct conditioning replaces matrix product state contraction for the restricted tracking rule and reproduces commands and trajectories on 24 maneuver layouts. For this rule, one pinpoint probability per peer suffices to reconstruct clique estimates that use the same peer input; reconciliation converges for fixed inputs. Median controller time reached 28.71~ms at 32 robots on one logical CPU, and simulated preference-message impairment increased computational work. At matched mean travel, preserving clique boundaries did not establish the prespecified tracking benefit over single-pass pooling.</p><a href="https://arxiv.org/abs/2606.07557" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2606.07557" rel="nofollow noopener">https://arxiv.org/abs/2606.07557</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="92507309f7d6.html"><div class="sim">関連</div><div class="info"><b>Rater State Bias in RLHF Preference Data: An Audit Framework</b><div class="m">AI</div></div></a><a class="r" href="e44c60aec285.html"><div class="sim">関連</div><div class="info"><b>Design and Validation of a Lightweight 1D CNN for Affective Touch Classification in Soft Plush Companions</b><div class="m">AI</div></div></a><a class="r" href="cd9e3973ce3b.html"><div class="sim">関連</div><div class="info"><b>Some Large Language Models Exhibit Consistent Risk Attitudes</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="ab94c1a216f0.html"><div class="sim">関連</div><div class="info"><b>AI-resistance of materials science: the ch\^ateau fort in the AI era</b><div class="m">AI</div></div></a><a class="r" href="42c4d6c67bb7.html"><div class="sim">関連</div><div class="info"><b>Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review</b><div class="m">AI</div></div></a><a class="r" href="93c4d2c5cd69.html"><div class="sim">関連</div><div class="info"><b>DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

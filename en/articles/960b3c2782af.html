@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Asymmetric 2D Transform-Coding Autoencoders for Low-Compute LLM Weight Compression — NewsMatome (EN)</title>
-<meta name="description" content="Asymmetric 2D Transform-Coding Autoencoders for Low-Compute LLM Weight Compression — original-language edition. Japanese translation available.">
+<title>Asymmetric 3D Cross-Layer Autoencoders with Transcendental-Free Companding for Low-Compute LLM Weight Compression — NewsMatome (EN)</title>
+<meta name="description" content="Asymmetric 3D Cross-Layer Autoencoders with Transcendental-Free Companding for Low-Compute LLM Weight Compression — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/960b3c2782af.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/960b3c2782af.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/960b3c2782af.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/960b3c2782af.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Asymmetric 2D Transform-Coding Autoencoders for Low-Compute LLM Weight Compression">
+<meta property="og:title" content="Asymmetric 3D Cross-Layer Autoencoders with Transcendental-Free Companding for Low-Compute LLM Weight Compression">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Asymmetric 2D Transform-Coding Autoencoders for Low-Compute LLM Weight Compression",
- "inLanguage":"en","datePublished":"2026-12-17T07:00:00+09:00","dateModified":"2026-12-17T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Asymmetric 3D Cross-Layer Autoencoders with Transcendental-Free Companding for Low-Compute LLM Weight Compression",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.23087","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/960b3c2782af.html"}
@@ -34,13 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Asymmetric 2D Transform-Coding Autoencoders for Low-Compute LLM Weight Compression</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/17</span></div>
+    <h1>Asymmetric 3D Cross-Layer Autoencoders with Transcendental-Free Companding for Low-Compute LLM Weight Compression</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/960b3c2782af.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.23087" rel="nofollow noopener">https://arxiv.org/abs/2612.23087</a></span></div>
-  <div class="article-body"><p>arXiv:2612.23087v1 Announce Type: new 
-Abstract: Compressing the weights of Large Language Models (LLMs) with learned autoencoders promises a single tiny shared codec instead of per-layer codebooks or heavy matrix factorizations. However, we identify two barriers that limit naive weight autoencoders: (1) continuous dimensionality-reducing bottlenecks (2x latent reduction in FP16) hit an information-theoretic approx 3.01 dB Signal-to-Noise Ratio (SNR) ceiling because trained LLM weight tiles are locally near-white rather than low-pass like natural images; and (2) standard Conv2d/ConvTranspose2d codecs require hundreds of multiply-accumulate operations (MACs) per reconstructed weight, making dequantization far costlier than microscaling formats such as MXFP6.
-  We propose 2D-TCAE (2D Transform-Coding Autoencoder), an asymmetric single-codec architecture shared across all target linear layers of an LLM. Offline, a depthwise-separable 2D Conv encoder (98.5 MACs/weight) predicts residual outlier-smoothing corrections around an orthogonal 4x4 Walsh--Hadamard backbone over 8x8 weight tiles (64 dimensions preserved), trained under Straight-Through Estimator (STE) quantization and variance-normalized NMSE loss. Online, a lightweight split-matrix nonlinear decoder combines grouped 1x1 convolutions, SiLU activation, a zero-MAC cross-group transpose shuffle, and the inverse 4x4 Hadamard transform in only 8.0 MACs/weight (of which 4.0 are multiply-free additions) using fewer than 5K codec parameters (4,784 trainable parameters) for the entire model. Across INT8 (8.25 BPW) and packed INT4 (4.25 BPW) regimes, 2D-TCAE bridges the gap between neural weight codecs and fast hardware-friendly quantization.</p></div>
+  <div class="article-body"><p>arXiv:2612.23087v2 Announce Type: replace 
+Abstract: Compressing Large Language Model (LLM) weights with a single shared neural autoencoder offers a lightweight, data-free alternative to calibration-dependent PTQ and per-layer vector codebooks. However, conventional weight autoencoders face two practical barriers: continuous dimensionality-reducing bottlenecks hit an information-theoretic 3.01 dB SNR ceiling on locally high-entropy weight matrices, and standard dense MLP or Conv2d/ConvTranspose2d decoders require tens to hundreds of MACs per reconstructed weight, exceeding dequantization cost in microscaling formats such as MXFP4/MXFP6. We study two calibration-free 3D weight autoencoder approaches for LLM compression: (1) cross-layer fusion (3D-AE) and (2) intra-layer weight folding (3D-Fold). Both encode quantized integer latents (int8, int4, 3-bit, 2-bit) with one FP16 scale per 64-element slice (4.25 BPW at 4 bits, matching g=64 PTQ and MXFP4 or 4.125 BPW at g=128). Without any identity residual shortcut or Hadamard transform, a 1,280-parameter offline MLP encoder maps 4-element micro-blocks into companded latents, while online decoding applies an odd quadratic de-compander followed by a full-rank 4x4 float4 linear projection requiring only 5.0 MACs/weight and zero transcendental or LUT operations. Across six LLMs at 4.25 BPW, both 3D approaches achieve +1.09-1.76 dB higher weight SNR than MXFP4 (19.66-20.47 dB compared to 18.57-18.76 dB) and outperform MXFP4 in WikiText-2 perplexity on Qwen2.5-0.5B (14.994 compared to 15.547), Qwen2.5-1.5B (9.813 compared to 10.008), SmolLM2-1.7B (10.256 compared to 11.324), and Qwen2.5-3B (8.387 compared to 8.476). Prototype PyTorch-integrated ARM NEON (arm64) and Apple Metal GPU kernels achieve 6.18x-8.03x and 10.99x-13.75x decode speedups over eager PyTorch execution with 9.31x10^(-10) max error.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

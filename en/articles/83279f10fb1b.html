@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry — NewsMatome (EN)</title>
+<meta name="description" content="LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/83279f10fb1b.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/83279f10fb1b.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/83279f10fb1b.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/83279f10fb1b.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"ロボット技術担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.34621","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/83279f10fb1b.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/83279f10fb1b.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#ef4444"></span>ロボット技術</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>LEVEL: Calibrating the LiDAR Elevation Offset to Suppress Vertical Drift in LiDAR Odometry</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ロ</span><span><b>ロボット技術担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/83279f10fb1b.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.34621" rel="nofollow noopener">https://arxiv.org/abs/2612.34621</a></span></div>
+  <div class="article-body"><p>arXiv:2612.34621v1 Announce Type: new 
+Abstract: Vertical drift, the growth of pitch and height errors with travelled distance, is a well-known weakness of LiDAR odometry on road vehicles. Several open-source pipelines rotate the KITTI beams upward by a hard-coded 0.205 deg, but how this intrinsic calibration constant is obtained, how it affects the odometry and whether other sensors require one have not been explained. For spinning multi-beam LiDARs, we show that it compensates an effective elevation offset common to all beams. An offset of 0.05 deg to 0.2 deg bends flat ground into a shallow cone in every scan, which scan-to-map registration converts into a pitch drift of 17 to 35 deg/km per degree of offset. We present LEVEL, a plug-in that removes the offset from the input of an unmodified odometry and determines it at two levels: a sensor value, estimated from the ground cone without poses, inertial data or ground truth, together with tests that detect when it cannot be estimated or is unreliable, and a host value, which refines the sensor value for a given odometry with two runs on one reference sequence. Calibrated on one sequence per sensor, LEVEL recovers the KITTI constant to within 0.006 deg and reduces the mean pitch drift of KISS-ICP and GenZ-ICP from 5.31 and 5.39 to 0.21 and 0.27 deg/km. On 26 test sequences of the Odyssey dataset (128-beam Ouster), for which no correction had been published, the drift falls from 3.10 and 3.33 to 0.26 and 0.38 deg/km and the height error by factors of 9.0 and 13.3; on a Boreas-RT test drive (128-beam Velodyne) the height error falls by factors of 10.8 and 2.0. Four further scan-to-map pipelines follow the same drift law on KITTI. The route dependence of the drift-free value, about 0.01 deg, bounds the accuracy of a constant correction.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

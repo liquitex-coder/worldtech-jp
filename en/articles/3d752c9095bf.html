@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents — NewsMatome (EN)</title>
-<meta name="description" content="Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents — original-language edition. Japanese translation available.">
+<title>VerMem: Verifier-Guided Command-Level Credit Assignment for Unified Memory Management — NewsMatome (EN)</title>
+<meta name="description" content="VerMem: Verifier-Guided Command-Level Credit Assignment for Unified Memory Management — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/3d752c9095bf.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/3d752c9095bf.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/3d752c9095bf.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/3d752c9095bf.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents">
+<meta property="og:title" content="VerMem: Verifier-Guided Command-Level Credit Assignment for Unified Memory Management">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents",
- "inLanguage":"en","datePublished":"2026-08-06T07:00:00+09:00","dateModified":"2026-08-06T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"VerMem: Verifier-Guided Command-Level Credit Assignment for Unified Memory Management",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.03137","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/3d752c9095bf.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Verifiable Memory: Learning Unified Memory Management with Local and Global Verifiers for Large Language Model Agents</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/08/06</span></div>
+    <h1>VerMem: Verifier-Guided Command-Level Credit Assignment for Unified Memory Management</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/3d752c9095bf.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.03137" rel="nofollow noopener">https://arxiv.org/abs/2608.03137</a></span></div>
-  <div class="article-body"><p>arXiv:2608.03137v1 Announce Type: new 
-Abstract: Large language model (LLM) agents must retain reusable information, control a bounded active context, and recover earlier evidence during long-horizon interaction. Existing methods commonly optimize long-term memory (LTM) and short-term memory (STM) separately, while unified policies are often trained primarily with trajectory-level feedback, which provides weak credit for individual memory decisions. We present Verifiable Memory (VerMem), a framework that represents LTM, active context, and episodic history as distinct states and controls them with one memory operation policy. Seven atomic operations let the policy add, revise, or soft-delete LTM entries; retrieve LTM into the active context; filter or summarize the active context; and restore selected episodic fragments. VerMem is initialized by supervised fine-tuning and trained with a three-stage reinforcement-learning curriculum. The local verifier scores executable memory transitions, and a global verifier assesses evidence coherence and terminal-memory consistency after task completion. These scores are combined with programmatically computed task, evidence-recall, efficiency, and constraint signals through hierarchical credit assignment. The verifiers are used only during training. Across five benchmarks and two LLM backbones, VerMem achieves the best result on the vast majority of reported metrics and consistently outperforms strong memory baselines. Under controlled online-token budgets on three interactive benchmarks, it also achieves the strongest efficiency--performance frontier among the compared methods. Code is available at https://github.com/Sun-SYSU-24/VerMem.</p></div>
+  <div class="article-body"><p>arXiv:2608.03137v2 Announce Type: replace 
+Abstract: Long-horizon language model agents must preserve useful knowledge, manage bounded context, and recover earlier task evidence. In existing memory policies that broadcast trajectory-level advantages, the shared signal does not directly assess the semantic quality of individual commands. We introduce VerMem, a unified memory policy with verifier-guided, command-level credit assignment. The local branch evaluates executable memory transitions and normalizes their semantic scores using operation-specific statistics. The global branch normalizes composite feedback across candidate trajectories for the same task. Combining these advantages with direct constraint costs provides differentiated credit while retaining the task-level objective. The policy optimizes complete commands with equal command-level weight and coordinates versioned long-term memory, active context, and same-task history. Supervised initialization and staged reinforcement learning develop these capabilities. Both semantic verifiers provide training feedback and are disabled during evaluation. Experiments on question answering and interactive tasks show improved overall task performance, stronger results from the combined feedback branches, and better performance under constrained online-token budgets. Code is available at https://github.com/Sun-SYSU-24/VerMem.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

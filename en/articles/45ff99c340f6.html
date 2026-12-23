@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of Vision-Language Models — NewsMatome (EN)</title>
+<meta name="description" content="Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of Vision-Language Models — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/45ff99c340f6.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/45ff99c340f6.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/45ff99c340f6.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/45ff99c340f6.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of Vision-Language Models">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of Vision-Language Models",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32927","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/45ff99c340f6.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/45ff99c340f6.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Exposure-Gated Logit Standardization for Non-IID Test-Time Adaptation of Vision-Language Models</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/45ff99c340f6.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32927" rel="nofollow noopener">https://arxiv.org/abs/2612.32927</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32927v1 Announce Type: cross 
+Abstract: Online logit standardization (LAST) stabilizes test-time adaptation (TTA) by normalizing each class&#x27;s logits with an exponential moving average (EMA). It works well on supervised classifiers whose logits sit near zero. On vision-language models such as CLIP, however, it breaks down when test streams are non-i.i.d. We trace this failure to two causes. First, CLIP&#x27;s cosine-similarity logits are large and positive (about 21-29), so LAST&#x27;s (0,1) initialization leaves a large offset at startup. Second, when one class arrives in a burst, the moving average follows that class upward and suppresses it. Yet the model&#x27;s own softmax already shows how little background evidence such a batch holds. We propose Exposure-Gated Logit Standardization, which lets this evidence control the update. RA-LAST slows the update of a class when its background exposure is low and shrinks its statistics toward a global reference. PI-LAST also weights the batch moments by background exposure. We test both on four held-out datasets, two CLIP backbones, and five stream regimes. Across four ViT-B/16 benchmarks, PI-LAST improves accuracy over LAST by 7.79 percentage points under class bursts (alpha=0.05) and 16.14 points on long-tail streams. RA-LAST nearly matches the best i.i.d. accuracy. Both beat cumulative centering (NEO) after a mid-stream domain switch. Inside three gradient-based TTA methods, RA-LAST averages 51.40% and PI-LAST 50.74%, against 43.30% for LAST, 48.73% for a scale-matched LAST, and 47.20% for NEO. Both lead on 100-class CIFAR-100, while simple mean centering leads on 10-class EuroSAT.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

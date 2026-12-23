@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving — NewsMatome (EN)</title>
+<meta name="description" content="Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6f16eb4eb1a5.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/6f16eb4eb1a5.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/6f16eb4eb1a5.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/6f16eb4eb1a5.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.29390","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/6f16eb4eb1a5.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/6f16eb4eb1a5.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Prefix-Cache Thrashing: Stability Limits and Admission Control in LLM Agent Serving</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/6f16eb4eb1a5.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.29390" rel="nofollow noopener">https://arxiv.org/abs/2612.29390</a></span></div>
+  <div class="article-body"><p>arXiv:2612.29390v2 Announce Type: replace 
+Abstract: An LLM server can sustain a high arrival rate while agents reuse cached prefixes. Can it sustain that rate indefinitely? We study a queue with Poisson session arrivals, bounded turn counts, finite-mean tool waits, positive service costs and constant aggregate speed when busy. Under greedy first-come, first-served admission with least-recently-used eviction of private whole contexts, every feasible finite cache has the same stability boundary as a server that recomputes every prefix. Below it the system empties repeatedly. Above it, even without an injected burst, follow-up hits eventually cease almost surely and the backlog grows at least linearly. Cache size still matters over finite horizons. On an A100 at 2.5 times the cache-off reference rate, all five runs lost reuse within eight hours with a 300,000-token pool. With twice the space, all five matched runs retained reuse. We derive a sufficient stability bound for a session cap under processor sharing. In engine tests, caps preserved reuse but sometimes imposed long admission waits.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

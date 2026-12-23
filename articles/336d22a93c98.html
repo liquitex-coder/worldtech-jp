@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech — NewsMatome</title>
-<meta name="description" content="TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech（EN→JA 翻訳・出典付き）">
+<title>When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection — NewsMatome</title>
+<meta name="description" content="When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/336d22a93c98.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/336d22a93c98.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/336d22a93c98.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech">
-<meta property="og:description" content="TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection">
+<meta property="og:description" content="When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech",
- "inLanguage":"ja","datePublished":"2026-11-04T07:00:00+09:00","dateModified":"2026-11-04T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection",
+ "inLanguage":"ja","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.05631","url":"https://liquitex-coder.github.io/worldtech-jp/articles/336d22a93c98.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech</h1>
+      <h1>When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/11/04 07:00</span><span>· 更新 2026/11/04</span>
+        <span>公開 2026/12/23 07:00</span><span>· 更新 2026/12/23</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.05631" rel="nofollow noopener">TamilEOT: A Dataset and Model for Semantic End-of-Turn Detection in Tamil Telephone Speech</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.05631" rel="nofollow noopener">When Is a Tamil Speaker Done? Open Models, Data, and a Recipe for Low-Resource Semantic End-of-Turn Detection</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.05631v2 Announce Type: replace-cross 
-Abstract: A voice agent must decide, at each pause, whether the speaker has finished or is still thinking. Without a model of the language, systems fall back to a fixed silence timeout: too short, and the agent interrupts; too long, and every turn pays the full wait. We release TamilEOT, to our knowledge the first open dataset and detector for semantic end-of-turn detection in a South Indian language: 18,485 labelled turn boundaries from 116 real Tamil telephone conversations, two audio-only detectors built on Smart Turn v3&#x27;s architecture, and a turn-level companion set of 4,774 whole turns with their pause structure. On a held-out split of 4,168 clips from 30 unseen calls, accuracy rises from 70.30% zero-shot to 83.71% (8.7 MB) and 86.13% (21 MB); ROC-AUC rises from 0.751 to 0.921. Both run in under 150 ms single-threaded on a laptop CPU. We also report what building it cost. Our rule-derived negative-class labels scored 44.4% against a blind human pass, below chance, because the rule answered a different question than the model is asked; an audio-LLM labeller at 97.5% agreement replaced them for US$5.69. Of six training levers, only encoder capacity moved the result: three identical runs spanned 0.87 accuracy points, the floor below which nothing else here is a finding. Replaying labelled boundaries through the production VAD and streaming adapter costs a further 2.60 points, and 7.8% of boundaries never reach the model at all. Data, weights, code and every negative result are public.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.05631v2 Announce Type: replace-cross 
-Abstract: A voice agent must decide, at each pause, whether the speaker has finished or is still thinking. Without a model of the language, systems fall back to a fixed silence timeout: too short, and the agent interrupts; too long, and every turn pays the full wait. We release TamilEOT, to our knowledge the first open dataset and detector for semantic end-of-turn detection in a South Indian language: 18,485 labelled turn boundaries from 116 real Tamil telephone conversations, two audio-only detectors built on Smart Turn v3&#x27;s architecture, and a turn-level companion set of 4,774 whole turns with their pause structure. On a held-out split of 4,168 clips from 30 unseen calls, accuracy rises from 70.30% zero-shot to 83.71% (8.7 MB) and 86.13% (21 MB); ROC-AUC rises from 0.751 to 0.921. Both run in under 150 ms single-threaded on a laptop CPU. We also report what building it cost. Our rule-derived negative-class labels scored 44.4% against a blind human pass, below chance, because the rule answered a different question than the model is asked; an audio-LLM labeller at 97.5% agreement replaced them for US$5.69. Of six training levers, only encoder capacity moved the result: three identical runs spanned 0.87 accuracy points, the floor below which nothing else here is a finding. Replaying labelled boundaries through the production VAD and streaming adapter costs a further 2.60 points, and 7.8% of boundaries never reach the model at all. Data, weights, code and every negative result are public.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.05631v3 Announce Type: replace-cross 
+Abstract: Conversational speech systems must respond without interrupting unfinished thoughts or waiting unnecessarily, but silence alone cannot establish completion. Tamil speech resources rarely annotate this distinction. We introduce TamilEOT, to our knowledge the first open semantic end-of-turn dataset for a South Indian language, containing 18,485 labelled pause boundaries from 116 Tamil telephone conversations, with call-disjoint partitions and annotation provenance. A native-speaker audit shows that same-speaker continuation is an unreliable proxy for incompletion, motivating audio-based annotation. Compact Whisper-based classifiers achieve 83.71% and 86.13% accuracy on the released test labels, compared with 70.30% for zero-shot Smart Turn v3.2. Streaming replay evaluates both classification accuracy and voice activity detection coverage. A companion release preserves internal pauses in 4,774 turns. Together, these resources provide data, compact models and a construction recipe for studying conversational completion in Tamil and adapting semantic endpointing to low-resource settings.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.05631v3 Announce Type: replace-cross 
+Abstract: Conversational speech systems must respond without interrupting unfinished thoughts or waiting unnecessarily, but silence alone cannot establish completion. Tamil speech resources rarely annotate this distinction. We introduce TamilEOT, to our knowledge the first open semantic end-of-turn dataset for a South Indian language, containing 18,485 labelled pause boundaries from 116 Tamil telephone conversations, with call-disjoint partitions and annotation provenance. A native-speaker audit shows that same-speaker continuation is an unreliable proxy for incompletion, motivating audio-based annotation. Compact Whisper-based classifiers achieve 83.71% and 86.13% accuracy on the released test labels, compared with 70.30% for zero-shot Smart Turn v3.2. Streaming replay evaluates both classification accuracy and voice activity detection coverage. A companion release preserves internal pauses in 4,774 turns. Together, these resources provide data, compact models and a construction recipe for studying conversational completion in Tamil and adapting semantic endpointing to low-resource settings.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.05631v2 Announce Type: replace-cross 
-Abstract: A voice agent must decide, at each pause, whether the speaker has finished or is still thinking. Without a model of the language, systems fall back to a fixed silence timeout: too short, and the agent interrupts; too long, and every turn pays the full wait. We release TamilEOT, to our knowledge the first open dataset and detector for semantic end-of-turn detection in a South Indian language: 18,485 labelled turn boundaries from 116 real Tamil telephone conversations, two audio-only detectors built on Smart Turn v3&#x27;s architecture, and a turn-level companion set of 4,774 whole turns with their pause structure. On a held-out split of 4,168 clips from 30 unseen calls, accuracy rises from 70.30% zero-shot to 83.71% (8.7 MB) and 86.13% (21 MB); ROC-AUC rises from 0.751 to 0.921. Both run in under 150 ms single-threaded on a laptop CPU. We also report what building it cost. Our rule-derived negative-class labels scored 44.4% against a blind human pass, below chance, because the rule answered a different question than the model is asked; an audio-LLM labeller at 97.5% agreement replaced them for US$5.69. Of six training levers, only encoder capacity moved the result: three identical runs spanned 0.87 accuracy points, the floor below which nothing else here is a finding. Replaying labelled boundaries through the production VAD and streaming adapter costs a further 2.60 points, and 7.8% of boundaries never reach the model at all. Data, weights, code and every negative result are public.</p><a href="https://arxiv.org/abs/2609.05631" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.05631v3 Announce Type: replace-cross 
+Abstract: Conversational speech systems must respond without interrupting unfinished thoughts or waiting unnecessarily, but silence alone cannot establish completion. Tamil speech resources rarely annotate this distinction. We introduce TamilEOT, to our knowledge the first open semantic end-of-turn dataset for a South Indian language, containing 18,485 labelled pause boundaries from 116 Tamil telephone conversations, with call-disjoint partitions and annotation provenance. A native-speaker audit shows that same-speaker continuation is an unreliable proxy for incompletion, motivating audio-based annotation. Compact Whisper-based classifiers achieve 83.71% and 86.13% accuracy on the released test labels, compared with 70.30% for zero-shot Smart Turn v3.2. Streaming replay evaluates both classification accuracy and voice activity detection coverage. A companion release preserves internal pauses in 4,774 turns. Together, these resources provide data, compact models and a construction recipe for studying conversational completion in Tamil and adapting semantic endpointing to low-resource settings.</p><a href="https://arxiv.org/abs/2609.05631" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2609.05631" rel="nofollow noopener">https://arxiv.org/abs/2609.05631</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="5edce6250153.html"><div class="sim">関連</div><div class="info"><b>More Rules, Longer Lists? Benchmarking Self-Evolving Agents on a Hidden-Rule Curriculum</b><div class="m">AI</div></div></a><a class="r" href="f3d86479cf13.html"><div class="sim">関連</div><div class="info"><b>Beyond Plausible Prediction: Safety Sufficiency in Web World Models</b><div class="m">AI</div></div></a><a class="r" href="3996af2289fc.html"><div class="sim">関連</div><div class="info"><b>Circumventing the Computational Hardness of Computational Arbitrage</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="ab94c1a216f0.html"><div class="sim">関連</div><div class="info"><b>AI-resistance of materials science: the ch\^ateau fort in the AI era</b><div class="m">AI</div></div></a><a class="r" href="42c4d6c67bb7.html"><div class="sim">関連</div><div class="info"><b>Better Reviews, Busier Area Chairs: Why a Little Human Judgment Matters in AI-Assisted Review</b><div class="m">AI</div></div></a><a class="r" href="93c4d2c5cd69.html"><div class="sim">関連</div><div class="info"><b>DeskEval-Slides: A Production-Aligned, Fine-Grained Benchmark for AI Presentation Generation</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

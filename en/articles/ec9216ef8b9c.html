@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Rethinking Normalization Placement in Time Series Forecasting Transformers — NewsMatome (EN)</title>
+<meta name="description" content="Rethinking Normalization Placement in Time Series Forecasting Transformers — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ec9216ef8b9c.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/ec9216ef8b9c.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ec9216ef8b9c.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/ec9216ef8b9c.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Rethinking Normalization Placement in Time Series Forecasting Transformers">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Rethinking Normalization Placement in Time Series Forecasting Transformers",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.32268","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/ec9216ef8b9c.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/ec9216ef8b9c.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Rethinking Normalization Placement in Time Series Forecasting Transformers</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/ec9216ef8b9c.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.32268" rel="nofollow noopener">https://arxiv.org/abs/2612.32268</a></span></div>
+  <div class="article-body"><p>arXiv:2612.32268v1 Announce Type: new 
+Abstract: Placing the normalization in an encoder layer before the sublayers, which is the mainstream choice for stabilizing training in Transformers for natural language, has not been examined sufficiently in time series forecasting Transformers. The supporting analysis in natural language assumes a final normalization of the encoding result, which is hardly necessary in time series forecasting. We therefore compare the conventional Post-N with Pre-N-FN and Pre-N-NoFN, which place the normalization before the sublayers with and without the final normalization, respectively. We analyze the Cauchy-Schwarz-based estimates of the gradients at initialization with respect to the weight of the second linear transformation of the FFN in the last encoder layer ($W_{L,F2}$) and the weight of the output head ($W_{\mathrm{out}}$), and experiment on 10 cases consisting of three datasets and four models with different tokenizations and attention ranges, all in shallow (two-layer), few-channel, single-horizon, single-learning-rate-schedule settings. As a result, for both Pre-N-FN and Pre-N-NoFN, the epochs required to minimize the validation MSE are reduced compared with Post-N in at least 8 of the 10 cases, by 28.8% in median including the patience epochs for the latter, while the decrease in the improvement rate of RMSE over the naive forecast stays within 1 percentage point in most cases, even on held-out test samples. Moreover, both analytically and experimentally, Pre-N-FN has a larger gradient at initialization with respect to $W_{L,F2}$ and Pre-N-NoFN a smaller one with respect to $W_{\mathrm{out}}$. However, neither of the two gradients alone explains the faster convergence. Therefore, at least in these settings, the pre-placement of the normalization, especially Pre-N-NoFN, is promising in time series forecasting Transformers as a means of accelerating convergence rather than stabilizing training.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

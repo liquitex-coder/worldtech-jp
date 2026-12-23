@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Diffusion Language Models Are Natively Length-Aware — NewsMatome (EN)</title>
+<meta name="description" content="Diffusion Language Models Are Natively Length-Aware — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ad6d485881e2.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/ad6d485881e2.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/ad6d485881e2.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/ad6d485881e2.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Diffusion Language Models Are Natively Length-Aware">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Diffusion Language Models Are Natively Length-Aware",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2603.06123","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/ad6d485881e2.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/ad6d485881e2.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Diffusion Language Models Are Natively Length-Aware</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/ad6d485881e2.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2603.06123" rel="nofollow noopener">https://arxiv.org/abs/2603.06123</a></span></div>
+  <div class="article-body"><p>arXiv:2603.06123v2 Announce Type: replace-cross 
+Abstract: Diffusion Language Models (DLMs) operate over a fixed-length canvas for a predetermined number of denoising steps. This process does not adapt to the length of the response, so short responses (typical of chat tasks) waste compute on denoising &quot;empty&quot; end-of-sequence (EOS) tokens. Recent work reduces this padding tax by resizing the canvas during denoising according to how confidently the model predicts EOS. We show that DLMs trained with EOS-as-padding are natively length-aware. The optimal EOS probability at every position and noise level is the conditional CDF of the response length. A single forward pass on the fully masked canvas therefore recovers the prompt-conditional length distribution. We leverage this principle for more efficient decoding on three DLMs with SmartCrop, a minimal training-free decoder that reads the CDF once, crops the canvas at a target quantile, and then denoises the cropped window. Across four math and code benchmarks, the crop cuts per-sample time against a fixed 1024-token canvas by 1.4-6x when one token is committed per step and by 1.05-2.4x under confidence-threshold decoding. With confidence-threshold decoding, SmartCrop is the fastest method on all four benchmarks and shows no significant accuracy difference from DAEDAL and rho-EOS in 6 of 8 paired tests.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

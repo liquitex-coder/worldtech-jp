@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Degraded but Not Entirely Ineffective: PE-Based Deformable Graph Neural Networks — NewsMatome (EN)</title>
-<meta name="description" content="Degraded but Not Entirely Ineffective: PE-Based Deformable Graph Neural Networks — original-language edition. Japanese translation available.">
+<title>From Deformable Sampling to Positional Encoding-Based Spatial Aggregation in Graph Neural Networks — NewsMatome (EN)</title>
+<meta name="description" content="From Deformable Sampling to Positional Encoding-Based Spatial Aggregation in Graph Neural Networks — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/dd5003882b79.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/dd5003882b79.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/dd5003882b79.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/dd5003882b79.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Degraded but Not Entirely Ineffective: PE-Based Deformable Graph Neural Networks">
+<meta property="og:title" content="From Deformable Sampling to Positional Encoding-Based Spatial Aggregation in Graph Neural Networks">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Degraded but Not Entirely Ineffective: PE-Based Deformable Graph Neural Networks",
- "inLanguage":"en","datePublished":"2026-09-16T07:00:00+09:00","dateModified":"2026-09-16T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"From Deformable Sampling to Positional Encoding-Based Spatial Aggregation in Graph Neural Networks",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.13712","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/dd5003882b79.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Degraded but Not Entirely Ineffective: PE-Based Deformable Graph Neural Networks</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/09/16</span></div>
+    <h1>From Deformable Sampling to Positional Encoding-Based Spatial Aggregation in Graph Neural Networks</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/dd5003882b79.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2609.13712" rel="nofollow noopener">https://arxiv.org/abs/2609.13712</a></span></div>
-  <div class="article-body"><p>arXiv:2609.13712v1 Announce Type: new 
-Abstract: Many real-world scenarios can be represented using graph-structured data. However, traditional GNNs that transmit messages based on first-order neighbors have long faced several fundamental contradictions: increasing depth leads to over-smoothing, long-range dependencies cause over-compression, fixed neighborhoods restrict the receptive field, and on heterophilous graphs, topological neighbors become a source of noise. Although many works have addressed these issues individually, few mechanisms can simultaneously alleviate all of these challenges. To address the aforementioned problems, we propose a Position Encoding-Based Deformable Spatial Aggregation Module (PEBDSAM) that solves them all in one step. Specifically, we utilize a deformable mechanism in the position space to identify relevant nodes to supplement the original first-order neighbor information of GNNs, allowing traditional GNNs to adapt to heterophilous scenarios. Through diagnostic experiments, we obtained several major findings: current offsets fail to have any effect; subsequently, we analyzed the causes of offset failure and why model performance still improves even after offset failure, pointing out future research directions. Based on these diagnostic experiments, we streamlined the original PEBDSAM, resulting in a simplified version, which we call the Position Encoding-Based Spatial Aggregation Module (PEBSAM). In addition, we propose a PEBSAM-Speed to adapt to large datasets. Finally, we designed the module to be plug-and-play and applied it to GCN, GAT, GIN, and GraphSAGE, achieving desirable results on three homophilous datasets and six heterophilous graph datasets.</p></div>
+  <div class="article-body"><p>arXiv:2609.13712v2 Announce Type: replace 
+Abstract: Graph Neural Networks (GNNs) mainly aggregate information from local neighbors, which can limit their ability to capture useful non-local dependencies, especially in heterophilous graphs. To address this issue, we first introduce a Position Encoding-Based Deformable Spatial Aggregation Module (PEBDSAM), which learns query offsets in positional encoding (PE) space to adaptively select non-local neighbors. Experiments show that learned offsets improve node classification accuracy compared with independently trained zero-offset models. However, randomly shuffling learned offsets across nodes during inference does not consistently reduce accuracy. Moreover, training with random query perturbations also improves accuracy over a zero-offset baseline, even when inference uses zero offsets. These observations suggest that training-time query perturbations may account for part of the gains, while the independent contribution of node-adaptive offset learning remains unclear. In addition, hard nearest-neighbor selection provides no direct gradients for discrete changes in selected neighbors, and learning offsets increases model complexity. We therefore propose a simpler Position Encoding-Based Spatial Aggregation Module (PEBSAM), which retrieves and aggregates non-local neighbors directly in PE space without learning offsets. We also investigate how PE-based neighborhood quality and its complementarity with original graph neighborhoods relate to classification performance, and introduce PEBSAM-Speed for larger graphs. The module is evaluated with four representative GNN backbones on three homophilous and six heterophilous datasets, showing promising results, particularly on heterophilous graphs. Code is available at: https://github.com/1113wu/PE-Based-Defense.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

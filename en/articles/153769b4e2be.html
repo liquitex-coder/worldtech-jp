@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models — NewsMatome (EN)</title>
+<meta name="description" content="FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/153769b4e2be.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/153769b4e2be.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/153769b4e2be.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/153769b4e2be.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.33476","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/153769b4e2be.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/153769b4e2be.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>FisherQuant: Trajectory-Sensitive Low-Bit Quantization for Reasoning Models</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/153769b4e2be.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.33476" rel="nofollow noopener">https://arxiv.org/abs/2612.33476</a></span></div>
+  <div class="article-body"><p>arXiv:2612.33476v1 Announce Type: new 
+Abstract: When reasoning models are quantized to low bit-widths, long chains of thought can collapse even when overall weight error is small: tiny rounding errors on a handful of critical weights can redirect decisions at reasoning forks. Existing methods focus on local numerical error and cannot separate harmless perturbations from errors that steer reasoning trajectories off course. We propose FisherQuant (FQ), an offline, rotation-free quantization framework that requires neither answer labels nor long target-domain calibration traces. Sampling multiple short responses per easy prompt and observing which weight perturbations cause competing solutions to trade probability mass yields the prompt-centered trajectory Fisher sensitivity, identifying the weights that govern reasoning forks. Whereas fixed, uncompensated online rotations (such as RHT) smear large and ordinary weights together and degrade long-chain closure rates, we adjust block scales before packing according to trajectory sensitivity, prioritizing critical weights rather than rounding small sensitive weights to zero to accommodate isolated outliers. Across identical affine 3-bit grids with zero BF16 retention, FisherQuant improves AIME accuracy over unweighted MSE search by 28.1 percentage points on Qwen3-8B and 15.0 percentage points on Qwen3.5-35B-A3B, while shortening mean response length by about 18%. Under W4A4, adding our mixed-precision extension (FQ-H) to retain 2% of linear weights in BF16 based on trajectory sensitivity lifts coarse single-level MXFP4 by another 6.5 percentage points. In contrast, three-level HiFloat4 with fine nested scaling requires no mixed precision: pure 4-bit alignment alone restores cross-domain accuracy close to BF16.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

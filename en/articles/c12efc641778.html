@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>On the Limits of Support-Preserving Alignment and Bounded Filtering — NewsMatome (EN)</title>
-<meta name="description" content="On the Limits of Support-Preserving Alignment and Bounded Filtering — original-language edition. Japanese translation available.">
+<title>On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm — NewsMatome (EN)</title>
+<meta name="description" content="On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c12efc641778.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c12efc641778.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c12efc641778.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c12efc641778.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="On the Limits of Support-Preserving Alignment and Bounded Filtering">
+<meta property="og:title" content="On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"On the Limits of Support-Preserving Alignment and Bounded Filtering",
- "inLanguage":"en","datePublished":"2026-08-05T07:00:00+09:00","dateModified":"2026-08-05T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.18295","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c12efc641778.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>On the Limits of Support-Preserving Alignment and Bounded Filtering</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/08/05</span></div>
+    <h1>On the Limits of Bounded Filtering: What Ranking and Refusal Each Remove from Jailbreak Harm</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c12efc641778.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.18295" rel="nofollow noopener">https://arxiv.org/abs/2607.18295</a></span></div>
-  <div class="article-body"><p>arXiv:2607.18295v2 Announce Type: replace 
-Abstract: We study whether alignment schemes that reshape a base model&#x27;s output distribution, combined with bounded safety filters, can drive the probability of harmful behavior to zero in modern large language models. Recent research suggests that harmful behaviors can persist under preference-based alignment and that external filtering can be computationally hard in the worst case, but it remains unclear whether practical alignment pipelines that largely preserve internal representations can eliminate harmful behavior entirely rather than merely suppressing its most visible forms. We formalize this setting using support-preserving alignment operators together with bounded filtering algorithms under black-box, white-box, and statistical-query access, and analyze their ability to approximate an ideal eliminator that removes all harmful mass. Building on this framework, we provide computational and information-theoretic arguments indicating that, under these constraints, bounded filtering may fail to eliminate all harmful outputs supported by the base model&#x27;s distribution. To evaluate these limits empirically, we analyze a range of state-of-the-art open-weight and hosted LLMs accessed via OpenRouter under bounded black-box, white-box, and statistical-query filters on adversarial prompts drawn from curated cybersecurity scenarios and PKU-SafeRLHF. Across models, filter classes, and query budgets, the estimated harmful-output rate decreases with additional filtering compute but consistently plateaus above zero, suggesting a persistent empirical harm floor.</p></div>
+  <div class="article-body"><p>arXiv:2607.18295v3 Announce Type: replace 
+Abstract: Jailbreak guardrails are compared by a single attack success rate at one level of effort. Yet a guardrail can spend more: sample several responses and return the one it trusts most. We ask whether a larger budget buys more safety. We treat the harmful rate as a function of the budget, from 1 to 64, and split a guardrail&#x27;s effect into ranking, returning a safer candidate than a random one, and refusing, returning no response. Refusals are capped by how many benign users may be turned away, so ranking is where a larger budget should help. We prove that the curve converges to a floor and estimate it from one sample pool. Surprisingly, although Llama Guard 3 is reported to detect unsafe content with an F1 of 0.90-0.94, its ranking is nearly uninformative against multi-turn attacks. On three of four widely used open-weight models, returning the lowest-risk of 64 candidates removes under five points of harm from ceilings of 68-84%. Almost all reduction comes from refusing, and WildGuard behaves alike. In 43-58% of these dialogues every sampled reply is harmful, and where safe replies exist the guardrail barely tells them apart (within-pool AUROC 0.51-0.55). A second benchmark, MultiBreak, shows the same pattern. Therefore, based on our theoretical and empirical findings, we argue that lowering multi-turn harm needs a guardrail that tells harmful replies from harmless ones, not a larger budget.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

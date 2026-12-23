@@ -17,7 +17,7 @@
 
 <script type="application/ld+json">
 {"@context":"https://schema.org","@type":"NewsArticle","headline":"Examining the robustness of Physics-Informed Neural Networks to noise for Inverse Problems",
- "inLanguage":"en","datePublished":"2026-09-01T07:00:00+09:00","dateModified":"2026-09-01T07:00:00+09:00",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2509.20191","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/4ff2d5dfb527.html"}
@@ -35,13 +35,12 @@
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
     <h1>Examining the robustness of Physics-Informed Neural Networks to noise for Inverse Problems</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/09/01</span></div>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/4ff2d5dfb527.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2509.20191" rel="nofollow noopener">https://arxiv.org/abs/2509.20191</a></span></div>
-  <div class="article-body"><p>arXiv:2509.20191v2 Announce Type: replace-cross 
-Abstract: Approximating solutions to partial differential equations (PDEs) is fundamental for the modeling of dynamical systems in science and engineering. Physics-informed neural networks (PINNs) are a recent machine learning-based approach, for which many properties and limitations remain unknown.
-  PINNs are widely accepted as less computationally efficient and accurate than traditional methods for solving PDEs, such as the finite element method. However, PINNs are commonly claimed to show promise in solving inverse problems and handling noisy or incomplete data. We compare the performance of PINNs in solving inverse problems with that of a traditional approach using the finite element method combined with a numerical optimizer. The models are tested on viscosity identification in 1D Burgers&#x27; equation and in 2D/3D Taylor-Green Vortex, in all cases with additive Gaussian noise applied to training and validation data.
-  We find that while PINNs may require less human effort and specialized knowledge, they are outperformed by the traditional approach. For example, for 2D Taylor-Green Vortex with {\sigma}=1 noise, the baseline has a mean prediction RMSE of 0.0013 compared to 0.01 for the best PINN variation. However, PINNs scale better than the baseline with the computational complexity of the problem. We identify failures during training to be addressed if the PINN performance on noisy inverse problems is to become more competitive.</p></div>
+  <div class="article-body"><p>arXiv:2509.20191v3 Announce Type: replace-cross 
+Abstract: While physics-informed neural networks (PINNs) often underperform traditional methods in solving forward PDE problems, they have shown promise for inverse problems involving noisy or incomplete observations. The robustness of PINNs in recovering unknown physical parameters remains insufficiently understood. We investigate the performance of PINNs in viscosity identification for 1D Burgers&#x27; equation and the 2D/3D Taylor-Green Vortex, in all cases with additive Gaussian noise applied to training and validation data. We compare the performance of PINNs with a general-purpose, conventional approach combining the finite element method (FEM) with a numerical optimizer. The parameters estimated by PINNs are also evaluated using the same FEM solver to help distinguish the parameter identification error from the error arising from the approximation of the solution (PINN/FEM).
+  Although the computational requirements vary across the considered problems, we find that FEM-based optimization generally outperforms PINNs. For example, for 2D Taylor-Green vortex with a signal-to-noise ratio (SNR) of $-9.40$ dB, the FEM-based optimizer has a mean prediction RMSE of $0.0013$ compared to $0.0053$ for the best PINN-based approach (PINN/FEM). Furthermore, we observe that in the 1D and 2D experiments, PINNs may identify the unknown parameter accurately early in training, even with substantial noise added to the training data, before subsequently drifting away from the true viscosity of the problem. This deterioration can be accompanied by increasing physics loss. We also find that selecting the final model based on the validation set prediction loss does not consistently identify the best parameter estimates. Our findings highlight challenges in parameter recovery, physics enforcement and model selection that must be addressed for PINNs to become reliable tools for noisy inverse problems.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

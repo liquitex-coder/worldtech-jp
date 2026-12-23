@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Multilayer Perceptrons Lose Plasticity: Units Sink Deeper as Preactivation Spread Grows Across Tasks — NewsMatome (EN)</title>
+<meta name="description" content="How Multilayer Perceptrons Lose Plasticity: Units Sink Deeper as Preactivation Spread Grows Across Tasks — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/193919393ab5.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/193919393ab5.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/193919393ab5.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/193919393ab5.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Multilayer Perceptrons Lose Plasticity: Units Sink Deeper as Preactivation Spread Grows Across Tasks">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"How Multilayer Perceptrons Lose Plasticity: Units Sink Deeper as Preactivation Spread Grows Across Tasks",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2611.40882","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/193919393ab5.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/193919393ab5.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>How Multilayer Perceptrons Lose Plasticity: Units Sink Deeper as Preactivation Spread Grows Across Tasks</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/193919393ab5.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2611.40882" rel="nofollow noopener">https://arxiv.org/abs/2611.40882</a></span></div>
+  <div class="article-body"><p>arXiv:2611.40882v3 Announce Type: replace 
+Abstract: How do multilayer perceptrons lose plasticity? We trained MLPs without normalization layers using Adam, repeatedly assigning new random labels to the same images. At a switch, confidence in the old labels can favor shrinking hidden outputs. A unit sinks when its mean preactivation falls relative to its spread, the standard deviation across inputs. We propose two ways growing spread can deepen sinking. First, together with larger output-weight norms, it can strengthen the push per active input. For ReLU near uniform predictions at fixed mean-to-spread ratio, a Gaussian approximation makes a unit&#x27;s own contribution proportional to norm times spread. A one-unit model relates this push to the number of inputs still active at the trough. In ReLU and leaky ReLU networks with one hidden layer, restoring the product at each switch stopped the decline in this count. Restoring the norm alone did not. Second, growing spread can weaken the push-back from inactive inputs. With fixed nonnegative inputs, a ReLU unit&#x27;s own output cannot raise its mean preactivation. For ELU, SiLU and GELU, widening the spread seen by the activation at a fixed initial mean-to-spread ratio reduced cancellation of the push and lowered subsequent trough counts. Deeper sinking can expose more inputs to small derivatives, weakening both incoming-weight gradients and hidden outputs&#x27; response to preactivation changes. Restoring early derivative patterns with weights and predictions unchanged at the swap raised next-task online accuracy in seven random-label MLP settings and one real-label setting. The reverse swap lowered it. To curb sinking we tested centering with bias suppression and designed kunekune, an activation that pushes back at shallow depth as spread grows. On random-label CIFAR (two hidden layers, 400 passes per task), late online accuracy was 0.96-0.99 for kunekune and 0.10-0.11 for ReLU and ELU.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

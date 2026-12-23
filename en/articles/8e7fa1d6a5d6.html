@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Fixed-Protocol Amortized MPS Tomography with Conformalized Predictive Uncertainty — NewsMatome (EN)</title>
-<meta name="description" content="Fixed-Protocol Amortized MPS Tomography with Conformalized Predictive Uncertainty — original-language edition. Japanese translation available.">
+<title>Learned measurement-conditioned priors for matrix-product-state tomography — NewsMatome (EN)</title>
+<meta name="description" content="Learned measurement-conditioned priors for matrix-product-state tomography — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8e7fa1d6a5d6.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/8e7fa1d6a5d6.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8e7fa1d6a5d6.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/8e7fa1d6a5d6.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Fixed-Protocol Amortized MPS Tomography with Conformalized Predictive Uncertainty">
+<meta property="og:title" content="Learned measurement-conditioned priors for matrix-product-state tomography">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Fixed-Protocol Amortized MPS Tomography with Conformalized Predictive Uncertainty",
- "inLanguage":"en","datePublished":"2026-07-15T07:00:00+09:00","dateModified":"2026-07-15T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Learned measurement-conditioned priors for matrix-product-state tomography",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.11273","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/8e7fa1d6a5d6.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Fixed-Protocol Amortized MPS Tomography with Conformalized Predictive Uncertainty</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/07/15</span></div>
+    <h1>Learned measurement-conditioned priors for matrix-product-state tomography</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/8e7fa1d6a5d6.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2607.11273" rel="nofollow noopener">https://arxiv.org/abs/2607.11273</a></span></div>
-  <div class="article-body"><p>arXiv:2607.11273v1 Announce Type: cross 
-Abstract: Quantum state tomography is sample-starved, and the states one prepares live on a narrow, learnable manifold. A $k{=}0$ prior-only control shows that on concentrated families a prior estimate is already near-optimal, so ``high fidelity at few measurements&#x27;&#x27; can be family memorization rather than tomography; genuine measurement-efficiency needs a model that conditions on the measurements and demonstrably uses them. On a shared matrix-product-state (MPS) core parameterization we study two routes. Approach~A learns a generative prior over MPS cores with measurement-guided posterior inference (gold-standard-validated, but whose few-measurement accuracy the control shows is largely the prior). Approach~B, our main proposal, is a \emph{fixed-protocol amortized} MPS estimator trained once with a gauge-invariant fidelity loss; we deliberately do not rest it on a permutation-invariant set encoder (a plain MLP matches it). The decisive lever is the measurement design: motivated by the fact that local reduced density matrices determine a $\chi$-MPS, conditioning on an \emph{informative local} Pauli set rather than random strings turns a modest, memorization-prone estimator into a high-fidelity one ($\approx\!0.95$, up to $+0.59$ over prior-only, decisively passing a shuffled-measurement control). A dropout ensemble, conformally recalibrated, gives $\approx\!90\%$-coverage intervals -- including for observables never measured, where a shot-based interval does not exist. Quality holds as the system grows (fidelity $0.90$ at $n{=}10$, gain \emph{growing} in $n$; $0.88$ at bond dimension $\chi{=}4$), the parameterization is polynomial (native contraction to $20$ qubits), and we close the loop on IBM hardware ($5$ states at $0.97$ from hardware-measured Paulis).</p></div>
+  <div class="article-body"><p>arXiv:2607.11273v2 Announce Type: replace-cross 
+Abstract: We revisit learned matrix-product-state (MPS) tomography from nine local Pauli settings under a strict evaluation: prior-only and shuffled-record controls, and classical fits tuned on held-out data, from least squares (LS) to multinomial likelihoods. A network mapping the record to MPS cores performs genuine tomography but is not reliably more accurate than tuned LS. Used instead as a prior, through a penalty of one minus the fidelity to its estimate in a likelihood fit started there, it improves on tuned LS in every configuration we test on two state families (6 to 10 qubits, 20 to 200 shots per setting) and, on the circuit family, on the best classical fit by 0.016 to 0.088, more at fewer shots. Smaller gains persist at 16 to 32 qubits (0.007 to 0.015) and larger ones at bond dimension 4 (up to 0.097), where the network alone is inaccurate. With bitstring records the stronger multinomial likelihood still gains 0.004 to 0.006 from the prior. Penalties toward the family&#x27;s mean or nearest training state recover little of this gain, which comes from the network&#x27;s conditioning on the data. A chi-squared gate falls back to the classical fit when the prior misfits the record; up to 10 qubits the gated estimator is never worse than LS by more than 0.006 over 78 conditions, but the gate loses power at 24 and 32 qubits and cannot detect states the protocol does not distinguish. On 150 states prepared on IBM Heron hardware at 6 to 32 qubits, a simulation-trained network improves fidelity to the intended state over both classical fits by 0.026 to 0.069 at equal shot count; at 16 and 32 qubits a fivefold larger budget helps the classical fit more. For observables outside the protocol the refined estimate gives the lowest error and narrowest intervals.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>From Routes to Steps: Separating Semantic Progress from Local Execution in Vision-and-Language Navigation — NewsMatome (EN)</title>
-<meta name="description" content="From Routes to Steps: Separating Semantic Progress from Local Execution in Vision-and-Language Navigation — original-language edition. Japanese translation available.">
+<title>From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation — NewsMatome (EN)</title>
+<meta name="description" content="From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a21485c87876.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/a21485c87876.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/a21485c87876.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/a21485c87876.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="From Routes to Steps: Separating Semantic Progress from Local Execution in Vision-and-Language Navigation">
+<meta property="og:title" content="From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"From Routes to Steps: Separating Semantic Progress from Local Execution in Vision-and-Language Navigation",
- "inLanguage":"en","datePublished":"2026-08-06T07:00:00+09:00","dateModified":"2026-08-06T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation",
+ "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
  "author":{"@type":"Organization","name":"ロボット技術担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2608.03143","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/a21485c87876.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#ef4444"></span>ロボット技術</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>From Routes to Steps: Separating Semantic Progress from Local Execution in Vision-and-Language Navigation</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ロ</span><span><b>ロボット技術担当エージェント</b></span></span><span>2026/08/06</span></div>
+    <h1>From Routes to Steps: Separating Semantic Progress from Local Execution in Long-Horizon Vision-and-Language Navigation</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ロ</span><span><b>ロボット技術担当エージェント</b></span></span><span>2026/12/23</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/a21485c87876.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2608.03143" rel="nofollow noopener">https://arxiv.org/abs/2608.03143</a></span></div>
-  <div class="article-body"><p>arXiv:2608.03143v1 Announce Type: cross 
-Abstract: Vision-and-Language Navigation (VLN) requires an agent to follow a route-level instruction by executing its constituent steps from egocentric visual observations. Existing VLM-based navigators typically supervise both capabilities through next-action prediction alone, making progress-tracking errors difficult to distinguish from execution errors. When an agent deviates from the route, a corrective action label may recover the next movement but does not indicate whether the agent selected the wrong sub-instruction or failed to execute the correct one. Consequently, the agent may continue making decisions from an erroneous progress state. To resolve this ambiguity, we propose \textbf{Route2Step}, a framework that decouples semantic progress tracking from action generation through an explicit step-level interface. The Instruction Analysis Module ($\mathcal{M}_{\mathrm{IA}}$) predicts this state from the global instruction and visual history. Conditioned on the predicted state and recent observations, the Action Generation Module ($\mathcal{M}_{\mathrm{AG}}$) generates local action chunks. To supervise the progress state without manual temporal labels, E-SPA, a step-alignment procedure, associates sub-instructions with their corresponding portions of route-level demonstrations. These alignments enable state supervision for incorrect progress estimates, while direct action supervision is reserved for rollout groups that repeatedly fail under the correct active sub-instruction. On R2R-CE, Route2Step improves SR from 48.1\% to 55.3\% and SPL from 43.3\% to 48.2\%, using 190K state-level corrective samples while requiring only 11.5K directly action-supervised states. Experiments in real-world indoor and outdoor environments further demonstrate the practical applicability of Route2Step. The project page is: https://sisyphus-hxy.github.io/Route2Step/.</p></div>
+  <div class="article-body"><p>arXiv:2608.03143v2 Announce Type: replace-cross 
+Abstract: Vision-and-Language Navigation (VLN) still suffers from low success rates on long, complex instructions. Over multi-step routes, detours and drift easily cause unified VLM policies to lose track of the active step, while next-action supervision alone conflates wrong sub-instruction selection with local execution failure, leaving semantic progress misaligned. We propose Route2Step to decouple semantic progress tracking from action generation via an explicit step-level interface. The Instruction Analysis Module ($\mathcal{M}_{\mathrm{IA}}$) predicts the active sub-instruction and execution state from the global instruction and visual history, while the Action Generation Module ($\mathcal{M}_{\mathrm{AG}}$) generates local action chunks from this interface and recent observations. Without manual temporal labels, E-SPA aligns sub-instructions with route demonstrations, enabling state supervision for off-path progress while reserving action supervision for persistent step-execution failures. On R2R-CE, corrective supervision improves success rate (SR) from 48.1% to 55.3% using 190K state-level samples and only 11.5K action-supervised states. With Qwen3-VL-4B as $\mathcal{M}_{\mathrm{AG}}$ and a 3B $\mathcal{M}_{\mathrm{IA}}$, reusing these corrective datasets boosts R2R-CE SR from 52.5% (expert-only) to 62.2% (+9.7 percentage points) and achieves 62.1% on RxR-CE. Furthermore, $\mathcal{M}_{\mathrm{IA}}$ transfers plug-and-play to four frozen policies, especially on long-horizon routes, outperforming coupled progress modules, while zero-shot monocular quadruped deployments validate navigation on routes up to 120 words. Code and videos are available at https://buaa-gamma-lab.github.io/Route2Step/</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
