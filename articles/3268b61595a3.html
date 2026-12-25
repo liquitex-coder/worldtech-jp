@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras — NewsMatome</title>
-<meta name="description" content="Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras（EN→JA 翻訳・出典付き）">
+<title>Approximate Scaled Idempotence in Transformer OV Matrices — NewsMatome</title>
+<meta name="description" content="Approximate Scaled Idempotence in Transformer OV Matrices（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/3268b61595a3.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/3268b61595a3.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/3268b61595a3.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras">
-<meta property="og:description" content="Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="Approximate Scaled Idempotence in Transformer OV Matrices">
+<meta property="og:description" content="Approximate Scaled Idempotence in Transformer OV Matrices（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras",
- "inLanguage":"ja","datePublished":"2026-09-03T07:00:00+09:00","dateModified":"2026-09-03T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Approximate Scaled Idempotence in Transformer OV Matrices",
+ "inLanguage":"ja","datePublished":"2026-12-25T07:00:00+09:00","dateModified":"2026-12-25T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.01129","url":"https://liquitex-coder.github.io/worldtech-jp/articles/3268b61595a3.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Approximate Scaled Idempotence in Transformer OV Matrices</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras</h1>
+      <h1>Approximate Scaled Idempotence in Transformer OV Matrices</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/09/03 07:00</span><span>· 更新 2026/09/03</span>
+        <span>公開 2026/12/25 07:00</span><span>· 更新 2026/12/25</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.01129" rel="nofollow noopener">Scaled Idempotence in Transformer Attention: Paired OV Geometry and Shared-Value Algebras</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2609.01129" rel="nofollow noopener">Approximate Scaled Idempotence in Transformer OV Matrices</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.01129v1 Announce Type: new 
-Abstract: We identify a recurrent algebraic regularity in Transformer attention: a sparse subset of effective OV operators $T=OV^\top$ nearly closes under composition, $T^2\approx\alpha T$. Across six pretrained endpoints spanning 2.8B--235B parameters, 3.98--8.00% of heads reach squared closure alignment $\mathcal{P}\geq0.9$, while no matched within-layer O/V mismatch does. An exact principal-coordinate factorization, $T=Q_OKQ_V^\top$ and $T^2=Q_O(KDK)Q_V^\top$, separates within-support transport from read--write return geometry. Across all 7,304 heads in nine MHA/GQA models, scrambling only the orientation of $K$ while preserving singular values, norms, factor spans, and principal angles reduces median closure from 0.336 to $1.04\times10^{-4}$; trained orientation wins for 98.64% of heads and in every layer. Constructive searches show that high closure is feasible in every surveyed layer, but usually not attained. Retrospective trajectories in three independently trained lineages further separate broadly available capacity from the orientations attained by final strong heads. Under exact value sharing, headwise closure extends to a right-action algebra, $T_iT_j=\alpha_jT_i$. Seven-model experiments verify the approximate law and reveal distinct oblique projections with a shared value-defined kernel. These results characterize scaled idempotence as a sparse trained orientation within broadly available geometric capacity and show how value sharing extends a headwise relation into a local operator algebra.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.01129v1 Announce Type: new 
-Abstract: We identify a recurrent algebraic regularity in Transformer attention: a sparse subset of effective OV operators $T=OV^\top$ nearly closes under composition, $T^2\approx\alpha T$. Across six pretrained endpoints spanning 2.8B--235B parameters, 3.98--8.00% of heads reach squared closure alignment $\mathcal{P}\geq0.9$, while no matched within-layer O/V mismatch does. An exact principal-coordinate factorization, $T=Q_OKQ_V^\top$ and $T^2=Q_O(KDK)Q_V^\top$, separates within-support transport from read--write return geometry. Across all 7,304 heads in nine MHA/GQA models, scrambling only the orientation of $K$ while preserving singular values, norms, factor spans, and principal angles reduces median closure from 0.336 to $1.04\times10^{-4}$; trained orientation wins for 98.64% of heads and in every layer. Constructive searches show that high closure is feasible in every surveyed layer, but usually not attained. Retrospective trajectories in three independently trained lineages further separate broadly available capacity from the orientations attained by final strong heads. Under exact value sharing, headwise closure extends to a right-action algebra, $T_iT_j=\alpha_jT_i$. Seven-model experiments verify the approximate law and reveal distinct oblique projections with a shared value-defined kernel. These results characterize scaled idempotence as a sparse trained orientation within broadly available geometric capacity and show how value sharing extends a headwise relation into a local operator algebra.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2609.01129v2 Announce Type: replace 
+Abstract: For some Transformer attention heads, applying the output--value map $T$ twice gives approximately a scalar multiple of applying it once ($T^2\approx\alpha T$). Across seven checkpoints, 262 of 4,526 heads have a squared Frobenius cosine of at least 0.9 between $T^2$ and $T$. We derive the nearest map in an algebra with the same value subspace and simultaneously edit all selected heads in each of four language models. On WikiText-2, the mean Kullback--Leibler divergence from the original next-token distribution is 1.18--2.21 times that of matched random edits. Reversing the edit also increases divergence relative to the random controls. These results identify a sensitive direction without establishing a functional preference for exact scaled idempotence. In two Qwen3 models, reusing value weights improves low-rank approximations of the selected heads, with little benefit when heads are chosen for low reconstruction error.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2609.01129v2 Announce Type: replace 
+Abstract: For some Transformer attention heads, applying the output--value map $T$ twice gives approximately a scalar multiple of applying it once ($T^2\approx\alpha T$). Across seven checkpoints, 262 of 4,526 heads have a squared Frobenius cosine of at least 0.9 between $T^2$ and $T$. We derive the nearest map in an algebra with the same value subspace and simultaneously edit all selected heads in each of four language models. On WikiText-2, the mean Kullback--Leibler divergence from the original next-token distribution is 1.18--2.21 times that of matched random edits. Reversing the edit also increases divergence relative to the random controls. These results identify a sensitive direction without establishing a functional preference for exact scaled idempotence. In two Qwen3 models, reusing value weights improves low-rank approximations of the selected heads, with little benefit when heads are chosen for low reconstruction error.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.01129v1 Announce Type: new 
-Abstract: We identify a recurrent algebraic regularity in Transformer attention: a sparse subset of effective OV operators $T=OV^\top$ nearly closes under composition, $T^2\approx\alpha T$. Across six pretrained endpoints spanning 2.8B--235B parameters, 3.98--8.00% of heads reach squared closure alignment $\mathcal{P}\geq0.9$, while no matched within-layer O/V mismatch does. An exact principal-coordinate factorization, $T=Q_OKQ_V^\top$ and $T^2=Q_O(KDK)Q_V^\top$, separates within-support transport from read--write return geometry. Across all 7,304 heads in nine MHA/GQA models, scrambling only the orientation of $K$ while preserving singular values, norms, factor spans, and principal angles reduces median closure from 0.336 to $1.04\times10^{-4}$; trained orientation wins for 98.64% of heads and in every layer. Constructive searches show that high closure is feasible in every surveyed layer, but usually not attained. Retrospective trajectories in three independently trained lineages further separate broadly available capacity from the orientations attained by final strong heads. Under exact value sharing, headwise closure extends to a right-action algebra, $T_iT_j=\alpha_jT_i$. Seven-model experiments verify the approximate law and reveal distinct oblique projections with a shared value-defined kernel. These results characterize scaled idempotence as a sparse trained orientation within broadly available geometric capacity and show how value sharing extends a headwise relation into a local operator algebra.</p><a href="https://arxiv.org/abs/2609.01129" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2609.01129v2 Announce Type: replace 
+Abstract: For some Transformer attention heads, applying the output--value map $T$ twice gives approximately a scalar multiple of applying it once ($T^2\approx\alpha T$). Across seven checkpoints, 262 of 4,526 heads have a squared Frobenius cosine of at least 0.9 between $T^2$ and $T$. We derive the nearest map in an algebra with the same value subspace and simultaneously edit all selected heads in each of four language models. On WikiText-2, the mean Kullback--Leibler divergence from the original next-token distribution is 1.18--2.21 times that of matched random edits. Reversing the edit also increases divergence relative to the random controls. These results identify a sensitive direction without establishing a functional preference for exact scaled idempotence. In two Qwen3 models, reusing value weights improves low-rank approximations of the selected heads, with little benefit when heads are chosen for low reconstruction error.</p><a href="https://arxiv.org/abs/2609.01129" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2609.01129" rel="nofollow noopener">https://arxiv.org/abs/2609.01129</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="98deee859b1d.html"><div class="sim">関連</div><div class="info"><b>HyperWorld: Hypergraph-Structured State Serialization Improves Learned Textual World Models</b><div class="m">AI</div></div></a><a class="r" href="83711c63bda9.html"><div class="sim">関連</div><div class="info"><b>I-CARE: Analysis of interference-related phenomena in a controllable, diverse and representative unlearning setting for text-to-image models</b><div class="m">AI</div></div></a><a class="r" href="dd5260340c29.html"><div class="sim">関連</div><div class="info"><b>Discrete-Time MDP Modeling for Multi-Item Capacitated Lot Sizing with Stochastic Demand Timing</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="56a54f129a9d.html"><div class="sim">関連</div><div class="info"><b>NavInOne: Joint Capability Learning for Sequential Multi-Object Navigation</b><div class="m">ロボット技術</div></div></a><a class="r" href="ef7d8da0198f.html"><div class="sim">関連</div><div class="info"><b>Multimodal Context Understanding for Safe and Adaptive Autonomous Decision-Making</b><div class="m">ロボット技術</div></div></a><a class="r" href="6d133b323eb0.html"><div class="sim">関連</div><div class="info"><b>Spectral Latent World Models for Cadence-Flexible Planning</b><div class="m">ロボット技術</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

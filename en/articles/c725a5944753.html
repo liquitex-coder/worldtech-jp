@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations — NewsMatome (EN)</title>
+<meta name="description" content="Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c725a5944753.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c725a5944753.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/c725a5944753.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c725a5944753.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations",
+ "inLanguage":"en","datePublished":"2026-12-25T07:00:00+09:00","dateModified":"2026-12-25T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.38926","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/c725a5944753.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/c725a5944753.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Profiling Batch-1 Serving for a Frozen 552B Sparse MoE: Bandwidth Walls, Routed-Expert Orthogonality, and Geometry-Aware Approximations</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/25</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/c725a5944753.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.38926" rel="nofollow noopener">https://arxiv.org/abs/2612.38926</a></span></div>
+  <div class="article-body"><p>arXiv:2612.38926v1 Announce Type: new 
+Abstract: Serving a frozen 552B sparse Mixture-of-Experts (MoE) model at batch size 1 with cold prompts and strict tail guarantees (slowest 5% of 1s windows, p05) exposes bottlenecks hidden by aggregate benchmarks. On a dual-socket DDR4 host (448 GiB RAM; 107.6 GB/s measured single-node, 145.5 GB/s theoretical dual-socket) with two Tesla P40 GPUs (48 GB VRAM) and a 1 GbE TCP external-table server, we run a pre-registered falsification campaign under 0 bit-diff gates, same-day ABBA timing, and 13-gram-deduplicated evaluation sets.
+  We establish three empirical facts. First, after cutting external-table latency from 129.7 to 0.685 ms/token via batched TCP (lifting p05 decode from 3.95 to 11.49 tok/s at 0 bit-diff), exact batch-1 MoE serving hits a memory-bandwidth wall: oracle 8-token speculative verification saturates at 16.0-16.5 tok/s (13.275 GB/step at 107.6 GB/s), and 128-token prefill takes 10.07-10.29 s (routed 5.58 s, attention 4.04 s). Parallelizing the indexer with O(1) epoch membership yields a 14.5-16.3x speedup at 0 bit-diff (14.5-15.3x without gate fusion), while BF16 gate fusion regresses GPU wait by +53%.
+  Second, zero-read linear surrogates fail: neither shared-expert activations (R=0.909-0.966) nor all 384 router logits (R=0.887-0.960) recover &gt;11% of routed-sum variance at layers 20 and 32, and pruned causal circuits underperform equal-read baselines while exposing late-body dominance at layer 36 (12/12 vs. 0/12 under swapped injection).
+  Third, structured approximations succeed: restoring compressed long-range state reaches code KL 0.0486 (125/128 top-1), a LogSumExp gradient surface cuts layer-20 time by 15.1-28.5% (code top-1 99.22%, +1 hit; Japanese -6 hits), and a 4-layer causal core with one 128-strided head breaks the 509-token barrier at 0.9625 ms/token (dummy weights, core only; p05 1,043 tok/s). All code, raw logs, and negative results are public.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

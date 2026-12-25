@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>RefractLoop: Decoupling Write Boundaries from Read Depth for Memory-Preserving Hierarchical Recursion — NewsMatome (EN)</title>
+<meta name="description" content="RefractLoop: Decoupling Write Boundaries from Read Depth for Memory-Preserving Hierarchical Recursion — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9f30098711b1.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/9f30098711b1.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9f30098711b1.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/9f30098711b1.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="RefractLoop: Decoupling Write Boundaries from Read Depth for Memory-Preserving Hierarchical Recursion">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"RefractLoop: Decoupling Write Boundaries from Read Depth for Memory-Preserving Hierarchical Recursion",
+ "inLanguage":"en","datePublished":"2026-12-25T07:00:00+09:00","dateModified":"2026-12-25T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.38938","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/9f30098711b1.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/9f30098711b1.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>RefractLoop: Decoupling Write Boundaries from Read Depth for Memory-Preserving Hierarchical Recursion</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/25</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/9f30098711b1.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.38938" rel="nofollow noopener">https://arxiv.org/abs/2612.38938</a></span></div>
+  <div class="article-body"><p>arXiv:2612.38938v1 Announce Type: new 
+Abstract: Adaptive-depth recursive Transformers allocate token-level compute, but early halting at position t degrades key-value (KV) states read by future tokens. Using an exact four-way decomposition (F/I/M/J), we isolate this effect in a shared-KV baseline (R_3): (J-F)/(M-I) is 77.3% (probe A) and 79.9% (probe G), while stochastic mixed-depth training (R_4) degrades uniform-depth accuracy by +0.39% bpb. We introduce RefractLoop (formerly R8-K2), a write-decoupled hierarchical recursive architecture (K=2 loops) that: (i) writes read-only KV memory once from a causal lower layer, keeping persistent state independent of read depth for fixed sequences; (ii) offsets the write-once tax via top-down coarse-to-fine-to-word attention with parent weight propagation; (iii) replaces punctuation rules with a causal-EMA H-Net boundary router (91.18%-93.77% Loop-1 attention rows removed across three domains); and (iv) pairs an asymmetric FFN with p_1-free halting (0.30% FLOPs).
+  At 4.51M parameters (ctx=512, 3-seed replications, 0.000 isolation error on 18/18 checks), Fixed-2 (~1.01B) beats FLOPs-matched T_{std,eq,match} by +0.43% on Japanese and +0.27% on English Wikipedia (0.8B dynamic routing beats F_{mix} by +1.47% and +1.87%), while trailing on shuffled Python code (-18.53% vs. T_{std,eq,match}, +2.61% vs. F_{mix}). On Japanese sealed_test (954 articles), Fixed-2 improves bpb by 0.96% and 0.8B routing beats F_{mix} by 1.46% and T_{std,eq,match} by 0.46%.
+  In v3, a 3-seed 15.84M (ctx=1024) Japanese study shows Fixed-2 (+1.55%) and 0.8B routing (+1.02%) beat T_{std,eq,match} (0.000 isolation error), though Full trails RandEMA (-0.40%), so we do not claim learned-boundary superiority. On one Tesla P40, 15.84M Dyn08B reaches 4.001x prefill p05 (146,688 tok/s) and 1.291x decode vs. T_{std,eq,match}. Appendix A adds a 96.70M single-seed check (+5.15%).</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>
