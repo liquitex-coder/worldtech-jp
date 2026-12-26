@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning — NewsMatome</title>
-<meta name="description" content="Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning（EN→JA 翻訳・出典付き）">
+<title>TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune — NewsMatome</title>
+<meta name="description" content="TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/c8fd636adc7f.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/c8fd636adc7f.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/c8fd636adc7f.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning">
-<meta property="og:description" content="Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune">
+<meta property="og:description" content="TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning",
- "inLanguage":"ja","datePublished":"2026-10-28T07:00:00+09:00","dateModified":"2026-10-28T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune",
+ "inLanguage":"ja","datePublished":"2026-12-26T07:00:00+09:00","dateModified":"2026-12-26T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2610.34336","url":"https://liquitex-coder.github.io/worldtech-jp/articles/c8fd636adc7f.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">AI</a><span class="sep">›</span><span>TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning</h1>
+      <h1>TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/10/28 07:00</span><span>· 更新 2026/10/28</span>
+        <span>公開 2026/12/26 07:00</span><span>· 更新 2026/12/26</span>
       </div>
     </div>
     
@@ -74,24 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2610.34336" rel="nofollow noopener">Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Long--Short Contrastive Pruning</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2610.34336" rel="nofollow noopener">TAS-Prune: Improving the Chain-of-Thought Compressibility of Pruned Reasoning Models via Thought-Aware Structured Prune</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2610.34336v1 Announce Type: cross 
-Abstract: Large reasoning models are costly to serve because they are large and because they generate long chains of thought (CoT). Weight pruning and CoT compression address these two costs separately, but they interfere in that pruning adds redundant reasoning on problems the model still solves and incomplete reasoning on those it no longer solves, and on harder problems makes the model less compressible by subsequent length-preference optimization. We trace this to a blind spot on each side: pruning criteria do not distinguish necessary from redundant reasoning, and preference-based CoT compression receives no training signal on problems a pruned model always or never solves. We propose Contrastive Set-Difference (CSD), which identifies neurons enriched in redundant reasoning by contrasting their activations on long and short correct solutions of the same problem and prunes them preferentially, and we extend preference pairs to the problems a pruned model always or never solves. Pruning 20\% of DeepSeek-R1-Distill-Qwen-7B, the combination uses 8--22\% fewer thinking tokens on four math benchmarks than pruning with reasoning-aware calibration (RAC) followed by the same compression, with accuracy within 0.5 points.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2610.34336v1 Announce Type: cross 
-Abstract: Large reasoning models are costly to serve because they are large and because they generate long chains of thought (CoT). Weight pruning and CoT compression address these two costs separately, but they interfere in that pruning adds redundant reasoning on problems the model still solves and incomplete reasoning on those it no longer solves, and on harder problems makes the model less compressible by subsequent length-preference optimization. We trace this to a blind spot on each side: pruning criteria do not distinguish necessary from redundant reasoning, and preference-based CoT compression receives no training signal on problems a pruned model always or never solves. We propose Contrastive Set-Difference (CSD), which identifies neurons enriched in redundant reasoning by contrasting their activations on long and short correct solutions of the same problem and prunes them preferentially, and we extend preference pairs to the problems a pruned model always or never solves. Pruning 20\% of DeepSeek-R1-Distill-Qwen-7B, the combination uses 8--22\% fewer thinking tokens on four math benchmarks than pruning with reasoning-aware calibration (RAC) followed by the same compression, with accuracy within 0.5 points.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2610.34336v2 Announce Type: replace-cross 
+Abstract: Large reasoning models are costly to serve due to both their large parameter counts and the long chains of thought (CoTs) they generate. Weight pruning reduces the computational cost per token but can inadvertently lengthen reasoning traces, even on problems solved correctly before and after pruning. These additional tokens can offset the efficiency gains from pruning. We attribute this limitation to the inability of conventional pruning criteria to distinguish channel contributions to concise and prolonged reasoning. We propose TAS-Prune, a structured weight pruning method for jointly reducing model size and CoT length without fine-tuning. TAS-Prune contrasts long and short correct solutions to the same problem and identifies MLP channels with distinct activation patterns across aligned stages of reasoning. It then uses gate gradients to estimate each channel&#x27;s relative contribution to longer solutions. Within a fixed pruning budget, TAS-Prune preferentially removes channels favoring longer reasoning while protecting those with substantial contributions to correct reasoning and answer completion. This approach addresses both sources of inference cost through structured pruning alone.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2610.34336v2 Announce Type: replace-cross 
+Abstract: Large reasoning models are costly to serve due to both their large parameter counts and the long chains of thought (CoTs) they generate. Weight pruning reduces the computational cost per token but can inadvertently lengthen reasoning traces, even on problems solved correctly before and after pruning. These additional tokens can offset the efficiency gains from pruning. We attribute this limitation to the inability of conventional pruning criteria to distinguish channel contributions to concise and prolonged reasoning. We propose TAS-Prune, a structured weight pruning method for jointly reducing model size and CoT length without fine-tuning. TAS-Prune contrasts long and short correct solutions to the same problem and identifies MLP channels with distinct activation patterns across aligned stages of reasoning. It then uses gate gradients to estimate each channel&#x27;s relative contribution to longer solutions. Within a fixed pruning budget, TAS-Prune preferentially removes channels favoring longer reasoning while protecting those with substantial contributions to correct reasoning and answer completion. This approach addresses both sources of inference cost through structured pruning alone.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2610.34336v1 Announce Type: cross 
-Abstract: Large reasoning models are costly to serve because they are large and because they generate long chains of thought (CoT). Weight pruning and CoT compression address these two costs separately, but they interfere in that pruning adds redundant reasoning on problems the model still solves and incomplete reasoning on those it no longer solves, and on harder problems makes the model less compressible by subsequent length-preference optimization. We trace this to a blind spot on each side: pruning criteria do not distinguish necessary from redundant reasoning, and preference-based CoT compression receives no training signal on problems a pruned model always or never solves. We propose Contrastive Set-Difference (CSD), which identifies neurons enriched in redundant reasoning by contrasting their activations on long and short correct solutions of the same problem and prunes them preferentially, and we extend preference pairs to the problems a pruned model always or never solves. Pruning 20\% of DeepSeek-R1-Distill-Qwen-7B, the combination uses 8--22\% fewer thinking tokens on four math benchmarks than pruning with reasoning-aware calibration (RAC) followed by the same compression, with accuracy within 0.5 points.</p><a href="https://arxiv.org/abs/2610.34336" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2610.34336v2 Announce Type: replace-cross 
+Abstract: Large reasoning models are costly to serve due to both their large parameter counts and the long chains of thought (CoTs) they generate. Weight pruning reduces the computational cost per token but can inadvertently lengthen reasoning traces, even on problems solved correctly before and after pruning. These additional tokens can offset the efficiency gains from pruning. We attribute this limitation to the inability of conventional pruning criteria to distinguish channel contributions to concise and prolonged reasoning. We propose TAS-Prune, a structured weight pruning method for jointly reducing model size and CoT length without fine-tuning. TAS-Prune contrasts long and short correct solutions to the same problem and identifies MLP channels with distinct activation patterns across aligned stages of reasoning. It then uses gate gradients to estimate each channel&#x27;s relative contribution to longer solutions. Within a fixed pruning budget, TAS-Prune preferentially removes channels favoring longer reasoning while protecting those with substantial contributions to correct reasoning and answer completion. This approach addresses both sources of inference cost through structured pruning alone.</p><a href="https://arxiv.org/abs/2610.34336" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2610.34336" rel="nofollow noopener">https://arxiv.org/abs/2610.34336</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="8ce98afe9175.html"><div class="sim">関連</div><div class="info"><b>Inverse Modeling for Laser Pulse Shape Design in Inertial Confinement Fusion</b><div class="m">AI</div></div></a><a class="r" href="f9b6042eeb94.html"><div class="sim">関連</div><div class="info"><b>IRON-Meme: A Benchmark for Structured Understanding of Identities and Roles in Online Meme Narratives</b><div class="m">AI</div></div></a><a class="r" href="c156781cefae.html"><div class="sim">関連</div><div class="info"><b>Prospect Theory in Large Language Models: A Meta-Analysis of Loss Aversion, Diminishing Sensitivity, and Probability Weighting</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="e63e52fb5a40.html"><div class="sim">関連</div><div class="info"><b>(Why) Are AI Models Dishonest?</b><div class="m">AI</div></div></a><a class="r" href="bb9c75c3b070.html"><div class="sim">関連</div><div class="info"><b>Production Engineering Benchmark (PEB): Grading AI Agents on Live Production Systems</b><div class="m">AI</div></div></a><a class="r" href="c787554bcaca.html"><div class="sim">関連</div><div class="info"><b>The Narrative Supply Chain: Scoping Behavioral Safety Evidence Across LLM Training, Distillation, and Deployment Handoffs</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>
