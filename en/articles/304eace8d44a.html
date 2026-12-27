@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TorchSpec: A Framework for Disaggregated Speculative Decode Training — NewsMatome (EN)</title>
+<meta name="description" content="TorchSpec: A Framework for Disaggregated Speculative Decode Training — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/304eace8d44a.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/304eace8d44a.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/304eace8d44a.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/304eace8d44a.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="TorchSpec: A Framework for Disaggregated Speculative Decode Training">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"TorchSpec: A Framework for Disaggregated Speculative Decode Training",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.40677","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/304eace8d44a.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/304eace8d44a.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>TorchSpec: A Framework for Disaggregated Speculative Decode Training</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/304eace8d44a.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.40677" rel="nofollow noopener">https://arxiv.org/abs/2612.40677</a></span></div>
+  <div class="article-body"><p>arXiv:2612.40677v1 Announce Type: cross 
+Abstract: Speculative decoding is a standard technique for accelerating inference of frontier large language models. Popular draft training algorithms, such as EAGLE-3 and DFlash, require target hidden states for every token and therefore a forward pass through a model with billions to trillions of parameters. For a frontier target such as Kimi-K3, a common data recipe contains about 300K samples of up to 64K tokens. Offline generation writes tens of terabytes of hidden states before draft training can begin. Changing the target checkpoint or the captured layers can require regenerating the entire set. In our Kimi-K3 configuration at 64K context, the target weights and the draft&#x27;s training state under forward KL loss together exceed the available memory per GPU. Colocation also fixes the ratio of inference to training capacity, even though the bottleneck shifts across workloads. We present TorchSpec, a training framework for speculative decoding that disaggregates target inference and draft training into independently sized GPU pools connected by a store that streams target states through bounded memory. We also designed an offline replay mode for draft training algorithms that benefit from multiple epochs over the same data, such as DSpark and DFlash. We used TorchSpec to train the released Kimi-K3 drafts (EAGLE-3, DFlash2 and DSpark) at context lengths of up to 64K without writing hidden states to storage. A single DSpark training run processed about 2.18B input tokens in 1.1K GPU-hours. The DFlash2 draft improves serving throughput over non-speculative decoding by 2.1$\times$ at concurrency 1 and 1.16$\times$ at concurrency 32. TorchSpec&#x27;s design also lays the foundation for online draft training where samples are collected from a running inference service.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

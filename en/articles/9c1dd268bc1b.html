@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Spectral Compact Training: Memory-Efficient Training via Permanent Truncated SVD and Stiefel QR Retraction, with Negative Results on Pretrained Models — NewsMatome (EN)</title>
+<meta name="description" content="Spectral Compact Training: Memory-Efficient Training via Permanent Truncated SVD and Stiefel QR Retraction, with Negative Results on Pretrained Models — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9c1dd268bc1b.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/9c1dd268bc1b.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/9c1dd268bc1b.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/9c1dd268bc1b.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Spectral Compact Training: Memory-Efficient Training via Permanent Truncated SVD and Stiefel QR Retraction, with Negative Results on Pretrained Models">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Spectral Compact Training: Memory-Efficient Training via Permanent Truncated SVD and Stiefel QR Retraction, with Negative Results on Pretrained Models",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2604.00733","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/9c1dd268bc1b.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/9c1dd268bc1b.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Spectral Compact Training: Memory-Efficient Training via Permanent Truncated SVD and Stiefel QR Retraction, with Negative Results on Pretrained Models</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/9c1dd268bc1b.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2604.00733" rel="nofollow noopener">https://arxiv.org/abs/2604.00733</a></span></div>
+  <div class="article-body"><p>arXiv:2604.00733v3 Announce Type: replace 
+Abstract: Spectral Compact Training (SCT) stores every weight matrix as permanent truncated SVD factors, W = U diag(s) V^T, never builds the dense matrix, and retracts U and V onto the Stiefel manifold by QR after each optimizer step. This revision (v3) keeps the original memory benchmarks, corrects our earlier reading of the convergence gap, and adds follow-up experiments. (1) The memory claim reproduces: 199.1x less training memory per MLP layer at rank 32, and one full training step of a 70B-shaped model runs on a 16 GB Steam Deck, with 7.2 GB of parameter and optimizer state (computed from element counts) against 1,245 GB for dense FP32 Adam; a separate run measured 13.4 GB peak resident memory in FP64. This is a memory test on one step, not a trained model. (2) The quality claim does not hold on pretrained models. Fine-tuning SmolLM2-1.7B with SCT plateaus at loss 4.2 to 4.5 against 1.29 dense at every rank from 32 to 256. Versions 1 and 2 attributed this to the learning rate. A per-component learning-rate test and controlled Eckart-Young probes show that reading was wrong: the optimizer and retraction reach the known optimum (L/L_opt 1.00 to 1.03). The cause is structural. Pretrained MLP weights leave 94% of their energy unexplained at rank 32 and 74% at rank 256, and fine-tuning updates are near full rank too. LoRA beats SCT in a small matched probe. At matched size, 4-bit full-rank quantization leaves 31x less squared error than the best low-rank approximation. (3) Training from initialization is open. On small character models, low-rank layers lose to matched dense layers in 18 of 18 shallow pairings and win in deep residual stacks, consistent with the known low-rank simplicity bias. A rank-32 1.7B-class run plateaued early. We claim no novelty for these effects. The negative result on pretrained weights led to a full-rank, rotation-based follow-up, EctoQuant.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

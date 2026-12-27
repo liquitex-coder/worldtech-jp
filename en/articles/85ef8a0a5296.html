@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs — NewsMatome (EN)</title>
+<meta name="description" content="GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/85ef8a0a5296.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/85ef8a0a5296.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/85ef8a0a5296.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/85ef8a0a5296.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.40315","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/85ef8a0a5296.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/85ef8a0a5296.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>GLUQuant: Leveraging Expert Activation Geometry for 2-Bit Diffusion MoEs</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/85ef8a0a5296.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.40315" rel="nofollow noopener">https://arxiv.org/abs/2612.40315</a></span></div>
+  <div class="article-body"><p>arXiv:2612.40315v1 Announce Type: new 
+Abstract: Diffusion language models denoise a whole canvas of positions at once, and the largest open ones are mixture-of-experts, which puts almost all of their weight in the expert tensors. In DiffusionGemma-26B-A4B they hold 90.4% of the text parameters and 45.7 of its 50.5 GB, so the experts are the memory bottleneck and thus quantising them is critical for model compression. That compression pays off up to a certain point. A roofline over the positions a denoising step presents bounds the width worth quantising to, since below it smaller tensors give no further speedup. For this model the bound is 2.07 bits, 26x higher than for an autoregressive decode, so what a diffusion MoE needs is a good two-bit quantiser. Our main finding is that those two bits should not be allocated evenly, because the two matrices of a GLU expert read opposite activation geometry. gate_up reads a subspace shared by every expert in its layer, while down_proj reads one private to each expert, overlapping no more than unrelated random subspaces do. The GLU causes this and not the router, and the same split appears in an autoregressive MoE. Shared structure is stored once per layer and private structure once per expert, so a private direction takes three times the bits of a shared one. We thus propose GLUQuant, which gives each matrix the basis its own geometry calls for and codes the residual with an E8 nested lattice that carries no side information at all. At 2.02 bits and without fine-tuning it compresses the experts 7.91x, brings the model to 10.6 GB, and runs the expert path 1.76x faster than bf16. It beats 2-bit GPTQ and expert-level mixed precision on all 8 tasks we score and a distillation-free QuIP# on 6, at fewer bits than any of them. On GSM8K it stays within 0.9% of dense. The format stores no calibrated state, so swapping the calibration corpus moves it 0.15 points where GPTQ moves 11.15.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

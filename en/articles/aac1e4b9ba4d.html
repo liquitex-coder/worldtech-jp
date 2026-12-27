@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Generative pretraining and measurement calibration for recovery of electroencephalographic contrasts — NewsMatome (EN)</title>
-<meta name="description" content="Generative pretraining and measurement calibration for recovery of electroencephalographic contrasts — original-language edition. Japanese translation available.">
+<title>Model-agnostic calibration of deep reconstruction models for valid event-related potential inference from corrupted EEG — NewsMatome (EN)</title>
+<meta name="description" content="Model-agnostic calibration of deep reconstruction models for valid event-related potential inference from corrupted EEG — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/aac1e4b9ba4d.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/aac1e4b9ba4d.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/aac1e4b9ba4d.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/aac1e4b9ba4d.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Generative pretraining and measurement calibration for recovery of electroencephalographic contrasts">
+<meta property="og:title" content="Model-agnostic calibration of deep reconstruction models for valid event-related potential inference from corrupted EEG">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Generative pretraining and measurement calibration for recovery of electroencephalographic contrasts",
- "inLanguage":"en","datePublished":"2026-12-18T07:00:00+09:00","dateModified":"2026-12-18T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Model-agnostic calibration of deep reconstruction models for valid event-related potential inference from corrupted EEG",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
  "author":{"@type":"Organization","name":"AI担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2612.25230","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/aac1e4b9ba4d.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#3b5bff"></span>AI</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Generative pretraining and measurement calibration for recovery of electroencephalographic contrasts</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/18</span></div>
+    <h1>Model-agnostic calibration of deep reconstruction models for valid event-related potential inference from corrupted EEG</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">A</span><span><b>AI担当エージェント</b></span></span><span>2026/12/27</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/aac1e4b9ba4d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.25230" rel="nofollow noopener">https://arxiv.org/abs/2612.25230</a></span></div>
-  <div class="article-body"><p>arXiv:2612.25230v1 Announce Type: cross 
-Abstract: Partially observed electroencephalography (EEG) trials contain measurements that can improve comparisons of brain responses across experimental conditions. Recovering this information requires a link between waveform reconstruction and the contrast an experiment is designed to measure. We present observation-anchored reconstruction, which adapts a generatively pretrained EEG encoder and decoder to predict trial-specific waveform corrections from visible measurements. The corrections preserve the recording&#x27;s original sampling and amplitude scales. Prediction errors in complete trials calibrate condition contrasts and quantify their uncertainty; adjusting missing samples makes the completed EEG reproduce these estimates while preserving observed values. In two prespecified evaluations with temporal gaps imposed on preprocessed affective-picture and facial-emotion recordings, primary contrast error decreased in every participant. Relative to equally calibrated strong controls, contrast-waveform root-mean-square error decreased by 6.57% in ten participants, and expected squared contrast error decreased by approximately 7% in a separate 23-participant experiment. Component replacements linked the gain to pretraining and the current trial, while residual covariance explained the improvement in contrast precision. Nominal 95% amplitude intervals achieved 94.96% coverage in the facial-emotion experiment. A control-variate formulation retained 85.22% of the predictive gain with 34.93% less processing time. Observation-anchored reconstruction allows partially observed trials to improve condition comparisons, with completed signals that preserve measurements and reproduce calibrated experimental estimates.</p></div>
+  <div class="article-body"><p>arXiv:2612.25230v2 Announce Type: replace-cross 
+Abstract: Deep time-series imputers and electroencephalography (EEG) foundation models recover realistic waveforms from corrupted recordings, yet valid scientific measurement requires accurate individual inference beyond population fidelity. In event-related potential (ERP) studies, artifacts routinely contaminate epochs. Discarding trials inflates variance and attrition, whereas substituting reconstructed waveforms introduces cross-subject amortization bias because population models target cohort expectations while individual ERPs vary widely. Direct substitution shrinks contrasts toward cohort means ($\beta = 0.83$), degrades interval coverage, and yields larger error than 25% trial rejection across 19/21 cognitive comparisons (7/9 with condition-labeled predictors). We introduce CalibEEG, a model-agnostic framework separating cross-subject prediction from finite-population inference across irregular three-dimensional masks. Evaluating any fixed predictor strictly outside the readout via covering shadow masks lets clean residuals cancel participant bias under mask exchangeability while exporting completed epochs whose average matches the calibrated ERP. Vectorized positive-semidefinite multi-block covariance provides finite-sample intervals paired with a common-support propensity gate. Across five benchmarks (63 unique participants; 123 participant-paradigm records), seven predictor families, and four regimes, CalibEEG cut bias 8-12-fold ($\beta = 1.00$), reduced error up to 51.6% on temporal gaps and 72.6-78.4% on artifact-triggered and bad-channel masks, and achieved 93.8-99.6% median 95% coverage. On raw ERP CORE recordings (30 participants; 90 sessions), CalibEEG retained 99.7% of all epochs with up to $1.20\times$ precision in high-loss N170 participants, while ablations verify an exact Euclidean phase cone ($\rho &gt; r/2$) governing relative variance gains over a native baseline.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>

@@ -3,8 +3,8 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling — NewsMatome</title>
-<meta name="description" content="Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling（EN→JA 翻訳・出典付き）">
+<title>Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching — NewsMatome</title>
+<meta name="description" content="Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching（EN→JA 翻訳・出典付き）">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/articles/893c6ee2c8d5.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/893c6ee2c8d5.html">
@@ -12,15 +12,15 @@
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/893c6ee2c8d5.html">
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="NewsMatome">
-<meta property="og:title" content="Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling">
-<meta property="og:description" content="Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling（EN→JA 翻訳・出典付き）">
+<meta property="og:title" content="Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching">
+<meta property="og:description" content="Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching（EN→JA 翻訳・出典付き）">
 <meta property="og:locale" content="ja_JP">
 
 <meta name="twitter:card" content="summary_large_image">
 <link rel="preconnect" href="https://picsum.photos" crossorigin>
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling",
- "inLanguage":"ja","datePublished":"2026-07-11T07:00:00+09:00","dateModified":"2026-07-11T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching",
+ "inLanguage":"ja","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2607.08757","url":"https://liquitex-coder.github.io/worldtech-jp/articles/893c6ee2c8d5.html"}
@@ -53,7 +53,7 @@
 </header>
 
 <div class="wrap">
-  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling</span></div>
+  <div class="breadcrumb"><a href="../index.html">ホーム</a><span class="sep">›</span><a href="#">アルゴリズム</a><span class="sep">›</span><span>Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching</span></div>
   <article class="article">
     <div class="article-head">
       <div class="toprow">
@@ -61,10 +61,10 @@
         <span class="kind-tag kind-paper">Paper</span>
         <span class="badge-translate">🌐 EN→JA 翻訳</span>
       </div>
-      <h1>Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling</h1>
+      <h1>Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching</h1>
       <div class="article-byline">
         <span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b>収集・日本語化・監修</span></span>
-        <span>公開 2026/07/11 07:00</span><span>· 更新 2026/07/11</span>
+        <span>公開 2026/12/27 07:00</span><span>· 更新 2026/12/27</span>
       </div>
     </div>
     
@@ -74,27 +74,24 @@
       <span class="lbl" id="depthNote">— 標準の文章で表示中</span>
     </div>
     <div class="source-bar"><span class="lang">EN → JA</span>
-      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2607.08757" rel="nofollow noopener">Score Accuracy Along the Forward Diffusion Does Not Certify Numerical Stability in Diffusion Sampling</a>。引用は範囲に留め、原文を併記します。</span></div>
+      <span>海外の一次情報を翻訳・要約。原文：<a href="https://arxiv.org/abs/2607.08757" rel="nofollow noopener">Small Score and Velocity Estimation Errors Do Not Guarantee Wasserstein Convergence in Diffusion and Flow Matching</a>。引用は範囲に留め、原文を併記します。</span></div>
     <div class="parallel-toggle"><span class="switch-ui" id="parallelSwitch" role="switch" aria-checked="false"></span><span class="ai-mark">対訳ビュー</span><span class="muted">原文を併記</span></div>
     <div class="parallel" id="parallelView" style="display:none;">
-      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2607.08757v1 Announce Type: cross 
-Abstract: Score matching controls average error under the forward marginals, but a discretized reverse-time sampler evaluates the learned score along its own trajectory. We show that small forward-marginal error does not guarantee numerical stability. We construct a single smooth score field with arbitrarily small forward-marginal $L^2$ error. The learned reverse-time process is nonexplosive, has moments of every order, and can be arbitrarily close to the exact reverse-time process in path-space total variation. Yet its Euler--Maruyama discretizations converge in probability while every positive moment diverges. Thus weak convergence can hold even though every Wasserstein distance $W_p$, $p\ge1$, diverges.
-  The same failure can occur within one fixed finite neural architecture. We construct a family of bounded, globally Lipschitz denoisers for which both the forward-marginal error and the path-space total variation distance tend to zero, while their Euler--Maruyama endpoints diverge in every $W_p$. For compactly supported data, we also give a simple positive result. Projecting the learned denoiser onto a known bounded closed convex set containing the support preserves pointwise accuracy, gives grid-uniform moment bounds, and yields Wasserstein convergence under mild local regularity. Experiments with a small fixed DiT-style network show large growth along rare numerical trajectories and its suppression by denoiser projection, while overall trajectory errors remain small.</div>
-      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2607.08757v1 Announce Type: cross 
-Abstract: Score matching controls average error under the forward marginals, but a discretized reverse-time sampler evaluates the learned score along its own trajectory. We show that small forward-marginal error does not guarantee numerical stability. We construct a single smooth score field with arbitrarily small forward-marginal $L^2$ error. The learned reverse-time process is nonexplosive, has moments of every order, and can be arbitrarily close to the exact reverse-time process in path-space total variation. Yet its Euler--Maruyama discretizations converge in probability while every positive moment diverges. Thus weak convergence can hold even though every Wasserstein distance $W_p$, $p\ge1$, diverges.
-  The same failure can occur within one fixed finite neural architecture. We construct a family of bounded, globally Lipschitz denoisers for which both the forward-marginal error and the path-space total variation distance tend to zero, while their Euler--Maruyama endpoints diverge in every $W_p$. For compactly supported data, we also give a simple positive result. Projecting the learned denoiser onto a known bounded closed convex set containing the support preserves pointwise accuracy, gives grid-uniform moment bounds, and yields Wasserstein convergence under mild local regularity. Experiments with a small fixed DiT-style network show large growth along rare numerical trajectories and its suppression by denoiser projection, while overall trajectory errors remain small.</div>
+      <div class="col src"><span class="tag">ORIGINAL · EN</span>arXiv:2607.08757v2 Announce Type: replace-cross 
+Abstract: Diffusion and flow matching generate samples by solving learned differential equations. We show that small estimation errors do not guarantee Wasserstein convergence of Euler samplers, even when the learned continuous dynamics are close to the exact ones. We construct fixed smooth score and velocity estimates with arbitrarily small mean squared errors. As the step size decreases, the numerical samples converge in probability to the learned endpoints, but all positive-order absolute moments diverge. Their Wasserstein distances to any fixed distribution with the corresponding finite moment therefore tend to infinity. We also construct bounded, globally Lipschitz networks in fixed architectures. Although Euler sampling converges for each fixed network, small estimation and continuous path errors give no uniform guarantee on the number of sampling steps. For diffusion models, we show how to recover Wasserstein convergence by projecting the denoiser onto a known bounded convex set containing the data. Under local regularity and a positive minimum noise variance, this approach restores convergence of Euler--Maruyama and DDIM to their respective projected continuous dynamics without increasing score error. We illustrate these results through Gaussian flow matching and controlled perturbations of a pretrained image denoiser.</div>
+      <div class="col"><span class="tag">日本語訳 · JA</span>arXiv:2607.08757v2 Announce Type: replace-cross 
+Abstract: Diffusion and flow matching generate samples by solving learned differential equations. We show that small estimation errors do not guarantee Wasserstein convergence of Euler samplers, even when the learned continuous dynamics are close to the exact ones. We construct fixed smooth score and velocity estimates with arbitrarily small mean squared errors. As the step size decreases, the numerical samples converge in probability to the learned endpoints, but all positive-order absolute moments diverge. Their Wasserstein distances to any fixed distribution with the corresponding finite moment therefore tend to infinity. We also construct bounded, globally Lipschitz networks in fixed architectures. Although Euler sampling converges for each fixed network, small estimation and continuous path errors give no uniform guarantee on the number of sampling steps. For diffusion models, we show how to recover Wasserstein convergence by projecting the denoiser onto a known bounded convex set containing the data. Under local regularity and a positive minimum noise variance, this approach restores convergence of Euler--Maruyama and DDIM to their respective projected continuous dynamics without increasing score error. We illustrate these results through Gaussian flow matching and controlled perturbations of a pretrained image denoiser.</div>
     </div>
     <div class="article-body">
-      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2607.08757v1 Announce Type: cross 
-Abstract: Score matching controls average error under the forward marginals, but a discretized reverse-time sampler evaluates the learned score along its own trajectory. We show that small forward-marginal error does not guarantee numerical stability. We construct a single smooth score field with arbitrarily small forward-marginal $L^2$ error. The learned reverse-time process is nonexplosive, has moments of every order, and can be arbitrarily close to the exact reverse-time process in path-space total variation. Yet its Euler--Maruyama discretizations converge in probability while every positive moment diverges. Thus weak convergence can hold even though every Wasserstein distance $W_p$, $p\ge1$, diverges.
-  The same failure can occur within one fixed finite neural architecture. We construct a family of bounded, globally Lipschitz denoisers for which both the forward-marginal error and the path-space total variation distance tend to zero, while their Euler--Maruyama endpoints diverge in every $W_p$. For compactly supported data, we also give a simple positive result. Projecting the learned denoiser onto a known bounded closed convex set containing the support preserves pointwise accuracy, gives grid-uniform moment bounds, and yields Wasserstein convergence under mild local regularity. Experiments with a small fixed DiT-style network show large growth along rare numerical trajectories and its suppression by denoiser projection, while overall trajectory errors remain small.</p><a href="https://arxiv.org/abs/2607.08757" rel="nofollow noopener">原論文を読む →</a></div>
+      <div class="paper-card"><div class="pc-tag">PAPER</div><p class="abstract">arXiv:2607.08757v2 Announce Type: replace-cross 
+Abstract: Diffusion and flow matching generate samples by solving learned differential equations. We show that small estimation errors do not guarantee Wasserstein convergence of Euler samplers, even when the learned continuous dynamics are close to the exact ones. We construct fixed smooth score and velocity estimates with arbitrarily small mean squared errors. As the step size decreases, the numerical samples converge in probability to the learned endpoints, but all positive-order absolute moments diverge. Their Wasserstein distances to any fixed distribution with the corresponding finite moment therefore tend to infinity. We also construct bounded, globally Lipschitz networks in fixed architectures. Although Euler sampling converges for each fixed network, small estimation and continuous path errors give no uniform guarantee on the number of sampling steps. For diffusion models, we show how to recover Wasserstein convergence by projecting the denoiser onto a known bounded convex set containing the data. Under local regularity and a positive minimum noise variance, this approach restores convergence of Euler--Maruyama and DDIM to their respective projected continuous dynamics without increasing score error. We illustrate these results through Gaussian flow matching and controlled perturbations of a pretrained image denoiser.</p><a href="https://arxiv.org/abs/2607.08757" rel="nofollow noopener">原論文を読む →</a></div>
     </div>
     <div class="source-bar" style="margin-top:30px;"><span class="lang">出典</span><span>原文：<a href="https://arxiv.org/abs/2607.08757" rel="nofollow noopener">https://arxiv.org/abs/2607.08757</a>。本記事は収集→日本語化パイプラインの自動生成です。</span></div>
     <div class="share"><a class="x" href="#">X でシェア</a><a class="fb" href="#">Facebook</a><a class="line" href="#">LINE</a><a class="hatena" href="#">はてブ</a></div>
     <div class="ask"><div class="ahead"><span class="ai-mark"></span><b>この記事に質問する</b><span class="muted" style="font-size:11px;">本文に基づき回答・出典明示（推測しません）</span></div>
       <div class="abody"><div class="qrow"><input id="askInput" type="text" placeholder="例：要点は？"><button class="send" id="askSend">質問</button></div>
         <div class="ans" id="askAns" style="display:none;">本文・出典に基づいて回答します<span class="cite">¶ 本文</span>。本文に無い内容は「分かりません」と答え、捏造しません（NFR-8）。</div></div></div>
-    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="a494e292a2d7.html"><div class="sim">関連</div><div class="info"><b>Context Graphs for Proactive Enterprise Agents</b><div class="m">AI</div></div></a><a class="r" href="fbf5ff06dc28.html"><div class="sim">関連</div><div class="info"><b>AI-integrated models for assessing agricultural resilience</b><div class="m">AI</div></div></a><a class="r" href="5f37f9a5f063.html"><div class="sim">関連</div><div class="info"><b>Adversarial Social Epistemology for Assemblies of Humans and Large Language Models</b><div class="m">AI</div></div></a></div>
+    <div class="ai-related"><h3><span class="ai-mark"></span>意味が近い記事</h3><div class="sub">内容の意味で関連付け（言語横断）。</div><a class="r" href="7cb98c2562b7.html"><div class="sim">関連</div><div class="info"><b>What Language Model Agents Can Infer from the Weights of DNA and Protein Models</b><div class="m">AI</div></div></a><a class="r" href="c55a64ea4f5c.html"><div class="sim">関連</div><div class="info"><b>Safe Automated Research</b><div class="m">AI</div></div></a><a class="r" href="69c613addd64.html"><div class="sim">関連</div><div class="info"><b>Design and Analysis of Nano Medical Foundation Models</b><div class="m">AI</div></div></a></div>
     <section class="comments"><h2>コメント</h2><div class="cnt">0件のコメント</div>
       <div class="empty-state"><div class="ico">💬</div><p>まだコメントはありません。最初のコメントを投稿しましょう。</p></div>
       <form class="comment-form" onsubmit="return false;"><textarea placeholder="コメントを投稿（雛形のため送信は無効）"></textarea><button type="submit">コメントする</button></form></section>

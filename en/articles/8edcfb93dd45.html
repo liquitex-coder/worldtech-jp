@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory — NewsMatome (EN)</title>
+<meta name="description" content="How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8edcfb93dd45.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/8edcfb93dd45.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/8edcfb93dd45.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/8edcfb93dd45.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.28608","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/8edcfb93dd45.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/8edcfb93dd45.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>How Hybrid Language Models Use Attention and Recurrent State for In-Context Memory</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/8edcfb93dd45.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.28608" rel="nofollow noopener">https://arxiv.org/abs/2612.28608</a></span></div>
+  <div class="article-body"><p>arXiv:2612.28608v2 Announce Type: replace-cross 
+Abstract: Hybrid language models combine a few softmax-attention layers, which store the context token by token in a KV cache, with many linear-attention layers, which compress it into a fixed-size recurrent state. Prior work suggests that attention supports exact retrieval while the recurrent state carries global properties such as output language, but most studies intervene on the state and a short buffer of recent inputs as a single unit. We intervene on attention and on the recurrent state in 1.3B model series that differ in the number of softmax layers and in open-weight models with 4B to 35B parameters, and separate the state from the buffer in five of them.
+  We find that the division depends on both the model and the content. Adding softmax layers sharply reduces how much a model relies on its recurrent state for specific facts: when a third of the layers use softmax attention but cannot attend to the facts, replacing the state has only 5-15% of its effect in a pure linear-attention model. Where we probe, the facts are still decodable from the linear-attention outputs, but their signal is too weak to have much influence on the answer. In open-weight models, copied facts depend on attention. Instructed output language follows the recurrent state in the instruction-tuned 4B-9B models, and the state and buffer together in a 35B mixture-of-experts model. In 27B models, attention can also carry the instruction, and the influence of the state and buffer fades as the context grows.
+  These results matter for both cache reuse and interpretability. A model whose recurrent state is only partly rebuilt can still retrieve facts while no longer following an earlier instruction about the answer language. Two simple interventions, zeroing the state and buffer together and adding random noise, can misrepresent what each memory system holds, so we recommend replacing states with ones from real contexts.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes — NewsMatome (EN)</title>
+<meta name="description" content="Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes — original-language edition. Japanese translation available.">
+<link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/87b8a3bacb0f.html">
+<!-- hreflang -->
+<link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/87b8a3bacb0f.html">
+<link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/87b8a3bacb0f.html">
+<link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/87b8a3bacb0f.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ja_JP">
+
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
+ "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
+ "publisher":{"@type":"Organization","name":"NewsMatome"},
+ "isBasedOn":"https://arxiv.org/abs/2612.28080","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/87b8a3bacb0f.html"}
+</script>
+<link rel="stylesheet" href="../../css/style.css">
+</head>
+<body>
+<header class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../../index.html"><span class="dot"></span><span>NewsMatome<small>WORLD TECH</small></span></a>
+  <span class="topbar-spacer"></span>
+  <div class="lang-select"><a href="../../articles/87b8a3bacb0f.html" title="日本語訳">日本語</a><a class="on" href="#">EN</a></div>
+</div></header>
+<div class="wrap"><article class="article">
+  <div class="article-head">
+    <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
+      <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
+    <h1>Judging Without Gold: Gold-Free Estimation of LLM-Judge Accuracy and Its Failure Modes</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
+  </div>
+  <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/87b8a3bacb0f.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2612.28080" rel="nofollow noopener">https://arxiv.org/abs/2612.28080</a></span></div>
+  <div class="article-body"><p>arXiv:2612.28080v2 Announce Type: replace-cross 
+Abstract: LLM judges are how evaluation scales, but the judges&#x27; own accuracy is usually asserted rather than measured, because gold labels are exactly what the judge was meant to replace. Classical crowdsourcing offers a way out: when several judges label the same items, Dawid-Skene estimation recovers each judge&#x27;s confusion matrix, the class prevalence, and quality-weighted labels from the disagreement pattern alone. We ask when that transfer to LLM judge panels can be trusted. Simulations across panel sizes, item counts and prevalences show that five diverse judges over 400 items recover sensitivity and specificity to +/-0.026 on average, and that under a fixed label budget, four to five diverse judges on more items beat ten judges on fewer. On a real five-judge panel over 400 agent trajectories whose gold labels exist by construction, the gold-free estimates expose a flag-everything judge exactly (estimated specificity 0.000 against a true 0.000), rank all five judges correctly, and pin the production-default outcome judge within 0.04. They also fail exactly where theory predicts: a self-consistency ensemble agrees with its base judge at kappa = 0.962, and this correlated pair inflates its own sensitivity estimates by up to +0.139 while biasing prevalence by -0.105. The real panel&#x27;s estimation error exceeds all 500 independent counterfactual panels with the same operating points, and simulations show the bias growing smoothly as one judge copies another. We distill this into a short auditing protocol (check the agreement matrix before the estimates; diversify judge families; read correlated clusters&#x27; estimates as upper bounds) and release judgepanel, a tested pure-NumPy library implementing all of it.</p></div>
+</article></div>
+<footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
+</body>
+</html>

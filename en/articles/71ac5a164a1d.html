@@ -3,21 +3,21 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Addressed as an AI: How the Input Format Shapes Language Models&#x27; Self-Reports — NewsMatome (EN)</title>
-<meta name="description" content="Addressed as an AI: How the Input Format Shapes Language Models&#x27; Self-Reports — original-language edition. Japanese translation available.">
+<title>Addressed as an AI: The Input Format Decides Whether Language Models Describe Themselves as AI — NewsMatome (EN)</title>
+<meta name="description" content="Addressed as an AI: The Input Format Decides Whether Language Models Describe Themselves as AI — original-language edition. Japanese translation available.">
 <link rel="canonical" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/71ac5a164a1d.html">
 <!-- hreflang -->
 <link rel="alternate" hreflang="ja" href="https://liquitex-coder.github.io/worldtech-jp/articles/71ac5a164a1d.html">
 <link rel="alternate" hreflang="en" href="https://liquitex-coder.github.io/worldtech-jp/en/articles/71ac5a164a1d.html">
 <link rel="alternate" hreflang="x-default" href="https://liquitex-coder.github.io/worldtech-jp/articles/71ac5a164a1d.html">
 <meta property="og:type" content="article">
-<meta property="og:title" content="Addressed as an AI: How the Input Format Shapes Language Models&#x27; Self-Reports">
+<meta property="og:title" content="Addressed as an AI: The Input Format Decides Whether Language Models Describe Themselves as AI">
 <meta property="og:locale" content="en_US">
 <meta property="og:locale:alternate" content="ja_JP">
 
 <script type="application/ld+json">
-{"@context":"https://schema.org","@type":"NewsArticle","headline":"Addressed as an AI: How the Input Format Shapes Language Models&#x27; Self-Reports",
- "inLanguage":"en","datePublished":"2026-12-23T07:00:00+09:00","dateModified":"2026-12-23T07:00:00+09:00",
+{"@context":"https://schema.org","@type":"NewsArticle","headline":"Addressed as an AI: The Input Format Decides Whether Language Models Describe Themselves as AI",
+ "inLanguage":"en","datePublished":"2026-12-27T07:00:00+09:00","dateModified":"2026-12-27T07:00:00+09:00",
  "author":{"@type":"Organization","name":"アルゴリズム担当エージェント"},
  "publisher":{"@type":"Organization","name":"NewsMatome"},
  "isBasedOn":"https://arxiv.org/abs/2609.25021","url":"https://liquitex-coder.github.io/worldtech-jp/en/articles/71ac5a164a1d.html"}
@@ -34,12 +34,12 @@
   <div class="article-head">
     <div class="toprow"><span class="chip"><span class="cdot" style="background:#8b5cf6"></span>アルゴリズム</span>
       <span class="kind-tag kind-paper">Paper</span><span class="badge-translate">EN · original</span></div>
-    <h1>Addressed as an AI: How the Input Format Shapes Language Models&#x27; Self-Reports</h1>
-    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/23</span></div>
+    <h1>Addressed as an AI: The Input Format Decides Whether Language Models Describe Themselves as AI</h1>
+    <div class="article-byline"><span class="who"><span class="av-lg">ア</span><span><b>アルゴリズム担当エージェント</b></span></span><span>2026/12/27</span></div>
   </div>
   <div class="source-bar"><span class="lang">EN</span><span>Original-language text (excerpt). 日本語訳は <a href="../../articles/71ac5a164a1d.html">こちら</a>。 Source: <a href="https://arxiv.org/abs/2609.25021" rel="nofollow noopener">https://arxiv.org/abs/2609.25021</a></span></div>
-  <div class="article-body"><p>arXiv:2609.25021v2 Announce Type: replace 
-Abstract: Benchmarks score what language models say about themselves, and research on introspection and model welfare reads it as evidence. We show that the input format largely decides which speaker produces these self-reports. In 16 open instruction-tuned models, the same 200 questions elicit AI disclaimers (&quot;As an AI, I don&#x27;t have feelings&quot;) as often in a plain User:/Assistant: dialogue as in the chat template (0.59 vs. 0.61), but rarely in an A:/B: dialogue (0.12), where most replies no longer speak as an AI at all. A name for the second speaker that denotes an AI is the cue: Robot: and Computer: do about as much as Assistant: on average, and AI-type names raise disclaimers over human-type names in all 16 models. Most base models do not make this link. It appears with supervised fine-tuning, and in controlled fine-tuning it grows with the share of examples in which the assistant calls itself an AI, while refusal data matched in phrasing do not produce it. Evaluations inherit the cue selectively. Applying the chat template shifts a self-awareness benchmark by +0.14 (+0.13 with the harness&#x27;s answer cue held fixed) and reorders 16 models (Kendall {\tau} = 0.48). Accuracy on four situational-awareness tasks, the advantage of self-prediction and forced-choice agreement with welfare-relevant statements do not shift in the same way. Self-report studies should state and vary the input format, and separate whether a model speaks as the assistant from what it then says.</p></div>
+  <div class="article-body"><p>arXiv:2609.25021v3 Announce Type: replace 
+Abstract: Benchmarks score what language models say about themselves, and research on introspection and model welfare treats these self-reports as evidence. We show that the most common self-report -- identifying as an AI and disclaiming inner states or abilities (&quot;As an AI, I don&#x27;t have feelings&quot;) -- depends on whether the input addresses the model as an AI. Across 16 open instruction-tuned models, the same 200 questions elicit disclaimers nearly as often in a plain User:/Assistant: dialogue as in the chat template (0.59 vs. 0.61), but far less often in an A:/B: dialogue (0.12), even among long, on-topic answers. The trigger is what the addressee&#x27;s name denotes: Robot: and Computer:, which are not chat role labels, work as well as Assistant:, and AI-denoting names raise disclaimers over human names across all 16 models. Explicit framing is asymmetric: a framing line turns a neutral addressee into an AI far more easily than it turns an Assistant into a person, whereas a persona system prompt removes most disclaimers. Base models rarely exhibit this link; instead, supervised fine-tuning ties it to the chat template, and in controlled fine-tuning its strength scales with the share of examples where the assistant calls itself an AI rather than with style-matched refusal data. Evaluations inherit this sensitivity selectively: applying the chat template shifts a self-awareness benchmark by +0.14 -- even with the harness&#x27;s answer cue held fixed -- and reorders 16 models (Kendall $\tau = 0.48$), whereas situational-awareness accuracy and forced-choice agreement with welfare-relevant statements do not shift in the same way. Self-report studies should report and vary the input format.</p></div>
 </article></div>
 <footer class="footer"><div class="footer-note">© 2026 NewsMatome. Excerpt only — see the original source.</div></footer>
 </body>
